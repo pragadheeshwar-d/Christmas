@@ -11,5 +11,6 @@ prisma/dev.db
 prisma/dev.db-journal
 *.db
 *.db-journal
-*.sql
+staging-backup.sql
+backup*.sql
 *.bak
