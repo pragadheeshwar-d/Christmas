@@ -1,0 +1,348 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  PARTICIPANT
+  ADMIN
+}
+
+enum TeamStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ExamStatus {
+  DRAFT
+  SCHEDULED
+  LIVE
+  CLOSED
+}
+
+enum SessionStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         UserRole @default(PARTICIPANT)
+  fullName     String   @map("full_name")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  captainTeam    Team?           @relation("TeamCaptain")
+  adminAuditLogs AdminAuditLog[]
+
+  @@index([email])
+  @@map("users")
+}
+
+model Team {
+  id            String     @id @default(cuid())
+  teamCode      String     @unique @map("team_code")
+  name          String     @unique
+  institution   String
+  captainId     String     @unique @map("captain_id")
+  captainPhone  String     @map("captain_phone")
+  status        TeamStatus @default(PENDING)
+  isShortlisted Boolean    @default(false) @map("is_shortlisted")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+
+  captain          User              @relation("TeamCaptain", fields: [captainId], references: [id], onDelete: Cascade)
+  members          TeamMember[]
+  examSessions     ExamSession[]
+  submissions      Submission[]
+  activityLogs     ActivityLog[]
+  tieBreakSessions TieBreakSession[]
+
+  @@index([status])
+  @@index([teamCode])
+  @@map("teams")
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  teamId    String   @map("team_id")
+  fullName  String   @map("full_name")
+  email     String   @unique
+  phone     String?
+  isCaptain Boolean  @default(false) @map("is_captain")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@index([teamId])
+  @@map("team_members")
+}
+
+model Exam {
+  id                     String     @id @default(cuid())
+  title                  String
+  description            String
+  durationMinutes        Int        @default(40) @map("duration_minutes")
+  totalMarks             Float      @default(40) @map("total_marks")
+  negativeMarkingEnabled Boolean    @default(false) @map("negative_marking_enabled")
+  negativeMarkFraction   Float      @default(0.25) @map("negative_mark_fraction")
+  status                 ExamStatus @default(DRAFT)
+  scheduledStartAt       DateTime?  @map("scheduled_start_at")
+  scheduledEndAt         DateTime?  @map("scheduled_end_at")
+  startedAt              DateTime?  @map("started_at")
+  closedAt               DateTime?  @map("closed_at")
+  createdAt              DateTime   @default(now()) @map("created_at")
+  updatedAt              DateTime   @updatedAt @map("updated_at")
+
+  sections         ExamSection[]
+  questions        Question[]
+  examSessions     ExamSession[]
+  submissions      Submission[]
+  tieBreakSessions TieBreakSession[]
+
+  @@map("exams")
+}
+
+model ExamSection {
+  id          String @id @default(cuid())
+  examId      String @map("exam_id")
+  name        String
+  slug        String
+  orderIndex  Int    @map("order_index")
+  totalMarks  Float  @map("total_marks")
+
+  exam          Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+  questions     Question[]
+  sectionScores SectionScore[]
+
+  @@unique([examId, slug])
+  @@index([examId])
+  @@map("exam_sections")
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  examId      String   @map("exam_id")
+  sectionId   String   @map("section_id")
+  prompt      String
+  codeSnippet String?  @map("code_snippet")
+  explanation String?
+  marks       Float    @default(1)
+  isActive    Boolean  @default(true) @map("is_active")
+  isTieBreak  Boolean  @default(false) @map("is_tie_break")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  exam             Exam              @relation(fields: [examId], references: [id], onDelete: Cascade)
+  section          ExamSection       @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  options          QuestionOption[]
+  sessionQuestions SessionQuestion[]
+  answers          Answer[]
+
+  @@index([examId, sectionId])
+  @@map("questions")
+}
+
+model QuestionOption {
+  id         String  @id @default(cuid())
+  questionId String  @map("question_id")
+  label      String
+  isCorrect  Boolean @default(false) @map("is_correct")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answers  Answer[]
+
+  @@index([questionId])
+  @@map("question_options")
+}
+
+model ExamSession {
+  id                String        @id @default(cuid())
+  examId            String        @map("exam_id")
+  teamId            String        @map("team_id")
+  sessionToken      String        @unique @map("session_token")
+  status            SessionStatus @default(IN_PROGRESS)
+  startedAt         DateTime      @default(now()) @map("started_at")
+  expiresAt         DateTime      @map("expires_at")
+  lastHeartbeatAt   DateTime      @default(now()) @map("last_heartbeat_at")
+  submittedAt       DateTime?     @map("submitted_at")
+  isDisconnected    Boolean       @default(false) @map("is_disconnected")
+  activityCount     Int           @default(0) @map("activity_count")
+
+  exam             Exam              @relation(fields: [examId], references: [id], onDelete: Cascade)
+  team             Team              @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  sessionQuestions SessionQuestion[]
+  answers          Answer[]
+  submission       Submission?
+  activityLogs     ActivityLog[]
+
+  @@unique([examId, teamId])
+  @@index([status])
+  @@index([lastHeartbeatAt])
+  @@map("exam_sessions")
+}
+
+model SessionQuestion {
+  id                String  @id @default(cuid())
+  sessionId         String  @map("session_id")
+  questionId        String  @map("question_id")
+  orderIndex        Int     @map("order_index")
+  optionOrderJson   String  @map("option_order_json")
+  markedForReview   Boolean @default(false) @map("marked_for_review")
+
+  session  ExamSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, questionId])
+  @@index([sessionId, orderIndex])
+  @@map("session_questions")
+}
+
+model Answer {
+  id               String   @id @default(cuid())
+  sessionId        String   @map("session_id")
+  questionId       String   @map("question_id")
+  selectedOptionId String?  @map("selected_option_id")
+  markedForReview  Boolean  @default(false) @map("marked_for_review")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  session        ExamSession     @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question       Question        @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedOption QuestionOption? @relation(fields: [selectedOptionId], references: [id], onDelete: SetNull)
+
+  @@unique([sessionId, questionId])
+  @@index([sessionId])
+  @@map("answers")
+}
+
+model Submission {
+  id             String   @id @default(cuid())
+  examId         String   @map("exam_id")
+  teamId         String   @map("team_id")
+  sessionId      String   @unique @map("session_id")
+  totalScore     Float    @default(0) @map("total_score")
+  debuggingScore Float    @default(0) @map("debugging_score")
+  rank           Int?
+  isTieAtTenth   Boolean  @default(false) @map("is_tie_at_tenth")
+  autoSubmitted  Boolean  @default(false) @map("auto_submitted")
+  submittedAt    DateTime @default(now()) @map("submitted_at")
+
+  exam          Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+  team          Team           @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  session       ExamSession    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sectionScores SectionScore[]
+
+  @@unique([examId, teamId])
+  @@index([examId, totalScore, debuggingScore])
+  @@map("submissions")
+}
+
+model SectionScore {
+  id           String @id @default(cuid())
+  submissionId String @map("submission_id")
+  sectionId    String @map("section_id")
+  score        Float  @default(0)
+  maxScore     Float  @map("max_score")
+
+  submission Submission  @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  section    ExamSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@unique([submissionId, sectionId])
+  @@map("section_scores")
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  teamId    String   @map("team_id")
+  sessionId String?  @map("session_id")
+  eventType String   @map("event_type")
+  metadata  Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  team    Team         @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  session ExamSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@index([teamId, createdAt])
+  @@index([sessionId, eventType])
+  @@map("activity_logs")
+}
+
+model AdminAuditLog {
+  id        String   @id @default(cuid())
+  adminId   String   @map("admin_id")
+  action    String
+  targetId  String?  @map("target_id")
+  details   Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  admin User @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId, createdAt])
+  @@map("admin_audit_logs")
+}
+
+model TieBreakExam {
+  id              String     @id @default(cuid())
+  examId          String     @map("exam_id")
+  durationMinutes Int        @default(5) @map("duration_minutes")
+  status          ExamStatus @default(DRAFT)
+  startedAt       DateTime?  @map("started_at")
+  createdAt       DateTime   @default(now()) @map("created_at")
+
+  sessions TieBreakSession[]
+
+  @@map("tie_break_exams")
+}
+
+model TieBreakSession {
+  id             String        @id @default(cuid())
+  tieBreakExamId String?       @map("tie_break_exam_id")
+  examId         String        @map("exam_id")
+  teamId         String        @map("team_id")
+  status         SessionStatus @default(IN_PROGRESS)
+  startedAt      DateTime      @default(now()) @map("started_at")
+  expiresAt      DateTime      @map("expires_at")
+  submittedAt    DateTime?     @map("submitted_at")
+
+  tieBreakExam TieBreakExam?    @relation(fields: [tieBreakExamId], references: [id], onDelete: SetNull)
+  exam         Exam             @relation(fields: [examId], references: [id], onDelete: Cascade)
+  team         Team             @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  answers      TieBreakAnswer[]
+  result       TieBreakResult?
+
+  @@unique([examId, teamId])
+  @@map("tie_break_sessions")
+}
+
+model TieBreakAnswer {
+  id               String   @id @default(cuid())
+  tieBreakSessionId String  @map("tie_break_session_id")
+  questionId       String   @map("question_id")
+  selectedOptionId String?  @map("selected_option_id")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  tieBreakSession TieBreakSession @relation(fields: [tieBreakSessionId], references: [id], onDelete: Cascade)
+
+  @@unique([tieBreakSessionId, questionId])
+  @@map("tie_break_answers")
+}
+
+model TieBreakResult {
+  id                String   @id @default(cuid())
+  tieBreakSessionId String   @unique @map("tie_break_session_id")
+  score             Float    @default(0)
+  maxScore          Float    @default(2) @map("max_score")
+  evaluatedAt       DateTime @default(now()) @map("evaluated_at")
+
+  tieBreakSession TieBreakSession @relation(fields: [tieBreakSessionId], references: [id], onDelete: Cascade)
+
+  @@map("tie_break_results")
+}

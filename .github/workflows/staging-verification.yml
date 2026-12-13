@@ -1,0 +1,60 @@
+name: Staging Verification (PostgreSQL + k6)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify-staging:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install PostgreSQL client tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Install k6
+        run: |
+          sudo gpg -k
+          sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update
+          sudo apt-get install -y k6
+
+      - name: Install dependencies
+        run: |
+          npm --prefix backend ci
+          npm --prefix frontend ci
+
+      - name: Generate Prisma client & run backend checks
+        env:
+          DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+        run: |
+          npm --prefix backend run prisma:generate
+          npm --prefix backend run typecheck
+          npm --prefix backend test
+
+      - name: Build frontend
+        run: npm --prefix frontend run build
+
+      - name: Verify Neon staging backup & restore
+        env:
+          STAGING_DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+          TEST_RESTORE_DATABASE_URL: ${{ secrets.TEST_RESTORE_DATABASE_URL }}
+        run: |
+          pg_dump "$STAGING_DATABASE_URL" > staging-backup.sql
+          psql "$TEST_RESTORE_DATABASE_URL" < staging-backup.sql
+
+      - name: Run 100-user k6 load test
+        env:
+          BASE_URL: ${{ secrets.STAGING_API_URL }}
+          TEST_PASSWORD: ${{ secrets.LOAD_TEST_PASSWORD }}
+        run: k6 run tests/load/k6-100-users.js
