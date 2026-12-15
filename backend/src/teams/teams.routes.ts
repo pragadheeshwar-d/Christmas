@@ -8,20 +8,20 @@ import { requireAuth, requireParticipant } from '../middleware/auth.js';
 export const teamsRouter = Router();
 
 const memberSchema = z.object({
-  fullName: z.string().trim().min(2).max(100),
-  email: z.string().trim().email(),
-  phone: z.string().trim().min(7).max(20).optional(),
+  fullName: z.string().trim().min(2, 'Full name is required').max(100),
+  rollNumber: z.string().trim().min(1, 'Roll number is required').max(50),
+  department: z.string().trim().min(1, 'Department is required').max(100),
+  email: z.string().trim().email('Valid email address is required'),
 });
 
 const registerTeamSchema = z.object({
-  teamName: z.string().trim().min(2).max(80),
-  institution: z.string().trim().min(2).max(120),
-  captainName: z.string().trim().min(2).max(100),
-  captainEmail: z.string().trim().email(),
-  captainPhone: z.string().trim().min(7).max(20),
-  password: z.string().min(8).max(100),
+  teamName: z.string().trim().min(2, 'Team name is required').max(80),
+  teamLead: memberSchema,
+  member1: memberSchema,
   member2: memberSchema,
-  member3: memberSchema.optional(),
+  declaration: z.literal(true, {
+    errorMap: () => ({ message: 'You must accept the declaration to register' }),
+  }),
 });
 
 function generateTeamCode(): string {
@@ -32,25 +32,28 @@ function generateTeamCode(): string {
 teamsRouter.post('/register', async (req, res, next) => {
   try {
     const data = registerTeamSchema.parse(req.body);
-    const captainEmail = data.captainEmail.toLowerCase();
+    const normalizedTeamName = data.teamName.trim();
+    const leadEmail = data.teamLead.email.toLowerCase();
+    const member1Email = data.member1.email.toLowerCase();
     const member2Email = data.member2.email.toLowerCase();
-    const member3Email = data.member3?.email.toLowerCase();
 
-    const emails = [captainEmail, member2Email, ...(member3Email ? [member3Email] : [])];
+    const emails = [leadEmail, member1Email, member2Email];
     if (new Set(emails).size !== emails.length) {
-      res.status(400).json({ error: 'All team members must have distinct email addresses' });
+      res.status(400).json({ error: 'All three team members must have distinct email addresses' });
       return;
     }
 
-    const existingTeam = await prisma.team.findUnique({ where: { name: data.teamName } });
+    const existingTeam = await prisma.team.findFirst({
+      where: { name: { equals: normalizedTeamName, mode: 'insensitive' } },
+    });
     if (existingTeam) {
       res.status(409).json({ error: 'A team with this name is already registered' });
       return;
     }
 
-    const existingUser = await prisma.user.findUnique({ where: { email: captainEmail } });
+    const existingUser = await prisma.user.findUnique({ where: { email: leadEmail } });
     if (existingUser) {
-      res.status(409).json({ error: 'Captain email is already registered' });
+      res.status(409).json({ error: 'Team Lead email is already registered' });
       return;
     }
 
@@ -62,51 +65,47 @@ teamsRouter.post('/register', async (req, res, next) => {
       return;
     }
 
-    const passwordHash = await bcrypt.hash(data.password, 10);
+    const passwordHash = await bcrypt.hash(crypto.randomBytes(16).toString('hex'), 10);
     const teamCode = generateTeamCode();
 
     const created = await prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
         data: {
-          email: captainEmail,
+          email: leadEmail,
           passwordHash,
           role: 'PARTICIPANT',
-          fullName: data.captainName,
+          fullName: data.teamLead.fullName,
         },
       });
 
       const team = await tx.team.create({
         data: {
           teamCode,
-          name: data.teamName,
-          institution: data.institution,
+          name: normalizedTeamName,
+          institution: 'Same College',
           captainId: user.id,
-          captainPhone: data.captainPhone,
+          captainPhone: data.teamLead.rollNumber,
           status: 'PENDING',
           members: {
             create: [
               {
-                fullName: data.captainName,
-                email: captainEmail,
-                phone: data.captainPhone,
+                fullName: data.teamLead.fullName,
+                email: leadEmail,
+                phone: `${data.teamLead.rollNumber} | ${data.teamLead.department}`,
                 isCaptain: true,
+              },
+              {
+                fullName: data.member1.fullName,
+                email: member1Email,
+                phone: `${data.member1.rollNumber} | ${data.member1.department}`,
+                isCaptain: false,
               },
               {
                 fullName: data.member2.fullName,
                 email: member2Email,
-                phone: data.member2.phone ?? null,
+                phone: `${data.member2.rollNumber} | ${data.member2.department}`,
                 isCaptain: false,
               },
-              ...(data.member3
-                ? [
-                    {
-                      fullName: data.member3.fullName,
-                      email: member3Email!,
-                      phone: data.member3.phone ?? null,
-                      isCaptain: false,
-                    },
-                  ]
-                : []),
             ],
           },
         },
