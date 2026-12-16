@@ -1,0 +1,11 @@
+{
+  "name": "christmas-quiz-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "NODE_ENV": "production",
+    "COOKIE_SECURE": "true",
+    "CORS_ORIGIN": "https://gdg-christmas-quiz.vercel.app,https://frontend-rouge-omega-88.vercel.app,http://localhost:5173"
+  }
+}

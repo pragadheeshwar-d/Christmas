@@ -14,3 +14,9 @@ prisma/dev.db-journal
 staging-backup.sql
 backup*.sql
 *.bak
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
