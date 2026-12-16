@@ -32,7 +32,7 @@ export function TieBreakManagementPage() {
   return (
     <div className="max-w-2xl p-6 rounded-2xl bg-[#0b1326] border border-slate-800 space-y-4">
       <div className="flex items-center gap-2 text-white font-semibold">
-        <Trophy className="w-5 h-5 text-amber-400" />
+        <Trophy className="w-5 h-5 text-red-400" />
         <h2>5-Minute Tie-Break Examination</h2>
       </div>
       <p className="text-xs text-slate-400">
@@ -46,7 +46,7 @@ export function TieBreakManagementPage() {
         <button
           onClick={() => createMutation.mutate()}
           disabled={createMutation.isPending}
-          className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#070d1b] text-sm font-bold cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-400 text-[#070d1b] text-sm font-bold cursor-pointer"
         >
           Create Tie-Break Exam
         </button>
@@ -67,7 +67,7 @@ export function TieBreakManagementPage() {
           <ul className="space-y-1 text-sm text-white">
             {eligibleTeams.map((t) => (
               <li key={t.id} className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
-                {t.name} <span className="text-xs text-amber-400">({t.teamCode})</span>
+                {t.name} <span className="text-xs text-red-400">({t.teamCode})</span>
               </li>
             ))}
           </ul>

@@ -161,7 +161,7 @@ export function ExamPage() {
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#0b1326] border border-slate-800">
           <div>
-            <span className="text-xs text-amber-400 font-semibold uppercase tracking-wider">
+            <span className="text-xs text-red-400 font-semibold uppercase tracking-wider">
               {current.section.name}
             </span>
             <h2 className="text-sm text-slate-300">
@@ -173,8 +173,8 @@ export function ExamPage() {
             <div className="text-xs flex items-center gap-1.5">
               {saveState === 'saving' && (
                 <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" />
-                  <span className="text-amber-300">Saving...</span>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-red-400" />
+                  <span className="text-sky-300">Saving...</span>
                 </>
               )}
               {saveState === 'saved' && (
@@ -191,7 +191,7 @@ export function ExamPage() {
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 font-mono font-bold text-amber-400">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 font-mono font-bold text-red-400">
               <Clock className="w-4 h-4" />
               <span>{formattedTime}</span>
             </div>
@@ -231,7 +231,7 @@ export function ExamPage() {
               onClick={toggleReview}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm border transition cursor-pointer ${
                 current.markedForReview
-                  ? 'bg-amber-950/50 border-amber-500 text-amber-300'
+                  ? 'bg-amber-950/50 border-red-500 text-sky-300'
                   : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
               }`}
             >
@@ -268,7 +268,7 @@ export function ExamPage() {
             const isAnswered = Boolean(q.selectedOptionId);
             let cls = 'bg-slate-900 border-slate-700 text-slate-400';
             if (isAnswered) cls = 'bg-emerald-900/60 border-emerald-500 text-emerald-200';
-            if (q.markedForReview) cls = 'bg-amber-900/60 border-amber-500 text-amber-200';
+            if (q.markedForReview) cls = 'bg-amber-900/60 border-red-500 text-sky-100';
             if (isCurrent) cls += ' ring-2 ring-white';
 
             return (
@@ -290,7 +290,7 @@ export function ExamPage() {
             }
           }}
           disabled={submitting}
-          className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-[#070d1b] font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+          className="w-full py-2.5 rounded-xl bg-red-500 hover:bg-red-400 disabled:opacity-50 text-[#070d1b] font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
         >
           <Send className="w-4 h-4" />
           <span>{submitting ? 'Submitting...' : 'Submit Final Exam'}</span>

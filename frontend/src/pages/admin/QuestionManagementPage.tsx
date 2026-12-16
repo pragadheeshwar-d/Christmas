@@ -195,7 +195,7 @@ export function QuestionManagementPage() {
             <div key={q.id} className="p-4 rounded-2xl bg-[#0b1326] border border-slate-800 flex justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs mb-1">
-                  <span className="text-amber-400 font-semibold">{q.section.name}</span>
+                  <span className="text-red-400 font-semibold">{q.section.name}</span>
                   <span className="text-slate-400">&bull; {q.marks}m</span>
                   {!q.isActive && <span className="text-rose-400 font-semibold">(Inactive)</span>}
                 </div>

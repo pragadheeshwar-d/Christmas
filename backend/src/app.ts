@@ -9,6 +9,7 @@ import { teamsRouter } from './teams/teams.routes.js';
 import { examRouter } from './exams/exam.routes.js';
 import { tiebreakRouter } from './exams/tiebreak.routes.js';
 import { adminRouter } from './admin/admin.routes.js';
+import { cmsRouter } from './cms/cms.routes.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 export function createApp() {
@@ -47,6 +48,7 @@ export function createApp() {
   app.use('/api/exam', apiLimiter, examRouter);
   app.use('/api/tiebreak', apiLimiter, tiebreakRouter);
   app.use('/api/admin', apiLimiter, adminRouter);
+  app.use('/api/cms', apiLimiter, cmsRouter);
 
   app.use(errorHandler);
 

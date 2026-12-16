@@ -151,23 +151,23 @@ export function RegisterPage() {
           <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center mx-auto mb-5">
             <CheckCircle2 className="w-9 h-9 text-emerald-400" />
           </div>
-          <h1 className="font-display text-3xl font-bold text-amber-100 mb-2">
+          <h1 className="font-display text-3xl font-bold text-white mb-2">
             Registration Confirmed!
           </h1>
           <p className="text-sm text-slate-300 mb-6">
             Your three-member team is registered for{' '}
-            <strong className="text-amber-200">Christmas Quiz 2026</strong>.
+            <strong className="text-sky-100">Christmas Quiz 2026</strong>.
           </p>
 
-          <div className="rounded-2xl bg-white/5 border border-amber-500/30 p-5 mb-6 space-y-3 text-left">
+          <div className="rounded-2xl bg-white/5 border border-sky-300/35 p-5 mb-6 space-y-3 text-left">
             <div className="flex items-center justify-between text-sm">
               <span className="text-slate-400">Team Name</span>
               <span className="font-semibold text-white">{registeredTeam.name}</span>
             </div>
-            <div className="h-px bg-amber-500/15" />
+            <div className="h-px bg-sky-400/20" />
             <div className="flex items-center justify-between text-sm">
               <span className="text-slate-400">Registration ID</span>
-              <span className="font-mono font-bold text-amber-300 text-base">
+              <span className="font-mono font-bold text-sky-300 text-base">
                 {registeredTeam.teamCode}
               </span>
             </div>
@@ -195,9 +195,9 @@ export function RegisterPage() {
     const accent =
       variant === 'lead'
         ? {
-            iconWrap: 'bg-amber-500/15 border-amber-400/45 text-amber-300',
-            text: 'text-amber-200',
-            line: 'from-amber-400/70 via-amber-400/20 to-transparent',
+            iconWrap: 'bg-sky-400/20 border-sky-300/50 text-sky-300',
+            text: 'text-sky-100',
+            line: 'from-red-400/70 via-red-400/20 to-transparent',
           }
         : variant === 'member1'
           ? {
@@ -212,7 +212,7 @@ export function RegisterPage() {
             };
 
     return (
-      <div className="space-y-4 pt-4 border-t-2 border-amber-500/20" style={{
+      <div className="space-y-4 pt-4 border-t-2 border-sky-300/25" style={{
         borderTopColor:
           variant === 'lead'
             ? 'rgba(251, 191, 36, 0.75)'
@@ -235,7 +235,7 @@ export function RegisterPage() {
             onChange={(e) => setMember({ ...member, fullName: e.target.value })}
             placeholder="Full Name"
             aria-label={`${title} Full Name`}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-amber-500/25 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-amber-400"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-sky-300/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
           />
           {fieldErrors[`${prefix}.fullName`] && (
             <p className="mt-1 text-xs text-rose-400">{fieldErrors[`${prefix}.fullName`]}</p>
@@ -249,7 +249,7 @@ export function RegisterPage() {
             onChange={(e) => setMember({ ...member, rollNumber: e.target.value })}
             placeholder="Roll Number"
             aria-label={`${title} Roll Number`}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-amber-500/25 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-amber-400"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-sky-300/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
           />
           {fieldErrors[`${prefix}.rollNumber`] && (
             <p className="mt-1 text-xs text-rose-400">{fieldErrors[`${prefix}.rollNumber`]}</p>
@@ -263,7 +263,7 @@ export function RegisterPage() {
             onChange={(e) => setMember({ ...member, department: e.target.value })}
             placeholder="Department"
             aria-label={`${title} Department`}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-amber-500/25 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-amber-400"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-sky-300/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
           />
           {fieldErrors[`${prefix}.department`] && (
             <p className="mt-1 text-xs text-rose-400">{fieldErrors[`${prefix}.department`]}</p>
@@ -277,7 +277,7 @@ export function RegisterPage() {
             onChange={(e) => setMember({ ...member, email: e.target.value })}
             placeholder="Email Address"
             aria-label={`${title} Email Address`}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-amber-500/25 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-amber-400"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-sky-300/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
           />
           {fieldErrors[`${prefix}.email`] && (
             <p className="mt-1 text-xs text-rose-400">{fieldErrors[`${prefix}.email`]}</p>
@@ -316,17 +316,17 @@ export function RegisterPage() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-8">
         {/* Hero Header */}
         <header className="text-center max-w-3xl mx-auto space-y-2">
-          <p className="font-script text-2xl sm:text-3xl text-amber-100">Join the</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-black bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(245,158,11,0.35)]">
+          <p className="font-script text-2xl sm:text-3xl text-white">Join the</p>
+          <h1 className="font-display text-4xl sm:text-5xl font-black bg-gradient-to-b from-sky-100 via-red-400 to-red-600 bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(245,158,11,0.35)]">
             Christmas Challenge!
           </h1>
-          <p className="text-sm sm:text-base text-amber-100/90 font-medium">
+          <p className="text-sm sm:text-base text-white/90 font-medium">
             Three minds. One team. One exciting Christmas challenge.
           </p>
-          <div className="pt-1 flex items-center justify-center gap-3 text-amber-400/60">
-            <span className="h-px w-16 bg-gradient-to-r from-transparent to-amber-400/60" />
-            <Sparkles className="w-4 h-4 text-amber-300" />
-            <span className="h-px w-16 bg-gradient-to-l from-transparent to-amber-400/60" />
+          <div className="pt-1 flex items-center justify-center gap-3 text-sky-300/70">
+            <span className="h-px w-16 bg-gradient-to-r from-transparent to-sky-300/70" />
+            <Sparkles className="w-4 h-4 text-sky-300" />
+            <span className="h-px w-16 bg-gradient-to-l from-transparent to-sky-300/70" />
           </div>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto pt-1">
             Register your three-member team for the Christmas Quiz 2026. Complete all required
@@ -341,8 +341,8 @@ export function RegisterPage() {
           className="space-y-8"
         >
           {/* Card Title */}
-          <div className="flex items-center justify-center border-b border-amber-500/20 pb-5">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-amber-100">
+          <div className="flex items-center justify-center border-b border-sky-300/25 pb-5">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
               Register Your Team
             </h2>
           </div>
@@ -356,7 +356,7 @@ export function RegisterPage() {
           {/* Step 1: Team Details */}
           <section className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded-full bg-amber-400 text-[#1e1304] font-bold text-xs flex items-center justify-center shrink-0">
+              <span className="w-6 h-6 rounded-full bg-red-400 text-[#1e1304] font-bold text-xs flex items-center justify-center shrink-0">
                 1
               </span>
               <h3 className="text-base sm:text-lg font-bold text-white">Team Details</h3>
@@ -369,7 +369,7 @@ export function RegisterPage() {
                 onChange={(e) => setTeamName(e.target.value)}
                 placeholder="Enter Unique Team Name"
                 aria-label="Team Name"
-                className="w-full px-4 py-3 rounded-xl bg-[#070d1d] border border-amber-500/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-amber-400"
+                className="w-full px-4 py-3 rounded-xl bg-[#070d1d] border border-sky-300/35 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
               />
               {fieldErrors.teamName && (
                 <p className="mt-1.5 text-xs text-rose-400">{fieldErrors.teamName}</p>
@@ -380,7 +380,7 @@ export function RegisterPage() {
           {/* Step 2: Meet Your Team (3 Columns) */}
           <section className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded-full bg-amber-400 text-[#1e1304] font-bold text-xs flex items-center justify-center shrink-0">
+              <span className="w-6 h-6 rounded-full bg-red-400 text-[#1e1304] font-bold text-xs flex items-center justify-center shrink-0">
                 2
               </span>
               <h3 className="text-base sm:text-lg font-bold text-white">Meet Your Team</h3>
@@ -400,7 +400,7 @@ export function RegisterPage() {
                 type="checkbox"
                 checked={declaration}
                 onChange={(e) => setDeclaration(e.target.checked)}
-                className="mt-1 w-4 h-4 rounded accent-amber-400 cursor-pointer shrink-0"
+                className="mt-1 w-4 h-4 rounded accent-red-400 cursor-pointer shrink-0"
               />
               <span className="text-xs sm:text-sm text-slate-200 leading-relaxed">
                 I confirm that all three team members belong to the same college and that the

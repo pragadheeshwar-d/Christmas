@@ -63,7 +63,7 @@ export function ExamSchedulePage() {
   return (
     <div className="max-w-xl p-6 rounded-2xl bg-[#0b1326] border border-slate-800 space-y-4">
       <div className="flex items-center gap-2 text-white font-semibold">
-        <CalendarClock className="w-5 h-5 text-amber-400" />
+        <CalendarClock className="w-5 h-5 text-red-400" />
         <h2>Exam Schedule Configuration</h2>
       </div>
       {message && <div className="p-3 rounded-xl bg-emerald-950/70 text-emerald-200 text-xs">{message}</div>}

@@ -40,16 +40,16 @@ export function LoginPage() {
       <div className="max-w-6xl w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left Side: Event Name & Info */}
         <div className="lg:col-span-7 space-y-4 text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/35 text-amber-200 text-xs font-medium">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-400/15 border border-sky-300/45 text-sky-100 text-xs font-medium">
             <span>Christmas Quiz 2026</span>
           </div>
           <h1 className="font-display text-5xl sm:text-6xl font-black tracking-tight leading-[0.95]">
-            <span className="block bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(245,158,11,0.35)]">
+            <span className="block bg-gradient-to-b from-sky-100 via-red-400 to-red-600 bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(245,158,11,0.35)]">
               Christmas
             </span>
             <span className="block text-slate-100 mt-1">Quiz</span>
           </h1>
-          <p className="text-lg sm:text-xl italic text-amber-100/95 font-medium">
+          <p className="text-lg sm:text-xl italic text-white/95 font-medium">
             Test Your Knowledge. Celebrate the Spirit!
           </p>
           <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
@@ -61,7 +61,7 @@ export function LoginPage() {
         <div className="lg:col-span-5">
           <div className="festive-card w-full p-8 sm:p-9 rounded-3xl shadow-2xl">
             <div className="text-center mb-6">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold bg-gradient-to-b from-amber-200 via-amber-400 to-amber-500 bg-clip-text text-transparent">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold bg-gradient-to-b from-sky-100 via-red-400 to-red-500 bg-clip-text text-transparent">
                 Welcome Back!
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 mt-1.5">
@@ -83,7 +83,7 @@ export function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-[#0b1326] border border-amber-500/25 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-amber-400"
+              className="w-full px-4 py-3 rounded-xl bg-[#0b1326] border border-sky-300/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
               placeholder="Enter your email"
             />
           </div>
@@ -94,7 +94,7 @@ export function LoginPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-[#0b1326] border border-amber-500/25 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-amber-400"
+              className="w-full px-4 py-3 rounded-xl bg-[#0b1326] border border-sky-300/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
               placeholder="Enter your password"
             />
           </div>
@@ -108,9 +108,9 @@ export function LoginPage() {
         </form>
 
         <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-amber-500/20" />
+          <div className="h-px flex-1 bg-sky-300/25" />
           <span className="text-xs uppercase tracking-wider text-slate-400">or</span>
-          <div className="h-px flex-1 bg-amber-500/20" />
+          <div className="h-px flex-1 bg-sky-300/25" />
         </div>
 
         <button
@@ -118,7 +118,7 @@ export function LoginPage() {
           onClick={() => {
             window.location.href = '/api/auth/google';
           }}
-          className="w-full py-2.5 px-4 rounded-full bg-white/5 hover:bg-white/10 border border-amber-500/25 text-slate-100 font-medium text-sm inline-flex items-center justify-center gap-2.5 transition cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-full bg-white/5 hover:bg-white/10 border border-sky-300/30 text-slate-100 font-medium text-sm inline-flex items-center justify-center gap-2.5 transition cursor-pointer"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
             <path

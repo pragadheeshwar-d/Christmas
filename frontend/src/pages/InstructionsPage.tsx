@@ -57,7 +57,7 @@ export function InstructionsPage() {
 
         <div className="grid grid-cols-3 gap-4 mb-6">
           <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-            <Clock className="w-4 h-4 text-amber-400 mb-1" />
+            <Clock className="w-4 h-4 text-red-400 mb-1" />
             <span className="text-xs text-slate-400 block">Duration</span>
             <span className="font-bold text-white">{exam.durationMinutes} Minutes</span>
           </div>
@@ -72,7 +72,7 @@ export function InstructionsPage() {
           </div>
         </div>
 
-        <h2 className="text-sm font-semibold text-amber-400 mb-2">Sections</h2>
+        <h2 className="text-sm font-semibold text-red-400 mb-2">Sections</h2>
         <div className="grid sm:grid-cols-2 gap-2.5 mb-6">
           {exam.sections.map((s) => (
             <div key={s.id} className="flex justify-between px-3.5 py-2 rounded-lg bg-slate-900/70 border border-slate-800 text-sm">
@@ -83,7 +83,7 @@ export function InstructionsPage() {
         </div>
 
         <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-700/40 mb-6">
-          <div className="flex items-center gap-2 text-amber-300 font-semibold text-sm mb-1.5">
+          <div className="flex items-center gap-2 text-sky-300 font-semibold text-sm mb-1.5">
             <ShieldAlert className="w-4 h-4" />
             <span>Fair Play & Browser Activity Notice</span>
           </div>
