@@ -12,14 +12,14 @@
 
 <p>
   <a href="#-features">Features</a> &nbsp;·&nbsp;
-  <a href="#%EF%B8%8F-tech-stack">Tech Stack</a> &nbsp;·&nbsp;
+  <a href="#-tech-stack">Tech Stack</a> &nbsp;·&nbsp;
   <a href="#-quick-start">Quick Start</a> &nbsp;·&nbsp;
   <a href="#-contributing">Contributing</a>
 </p>
 
 </div>
 
-A full-stack online team registration, CMS administration, and timed anti-cheating examination platform for **TechXmas 2026** (GDGoC KCE). Three-member squads register for downloadable QR receipts, compete in randomized timed quizzes with automated scoring and tie-breakers, and organizers manage the event through a role-based admin dashboard.
+A full-stack online team registration, CMS administration, and timed anti-cheating examination platform for **TechXmas 2026** (GDGoC KCE). Three-member squads register for downloadable QR receipts and compete in randomized timed quizzes with automated scoring and tie-breakers, while organizers manage the event through a role-based admin dashboard.
 
 ---
 
@@ -28,39 +28,39 @@ A full-stack online team registration, CMS administration, and timed anti-cheati
 <table>
   <tr>
     <td align="center" width="33%"><h3>🎟️</h3><b>Team Registration & QR</b><br><sub>3-member sign-up with unique <code>CTQ-XXXXXX</code> codes and downloadable PNG QR receipts</sub></td>
-    <td align="center" width="33%"><h3>⏱️</h3><b>Timed Exam Engine</b><br><sub>Per-session shuffled questions & options, 15s heartbeats, instant answer saving, and timer auto-submit</sub></td>
+    <td align="center" width="33%"><h3>⏱️</h3><b>Timed Exam Engine</b><br><sub>Per-session shuffled questions and options, 15s heartbeats, instant answer saving, and timer auto-submit</sub></td>
     <td align="center" width="33%"><h3>🛡️</h3><b>Activity Monitoring</b><br><sub>Logs tab switches, window blur, copy/paste, and context menu events to the database</sub></td>
   </tr>
   <tr>
     <td align="center"><h3>🏆</h3><b>Scoring & Tie-Breakers</b><br><sub>Section-wise grading, deterministic ranking, top-10 shortlisting, and 5-min tie-break rounds</sub></td>
-    <td align="center"><h3>🎛️</h3><b>Organizer CMS & Admin</b><br><sub>Team approvals, draft/publish CMS with version history, schedule/rules/announcements CRUD, and logs</sub></td>
+    <td align="center"><h3>🎛️</h3><b>Organizer CMS & Admin</b><br><sub>Team approvals, draft/publish CMS with version history, schedule/rules/instructions/announcements CRUD, and audit logs</sub></td>
     <td align="center"><h3>🔐</h3><b>Security & Fencing</b><br><sub>JWT cookie/Bearer auth, RBAC, Helmet, rate limiting, Zod validation, and primary write fencing</sub></td>
   </tr>
 </table>
 
 ---
 
-## 🛠️ Tech Stack
+## 💻 Tech Stack
 
 <p align="center">
   <img alt="React 18.3.1" src="https://img.shields.io/badge/React-18.3.1-4285F4?style=flat-square&logo=react&logoColor=white">
   <img alt="TypeScript 5.7.3" src="https://img.shields.io/badge/TypeScript-5.7.3-34A853?style=flat-square&logo=typescript&logoColor=white">
   <img alt="Vite 6.1.0" src="https://img.shields.io/badge/Vite-6.1.0-FBBC05?style=flat-square&logo=vite&logoColor=black">
-  <img alt="Tailwind CSS 4.0.6" src="https://img.shields.io/badge/Tailwind%20CSS-4.0.6-4285F4?style=flat-square&logo=tailwindcss&logoColor=white">
-  <img alt="React Router 7.1.5" src="https://img.shields.io/badge/React%20Router-7.1.5-EA4335?style=flat-square&logo=reactrouter&logoColor=white">
-  <img alt="TanStack Query 5.66.0" src="https://img.shields.io/badge/TanStack%20Query-5.66.0-FBBC05?style=flat-square&logo=reactquery&logoColor=black">
-  <img alt="Framer Motion 15.0.3" src="https://img.shields.io/badge/Framer%20Motion-15.0.3-34A853?style=flat-square&logo=framer&logoColor=white">
+  <img alt="Tailwind CSS 4.0.6" src="https://img.shields.io/badge/Tailwind%20CSS-4.0.6-EA4335?style=flat-square&logo=tailwindcss&logoColor=white">
+  <img alt="React Router 7.1.5" src="https://img.shields.io/badge/React%20Router-7.1.5-4285F4?style=flat-square&logo=reactrouter&logoColor=white">
+  <img alt="TanStack Query 5.66.0" src="https://img.shields.io/badge/TanStack%20Query-5.66.0-34A853?style=flat-square&logo=reactquery&logoColor=white">
+  <img alt="Framer Motion 15.0.3" src="https://img.shields.io/badge/Framer%20Motion-15.0.3-FBBC05?style=flat-square&logo=framer&logoColor=black">
 </p>
 
 <p align="center">
   <img alt="Node.js 22" src="https://img.shields.io/badge/Node.js-22-34A853?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="Express 4.21.2" src="https://img.shields.io/badge/Express-4.21.2-4285F4?style=flat-square&logo=express&logoColor=white">
   <img alt="Prisma 6.4.1" src="https://img.shields.io/badge/Prisma-6.4.1-FBBC05?style=flat-square&logo=prisma&logoColor=black">
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Database-4285F4?style=flat-square&logo=postgresql&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Database-EA4335?style=flat-square&logo=postgresql&logoColor=white">
   <img alt="Vitest 3.0.6" src="https://img.shields.io/badge/Vitest-3.0.6-34A853?style=flat-square&logo=vitest&logoColor=white">
-  <img alt="k6" src="https://img.shields.io/badge/k6-Load%20Test-EA4335?style=flat-square&logo=k6&logoColor=white">
-  <img alt="Vercel" src="https://img.shields.io/badge/Frontend-Vercel-4285F4?style=flat-square&logo=vercel&logoColor=white">
-  <img alt="Render" src="https://img.shields.io/badge/Backend-Render-34A853?style=flat-square&logo=render&logoColor=white">
+  <img alt="k6" src="https://img.shields.io/badge/k6-Load%20Test-4285F4?style=flat-square&logo=k6&logoColor=white">
+  <img alt="Vercel" src="https://img.shields.io/badge/Frontend-Vercel-FBBC05?style=flat-square&logo=vercel&logoColor=black">
+  <img alt="Render" src="https://img.shields.io/badge/Backend-Render-EA4335?style=flat-square&logo=render&logoColor=white">
 </p>
 
 <details>
@@ -75,7 +75,7 @@ Christmas/
 │   │   ├── admin/       auth/       cms/        # Admin, Auth, and CMS API routes
 │   │   ├── config/      database/   exams/      # Env config, Prisma & seeders, Exam & Tie-break APIs
 │   │   ├── middleware/  scoring/    teams/      # Auth, fencing, error handler, grading, registration
-│   │   ├── app.ts       server.ts               # Express app setup and Node.js server entry
+│   │   └── app.ts       server.ts               # Express app setup and Node.js server entry
 │   └── tests/scoring.test.ts                    # Vitest + Supertest security & RBAC tests
 ├── frontend/
 │   └── src/
