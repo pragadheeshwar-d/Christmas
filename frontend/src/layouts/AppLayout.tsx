@@ -203,11 +203,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </a>
             ))}
             <a
-              href="mailto:christmasquiz@event.com"
+              href="mailto:gdgoc@kce.ac.in"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white transition"
             >
               <Mail className="w-3.5 h-3.5" />
-              <span>Contact Organizers</span>
+              <span>Support: gdgoc@kce.ac.in</span>
             </a>
           </div>
         </div>

@@ -33,7 +33,7 @@ export function ContactPage() {
           <div className="grid sm:grid-cols-2 gap-4 text-left">
             <motion.a
               whileHover={{ y: -3 }}
-              href={`mailto:${contact?.email ?? 'christmasquiz@event.com'}`}
+              href={`mailto:${contact?.email ?? 'gdgoc@kce.ac.in'}`}
               className="flex items-center gap-4 p-5 rounded-2xl bg-white border border-sky-200 hover:border-[#4285F4] shadow-xs transition"
             >
               <div className="w-11 h-11 rounded-xl bg-[#4285F4]/12 border border-[#4285F4]/30 flex items-center justify-center shrink-0">
@@ -42,7 +42,7 @@ export function ContactPage() {
               <div>
                 <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Email</div>
                 <div className="text-sm sm:text-base font-bold text-slate-900">
-                  {contact?.email ?? 'christmasquiz@event.com'}
+                  {contact?.email ?? 'gdgoc@kce.ac.in'}
                 </div>
               </div>
             </motion.a>

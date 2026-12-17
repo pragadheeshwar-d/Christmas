@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Crown,
   Gift,
+  Mail,
   Receipt,
   RotateCcw,
   Snowflake,
@@ -705,6 +706,17 @@ export function SideRegistrationCard({
               )}
             </motion.button>
           )}
+        </div>
+
+        <div className="pt-3 border-t border-sky-100 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+          <Mail className="w-3.5 h-3.5 text-[#4285F4] shrink-0" />
+          <span>Support:</span>
+          <a
+            href="mailto:gdgoc@kce.ac.in"
+            className="font-bold text-[#1967D2] hover:underline"
+          >
+            gdgoc@kce.ac.in
+          </a>
         </div>
           </motion.form>
         )}
