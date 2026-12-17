@@ -14,10 +14,10 @@ interface Flake {
   opacity: number;
   wobble: number;
   wobbleSpeed: number;
-  layer: 0 | 1 | 2; // 0: distant soft, 1: mid, 2: foreground crisp
+  layer: 0 | 1 | 2;
 }
 
-export function SnowfallCanvas({ enabled = true, density = 72 }: SnowfallCanvasProps) {
+export function SnowfallCanvas({ enabled = true, density = 120 }: SnowfallCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -44,28 +44,35 @@ export function SnowfallCanvas({ enabled = true, density = 72 }: SnowfallCanvasP
 
     const flakes: Flake[] = Array.from({ length: density }, (_, idx) => {
       const layer = (idx % 3) as 0 | 1 | 2;
-      const baseRadius = layer === 0 ? 1.2 : layer === 1 ? 2.1 : 3.1;
-      const baseSpeed = layer === 0 ? 0.42 : layer === 1 ? 0.78 : 1.15;
+      const baseRadius = layer === 0 ? 1.1 : layer === 1 ? 1.9 : 2.8;
+      const baseSpeed = layer === 0 ? 0.18 : layer === 1 ? 0.32 : 0.48;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.1 + baseRadius,
-        speedY: Math.random() * 0.45 + baseSpeed,
-        speedX: Math.random() * 0.45 + 0.08, // gentle wind drift
-        opacity: layer === 0 ? 0.32 : layer === 1 ? 0.55 : 0.78,
+        r: Math.random() * 0.9 + baseRadius,
+        speedY: Math.random() * 0.22 + baseSpeed,
+        speedX: Math.random() * 0.16 - 0.04,
+        opacity: layer === 0 ? 0.3 : layer === 1 ? 0.5 : 0.72,
         wobble: Math.random() * Math.PI * 2,
-        wobbleSpeed: Math.random() * 0.02 + 0.008,
+        wobbleSpeed: Math.random() * 0.008 + 0.004,
         layer,
       };
     });
 
-    const render = () => {
+    let lastTime = performance.now();
+
+    const render = (now: number) => {
+      // Delta-time normalized to 60fps so 120Hz/144Hz screens stay equally slow & smooth
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      const frameScale = dt * 60;
+
       ctx.clearRect(0, 0, width, height);
 
       for (const f of flakes) {
-        f.wobble += f.wobbleSpeed;
-        f.y += f.speedY;
-        f.x += f.speedX + Math.sin(f.wobble) * 0.38;
+        f.wobble += f.wobbleSpeed * frameScale;
+        f.y += f.speedY * frameScale;
+        f.x += (f.speedX + Math.sin(f.wobble) * 0.2) * frameScale;
 
         if (f.y > height + 10) {
           f.y = -10;
@@ -77,7 +84,7 @@ export function SnowfallCanvas({ enabled = true, density = 72 }: SnowfallCanvasP
         // Outer ice-blue halo
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(125, 211, 252, ${f.opacity * 0.75})`;
+        ctx.fillStyle = `rgba(125, 211, 252, ${f.opacity * 0.72})`;
         ctx.fill();
 
         // Crisp snow-white core
