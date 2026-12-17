@@ -21,7 +21,6 @@ import {
   SnowWaveDivider,
 } from '../components/FestiveDecorations';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
-import { SantaSleighIntro } from '../components/SantaSleighIntro';
 import {
   RegisteredTeamData,
   SideRegistrationCard,
@@ -95,9 +94,6 @@ export function LandingPage() {
       <section className="relative bg-gradient-to-br from-[#C81E1E] via-[#DC2626] to-[#991B1B] text-white pb-24 sm:pb-28 overflow-hidden">
         {/* Traditional Twinkling Fairy-Light Garland */}
         <FairyLightGarland />
-
-        {/* Santa Claus Coming in His Sleigh Intro */}
-        <SantaSleighIntro />
 
         {/* Subtle Warm Gold & Ice Glow */}
         <div

@@ -5,7 +5,7 @@ import { ArrowRight, Mail, Menu, X } from 'lucide-react';
 import { GdgocLogo, GoogleColorBar, SnowWaveDivider } from '../components/FestiveDecorations';
 import { SnowfallCanvas } from '../components/SnowfallCanvas';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
-import { SantaLoader } from '../components/SantaLoader';
+import { HeavySnowReveal } from '../components/HeavySnowReveal';
 
 const ANCHOR_LINKS = [
   { label: 'Register', href: '#register' },
@@ -44,11 +44,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-slate-900 relative">
-      {/* 3-Second Santa Claus Page-Loading Intro */}
-      <SantaLoader />
+      {/* Smooth Heavy Snow Reveal Intro (Text-Free) */}
+      <HeavySnowReveal />
 
       {/* Full-Page Continuous Snowfall (No Pause/Play Controls) */}
-      <SnowfallCanvas enabled={true} density={72} />
+      <SnowfallCanvas enabled={true} density={140} />
 
       {/* Minimal Sticky Navbar (No Login Button) */}
       <header
