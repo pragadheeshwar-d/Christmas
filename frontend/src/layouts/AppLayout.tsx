@@ -43,15 +43,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-slate-900 relative overflow-x-clip">
-      {/* Full-Page Continuous Snowfall (No Pause/Play Controls) */}
-      <SnowfallCanvas enabled={true} density={140} />
+      {/* Full-Page Continuous Snowfall (GPU-batched, reduced-motion aware) */}
+      <SnowfallCanvas enabled={true} density={64} />
 
       {/* Minimal Sticky Navbar (No Login Button) */}
       <header
-        className={`no-print sticky top-0 z-40 transition-all duration-300 ${
+        className={`no-print sticky top-0 z-40 transition-colors duration-200 ${
           scrolled
-            ? 'bg-white/92 backdrop-blur-xl shadow-[0_10px_30px_-12px_rgba(14,116,144,0.16)] border-b border-sky-200/80'
-            : 'bg-white/85 backdrop-blur-lg border-b border-sky-100'
+            ? 'bg-white/95 backdrop-blur-md shadow-[0_8px_24px_-12px_rgba(14,116,144,0.16)] border-b border-sky-200/80'
+            : 'bg-white/90 backdrop-blur-sm border-b border-sky-100'
         }`}
       >
         <GoogleColorBar className="h-1" />
@@ -173,22 +173,28 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <footer className="no-print relative z-10 bg-gradient-to-b from-[#B91C1C] to-[#991B1B] text-white">
         <SnowWaveDivider fill="#FFFDF9" flip />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex items-center gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 text-center md:text-left">
+          <div className="flex flex-col sm:flex-row items-center gap-4">
             <AnimatedChristmasTree size="compact" />
             <div>
-              <div className="flex items-center gap-2 font-display font-extrabold text-base sm:text-lg">
-                <span>GDGoC KCE</span>
-                <span className="text-[#FEF08A]">×</span>
-                <span className="font-festive text-[#FEF08A]">CHRISTMAS</span>
+              <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-x-2 gap-y-0.5">
+                <span className="font-display font-black text-lg sm:text-xl tracking-tight text-white">
+                  TechXmas <span className="font-festive text-[#FEF08A]">2026</span>
+                </span>
+                <span className="text-xs sm:text-sm font-semibold text-rose-100">
+                  &middot; by GDGoC KCE
+                </span>
               </div>
-              <p className="text-xs sm:text-sm text-rose-100 mt-1">
-                Christmas Tech Quest 2026 &bull; Dec 20 (Online) &amp; Dec 22 (Campus Finale)
+              <p className="text-xs sm:text-sm text-rose-100/95 mt-1">
+                Help Santa and Save Christmas &bull; Dec 20 (Online) &amp; Dec 22 (Campus Finale)
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm font-semibold text-rose-100">
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-3 text-xs sm:text-sm font-semibold text-rose-100"
+          >
             {ANCHOR_LINKS.map((item) => (
               <a
                 key={item.href}
@@ -197,19 +203,19 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   e.preventDefault();
                   scrollToSection(item.href);
                 }}
-                className="hover:text-white transition"
+                className="hover:text-white transition-colors"
               >
                 {item.label}
               </a>
             ))}
             <a
               href="mailto:gdgoc@kce.ac.in"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white transition-colors"
             >
-              <Mail className="w-3.5 h-3.5" />
+              <Mail className="w-3.5 h-3.5 shrink-0" />
               <span>Support: gdgoc@kce.ac.in</span>
             </a>
-          </div>
+          </nav>
         </div>
 
         <GoogleColorBar className="h-1" />

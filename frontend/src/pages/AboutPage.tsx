@@ -22,7 +22,7 @@ export function AboutPage() {
         <div className="p-8 sm:p-12 relative">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold mb-4">
             <Sparkles className="w-3.5 h-3.5 text-[#4285F4]" />
-            <span>GDGoC KCE × Christmas Tech Quest 2026</span>
+            <span>TechXmas 2026 · by GDGoC KCE</span>
           </div>
 
           <div className="flex items-center gap-3 mb-4">
@@ -37,7 +37,7 @@ export function AboutPage() {
           <div className="space-y-4 text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
             <p>
               {about?.intro ??
-                'The Christmas Tech Quest is an exciting team-based competition by GDGoC KCE designed to bring students together through knowledge, teamwork, and creativity.'}
+                'TechXmas 2026 by GDGoC KCE — Help Santa and Save Christmas — is an exciting team-based competition designed to bring students together through knowledge, teamwork, and creativity.'}
             </p>
             <p>
               {about?.description ??

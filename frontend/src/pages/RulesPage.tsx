@@ -29,7 +29,7 @@ export function RulesPage() {
             </h1>
           </div>
           <p className="text-slate-600 text-sm sm:text-base mb-8">
-            Please read all rules carefully before registering your team for the Christmas Tech Quest 2026.
+            Please read all rules carefully before registering your team for TechXmas 2026 by GDGoC KCE.
           </p>
 
           <ul className="space-y-3">

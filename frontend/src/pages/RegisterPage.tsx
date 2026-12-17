@@ -402,7 +402,7 @@ export function RegisterPage() {
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/95 text-slate-900 text-xs font-extrabold shadow-md"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#4285F4]" />
-            <span>GDGoC KCE × CHRISTMAS TECH QUEST 2026</span>
+            <span>TechXmas 2026 · by GDGoC KCE</span>
           </motion.div>
 
           <div className="flex items-center justify-center gap-3">
@@ -423,7 +423,7 @@ export function RegisterPage() {
                 transition={{ type: 'spring', stiffness: 95, damping: 18, delay: 0.1 }}
                 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-white"
               >
-                Christmas Challenge!
+                TechXmas 2026!
               </motion.h1>
             </div>
           </div>
@@ -434,8 +434,8 @@ export function RegisterPage() {
             transition={{ type: 'spring', stiffness: 95, damping: 18, delay: 0.14 }}
             className="text-sm sm:text-base text-rose-50 max-w-xl mx-auto"
           >
-            Three minds. One team. Complete all required details carefully to receive your official
-            GDGoC KCE × Christmas Registration Receipt.
+            Help Santa and Save Christmas. Complete all required details carefully to receive your official
+            TechXmas 2026 · by GDGoC KCE Registration Receipt.
           </motion.p>
         </div>
 

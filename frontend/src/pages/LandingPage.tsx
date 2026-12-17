@@ -54,7 +54,7 @@ const FEATURES = [
     color: '#DC2626',
     bg: 'bg-[#DC2626]/10 border-[#DC2626]/25',
     title: 'GDGoC KCE Certificates',
-    desc: 'Every participating and shortlisted team receives official GDGoC KCE × Christmas Tech Quest recognition.',
+    desc: 'Every participating and shortlisted team receives official TechXmas 2026 recognition by GDGoC KCE.',
   },
 ];
 
@@ -66,7 +66,7 @@ const TIMELINE_MILESTONES = [
     date: 'Sunday, December 20, 2026',
     mode: 'Online Round',
     details:
-      'All registered 3-member college teams compete online in the qualifying tech & Christmas quest. Top-scoring squads earn their ticket to the Campus Finale.',
+      'All registered 3-member college teams compete online in the TechXmas 2026 qualifier. Top-scoring squads earn their ticket to the Campus Finale.',
     theme: 'blue' as const,
     icon: Globe,
   },
@@ -77,7 +77,7 @@ const TIMELINE_MILESTONES = [
     date: 'Tuesday, December 22, 2026',
     mode: 'On-Campus Finale • GDGoC KCE',
     details:
-      'Shortlisted students from Round 1 gather on campus on Tuesday, Dec 22 for the live Christmas Tech Quest showdown, awards, and celebration.',
+      'Shortlisted students from Round 1 gather on campus on Tuesday, Dec 22 for the live TechXmas 2026 showdown, awards, and celebration.',
     theme: 'festive' as const,
     icon: Trophy,
   },
@@ -124,16 +124,21 @@ export function LandingPage() {
                   <span className="w-2 h-2 rounded-full bg-[#FBBC05]" />
                   <span className="w-2 h-2 rounded-full bg-[#34A853]" />
                 </span>
-                <span className="truncate">GDGoC KCE Presents &bull; Christmas Tech Quest 2026</span>
+                <span className="truncate">TechXmas 2026 &middot; by GDGoC KCE</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.06]">
-                <span className="block text-white">Celebrate Code &amp;</span>
-                <span className="block text-[#FEF08A] mt-1">Christmas Spirit</span>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.05]">
+                <span className="block text-white">
+                  TechXmas <span className="text-[#FEF08A]">2026</span>
+                </span>
               </h1>
 
-              <p className="text-lg sm:text-2xl font-script text-[#E0F2FE] tracking-wide">
-                Three minds. One team. One unforgettable Christmas challenge.
+              <p className="text-xl sm:text-2xl lg:text-3xl font-script text-[#FEF08A] tracking-wide">
+                Help Santa and Save Christmas
+              </p>
+
+              <p className="text-sm sm:text-base text-rose-100/95 font-medium">
+                by GDGoC KCE &bull; Three minds. One team. One unforgettable festive tech quest.
               </p>
 
               {/* Quick-Glance Date Pills */}
@@ -205,10 +210,11 @@ export function LandingPage() {
                 </h2>
 
                 <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-                  <strong>Christmas Tech Quest 2026</strong> by{' '}
-                  <strong className="text-slate-900">GDGoC KCE</strong> is a festive, two-stage
-                  team competition crafted to bring college innovators together through problem
-                  solving, rapid-fire tech trivia, and holiday camaraderie.
+                  <strong>TechXmas 2026</strong> by{' '}
+                  <strong className="text-slate-900">GDGoC KCE</strong> —{' '}
+                  <em>Help Santa and Save Christmas</em> — is a festive, two-stage team competition
+                  crafted to bring college innovators together through problem solving, rapid-fire
+                  tech trivia, and holiday camaraderie.
                 </p>
 
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">

@@ -35,7 +35,7 @@ const TIMELINE_MILESTONES = [
     date: 'Tuesday, December 22, 2026',
     mode: 'Shortlisted Teams — Campus Finale (GDGoC KCE)',
     details:
-      'Shortlisted students from Round 1 advance to the final Christmas Tech Quest event on Tuesday, Dec 22 at GDGoC KCE. Celebrate, compete live, and claim prizes!',
+      'Shortlisted students from Round 1 advance to the final TechXmas 2026 event on Tuesday, Dec 22 by GDGoC KCE. Celebrate, compete live, and claim prizes!',
     badge: 'Campus Finale',
     theme: 'festive' as const,
     icon: Trophy,
@@ -59,7 +59,7 @@ export function SchedulePage() {
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/95 text-slate-900 text-xs font-extrabold shadow-md"
           >
             <Calendar className="w-3.5 h-3.5 text-[#4285F4]" />
-            <span>GDGoC KCE × CHRISTMAS TECH QUEST 2026</span>
+            <span>TechXmas 2026 · by GDGoC KCE</span>
           </motion.div>
 
           <motion.h1
@@ -243,7 +243,7 @@ export function SchedulePage() {
                   Ready to lock in your 3-member squad?
                 </div>
                 <div className="text-xs sm:text-sm text-slate-500">
-                  Register now to receive your official GDGoC KCE × Christmas pass for Round 1.
+                  Register now to receive your official TechXmas 2026 · by GDGoC KCE pass for Round 1.
                 </div>
               </div>
 

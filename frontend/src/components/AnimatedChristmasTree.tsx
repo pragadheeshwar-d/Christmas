@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const FAIRY_LIGHTS = [
   { cx: 160, cy: 108, color: '#4285F4', delay: 0 },
@@ -24,29 +24,25 @@ export function AnimatedChristmasTree({
   size?: 'hero' | 'compact';
 }) {
   const isCompact = size === 'compact';
+  const prefersReduced = useReducedMotion();
 
   return (
     <div
       className={`relative select-none flex items-center justify-center ${
-        isCompact ? 'w-20 h-24' : 'w-52 h-60 sm:w-64 sm:h-72 lg:w-72 lg:h-80 xl:w-80 xl:h-96 mx-auto lg:mx-0'
+        isCompact
+          ? 'w-20 h-24'
+          : 'w-52 h-60 sm:w-64 sm:h-72 lg:w-72 lg:h-80 xl:w-80 xl:h-96 mx-auto lg:mx-0'
       }`}
       aria-hidden="true"
     >
-      {/* Soft Radial Aura */}
+      {/* Static Soft Radial Aura (avoids expensive blur repaint on every frame) */}
       {!isCompact && (
-        <motion.div
-          animate={{ scale: [0.95, 1.06, 0.95], opacity: [0.45, 0.72, 0.45] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-6 rounded-full bg-gradient-to-tr from-[#FBBC05]/25 via-sky-300/25 to-white/25 blur-2xl pointer-events-none"
-        />
+        <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-[#FBBC05]/25 via-sky-300/25 to-white/25 blur-2xl pointer-events-none opacity-60" />
       )}
 
-      <motion.svg
+      <svg
         viewBox="0 0 320 360"
-        className="w-full h-full drop-shadow-[0_18px_28px_rgba(15,23,42,0.28)]"
-        animate={{ rotate: [-1.1, 1.1, -1.1] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ transformOrigin: '160px 330px' }}
+        className="w-full h-full drop-shadow-[0_14px_22px_rgba(15,23,42,0.24)]"
       >
         <defs>
           <linearGradient id="treeTierTop" x1="0" y1="0" x2="1" y2="1">
@@ -77,56 +73,34 @@ export function AnimatedChristmasTree({
         <rect x="146" y="278" width="10" height="46" rx="4" fill="#92400E" opacity="0.6" />
 
         {/* Bottom Tier */}
-        <motion.g
-          animate={{ skewX: [-0.8, 0.8, -0.8] }}
-          transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '160px 280px' }}
-        >
-          <path
-            d="M160 175 L56 284 Q160 302 264 284 Z"
-            fill="url(#treeTierBot)"
-          />
-          {/* Snow cap on bottom tier */}
+        <g>
+          <path d="M160 175 L56 284 Q160 302 264 284 Z" fill="url(#treeTierBot)" />
           <path
             d="M74 268 Q112 284 160 278 Q208 284 246 268 L260 282 Q160 298 60 282 Z"
             fill="#FFFFFF"
             opacity="0.82"
           />
-        </motion.g>
+        </g>
 
         {/* Middle Tier */}
-        <motion.g
-          animate={{ skewX: [0.9, -0.9, 0.9] }}
-          transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '160px 225px' }}
-        >
-          <path
-            d="M160 116 L76 226 Q160 242 244 226 Z"
-            fill="url(#treeTierMid)"
-          />
+        <g>
+          <path d="M160 116 L76 226 Q160 242 244 226 Z" fill="url(#treeTierMid)" />
           <path
             d="M94 212 Q125 224 160 218 Q195 224 226 212 L240 224 Q160 238 80 224 Z"
             fill="#FFFFFF"
             opacity="0.85"
           />
-        </motion.g>
+        </g>
 
         {/* Top Tier */}
-        <motion.g
-          animate={{ skewX: [-1, 1, -1] }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '160px 168px' }}
-        >
-          <path
-            d="M160 66 L102 164 Q160 178 218 164 Z"
-            fill="url(#treeTierTop)"
-          />
+        <g>
+          <path d="M160 66 L102 164 Q160 178 218 164 Z" fill="url(#treeTierTop)" />
           <path
             d="M116 150 Q138 160 160 154 Q182 160 204 150 L214 162 Q160 174 106 162 Z"
             fill="#FFFFFF"
             opacity="0.88"
           />
-        </motion.g>
+        </g>
 
         {/* Garland Curves */}
         <path
@@ -154,95 +128,72 @@ export function AnimatedChristmasTree({
           opacity="0.85"
         />
 
-        {/* Twinkling Multi-Color Fairy Lights (Christmas + Google Colors) */}
+        {/* Twinkling Multi-Color Fairy Lights (opacity-only for smooth GPU compositing) */}
         {FAIRY_LIGHTS.map((light, i) => (
-          <motion.g key={i}>
+          <g key={i}>
             <motion.circle
               cx={light.cx}
               cy={light.cy}
-              r={9}
+              r={8.5}
               fill={light.color}
-              animate={{ opacity: [0.1, 0.45, 0.1], scale: [0.8, 1.3, 0.8] }}
-              transition={{
-                duration: 1.8,
-                repeat: Infinity,
-                delay: light.delay,
-                ease: 'easeInOut',
-              }}
-              style={{ transformOrigin: `${light.cx}px ${light.cy}px` }}
+              animate={prefersReduced ? { opacity: 0.28 } : { opacity: [0.12, 0.44, 0.12] }}
+              transition={
+                prefersReduced
+                  ? undefined
+                  : { duration: 2.1, repeat: Infinity, delay: light.delay, ease: 'easeInOut' }
+              }
             />
-            <motion.circle
+            <circle
               cx={light.cx}
               cy={light.cy}
               r={4.2}
               fill={light.color}
               stroke="#FFFFFF"
               strokeWidth="1"
-              animate={{ opacity: [0.6, 1, 0.6] }}
-              transition={{
-                duration: 1.8,
-                repeat: Infinity,
-                delay: light.delay,
-                ease: 'easeInOut',
-              }}
             />
-          </motion.g>
+          </g>
         ))}
 
-        {/* Pulsing Glowing Star Topper */}
+        {/* Glowing Star Topper */}
         <motion.circle
           cx="160"
           cy="52"
           r="28"
           fill="url(#starGlow)"
-          animate={{ scale: [0.9, 1.22, 0.9], opacity: [0.65, 1, 0.65] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '160px 52px' }}
+          animate={prefersReduced ? { opacity: 0.8 } : { opacity: [0.6, 1, 0.6] }}
+          transition={
+            prefersReduced ? undefined : { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }
+          }
         />
-        <motion.polygon
+        <polygon
           points="160,26 167,43 185,44 171,56 175,74 160,64 145,74 149,56 135,44 153,43"
           fill="#FBBC05"
           stroke="#FEF08A"
           strokeWidth="2"
-          animate={{ scale: [1, 1.08, 1], rotate: [-4, 4, -4] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '160px 52px' }}
         />
 
-        {/* Floating Gift Boxes Around Base */}
+        {/* Gift Boxes Around Base */}
         {!isCompact && (
           <>
-            {/* Left Blue/White Gift */}
-            <motion.g
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-            >
+            <g>
               <rect x="74" y="294" width="36" height="30" rx="5" fill="#4285F4" stroke="#FFFFFF" strokeWidth="1.5" />
               <rect x="89" y="294" width="6" height="30" fill="#FBBC05" />
               <rect x="74" y="306" width="36" height="6" fill="#FBBC05" />
-            </motion.g>
+            </g>
 
-            {/* Right Red/Gold Gift */}
-            <motion.g
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-            >
+            <g>
               <rect x="208" y="290" width="40" height="34" rx="5" fill="#EA4335" stroke="#FFFFFF" strokeWidth="1.5" />
               <rect x="225" y="290" width="6" height="34" fill="#FFFFFF" />
               <rect x="208" y="304" width="40" height="6" fill="#FFFFFF" />
-            </motion.g>
+            </g>
 
-            {/* Small Green Gift */}
-            <motion.g
-              animate={{ y: [0, -4, 0] }}
-              transition={{ duration: 2.9, repeat: Infinity, ease: 'easeInOut', delay: 0.9 }}
-            >
+            <g>
               <rect x="116" y="304" width="24" height="22" rx="4" fill="#34A853" stroke="#FFFFFF" strokeWidth="1.5" />
               <rect x="126" y="304" width="4" height="22" fill="#FBBC05" />
-            </motion.g>
+            </g>
           </>
         )}
-      </motion.svg>
+      </svg>
     </div>
   );
 }

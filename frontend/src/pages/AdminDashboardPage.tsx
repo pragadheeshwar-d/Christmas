@@ -270,7 +270,7 @@ export function AdminDashboardPage() {
       {/* Admin Top Bar */}
       <header className="border-b border-[#34516B] bg-[#07182D]/85 backdrop-blur-xl px-4 sm:px-6 h-14 flex items-center justify-between">
         <div className="font-display font-bold text-white tracking-wide text-sm sm:text-base">
-          Christmas Quiz 2026 <span className="text-[#66D9EF] font-sans text-xs font-semibold ml-1.5">ADMIN</span>
+          TechXmas 2026 · by GDGoC KCE <span className="text-[#66D9EF] font-sans text-xs font-semibold ml-1.5">ADMIN</span>
         </div>
         <div className="flex items-center gap-3 text-xs">
           <a

@@ -58,7 +58,7 @@ export function RegistrationReceipt({
         registrationId: teamCode,
         teamName,
         teamLeadName: teamLead.fullName,
-        event: 'GDGoC KCE x CHRISTMAS 2026',
+        event: 'TechXmas 2026 · by GDGoC KCE',
       }),
     [teamCode, teamName, teamLead.fullName]
   );
@@ -90,7 +90,7 @@ export function RegistrationReceipt({
         },
       });
       const link = document.createElement('a');
-      link.download = `GDGoC-Christmas-Receipt-${teamCode}.png`;
+      link.download = `TechXmas-2026-Receipt-${teamCode}.png`;
       link.href = dataUrl;
       link.click();
       setDownloadState('done');
@@ -128,9 +128,9 @@ export function RegistrationReceipt({
                   />
                   <div>
                     <h1 className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 flex items-center gap-1.5">
-                      <span>GDGoC KCE</span>
-                      <span className="text-[#EA4335]">×</span>
-                      <span className="text-[#D92626]">CHRISTMAS</span>
+                      <span className="text-[#D92626]">TechXmas</span>
+                      <span>2026</span>
+                      <span className="text-xs font-semibold text-slate-500">· by GDGoC KCE</span>
                     </h1>
                     <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
                       OFFICIAL TEAM REGISTRATION RECEIPT
@@ -148,7 +148,7 @@ export function RegistrationReceipt({
                 <span>Issued: {timestamp}</span>
                 <span className="inline-flex items-center gap-1 text-sky-700 font-semibold">
                   <Sparkles className="w-3.5 h-3.5 text-[#4285F4]" />
-                  Christmas Tech Quest 2026
+                  Help Santa and Save Christmas
                 </span>
               </div>
             </div>

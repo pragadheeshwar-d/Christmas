@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { Gift, Snowflake, Sparkles, Star } from 'lucide-react';
 
 export function GoogleColorBar({ className = '' }: { className?: string }) {
@@ -7,9 +7,11 @@ export function GoogleColorBar({ className = '' }: { className?: string }) {
 }
 
 export function GdgocLogo({ compact = false }: { compact?: boolean }) {
+  const prefersReduced = useReducedMotion();
+
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
-      {/* Transparent Circular GDG Logo with Holly Star Accent */}
+      {/* Circular GDG Logo with Holly Star Accent */}
       <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-transparent shrink-0">
         <img
           src="/gdg-logo.svg"
@@ -17,26 +19,25 @@ export function GdgocLogo({ compact = false }: { compact?: boolean }) {
           className="w-9 h-9 rounded-full object-contain"
         />
         <motion.span
-          animate={{ rotate: [0, 15, -15, 0], scale: [1, 1.15, 1] }}
-          transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+          animate={prefersReduced ? undefined : { rotate: [0, 12, -12, 0] }}
+          transition={prefersReduced ? undefined : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#15803D] border border-white flex items-center justify-center shadow-xs"
         >
           <Star className="w-2.5 h-2.5 text-[#F59E0B] fill-[#F59E0B]" />
         </motion.span>
       </div>
-      <div className="leading-none">
-        <div className="flex items-center gap-1.5">
-          <span className="font-display font-extrabold text-sm sm:text-base tracking-tight text-slate-900">
-            GDGoC KCE
+      <div className="leading-tight">
+        <div className="flex items-baseline gap-1">
+          <span className="font-display font-black text-sm sm:text-base tracking-tight text-[#C81E1E]">
+            TechXmas
           </span>
-          <span className="text-xs font-extrabold text-[#C81E1E]">×</span>
-          <span className="font-festive font-extrabold text-xs sm:text-sm text-[#C81E1E] tracking-wide">
-            CHRISTMAS
+          <span className="font-festive font-extrabold text-sm sm:text-base text-slate-900">
+            2026
           </span>
         </div>
         {!compact && (
-          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 mt-0.5 block">
-            Tech Quest 2026
+          <span className="text-[10px] font-semibold tracking-[0.12em] text-slate-500 block">
+            by GDGoC KCE
           </span>
         )}
       </div>
@@ -69,6 +70,7 @@ export function HollyCornerAccent({ className = '' }: { className?: string }) {
 }
 
 export function FairyLightGarland({ className = '' }: { className?: string }) {
+  const prefersReduced = useReducedMotion();
   const bulbs = [
     { x: 60, y: 20, color: '#F59E0B', delay: 0 },
     { x: 150, y: 28, color: '#DC2626', delay: 0.3 },
@@ -102,9 +104,12 @@ export function FairyLightGarland({ className = '' }: { className?: string }) {
               cy={b.y}
               r={10}
               fill={b.color}
-              animate={{ opacity: [0.15, 0.5, 0.15], scale: [0.85, 1.25, 0.85] }}
-              transition={{ duration: 2, repeat: Infinity, delay: b.delay, ease: 'easeInOut' }}
-              style={{ transformOrigin: `${b.x}px ${b.y}px` }}
+              animate={prefersReduced ? { opacity: 0.3 } : { opacity: [0.16, 0.48, 0.16] }}
+              transition={
+                prefersReduced
+                  ? undefined
+                  : { duration: 2.2, repeat: Infinity, delay: b.delay, ease: 'easeInOut' }
+              }
             />
             <circle cx={b.x} cy={b.y} r={4.5} fill={b.color} stroke="#FFFFFF" strokeWidth="1" />
           </g>
@@ -148,33 +153,34 @@ export function SnowWaveDivider({
 }
 
 export function FloatingChristmasElements({ variant = 'hero' }: { variant?: 'hero' | 'light' }) {
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const prefersReduced = useReducedMotion();
+  const mouseX = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 55, damping: 22 });
+  const xNeg10 = useTransform(smoothX, (v) => v * -10);
+  const xPos14 = useTransform(smoothX, (v) => v * 14);
+  const xPos10 = useTransform(smoothX, (v) => v * 10);
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+    if (prefersReduced) return;
 
     const onMove = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      setMouse({ x: nx, y: ny });
+      mouseX.set((e.clientX / window.innerWidth - 0.5) * 2);
     };
     window.addEventListener('mousemove', onMove, { passive: true });
     return () => window.removeEventListener('mousemove', onMove);
-  }, []);
+  }, [mouseX, prefersReduced]);
 
   const isHero = variant === 'hero';
 
   return (
     <div aria-hidden="true" className="no-print pointer-events-none absolute inset-0 overflow-hidden">
       <motion.div
-        animate={{ y: [0, -14, 0], rotate: [0, 12, 0], x: mouse.x * -10 }}
-        transition={{
-          y: { duration: 5.5, repeat: Infinity, ease: 'easeInOut' },
-          rotate: { duration: 7, repeat: Infinity, ease: 'easeInOut' },
-          x: { type: 'spring', stiffness: 60, damping: 20 },
-        }}
-        className={`hidden md:flex absolute top-14 left-[4%] p-3 rounded-2xl backdrop-blur-md border shadow-lg ${
+        style={prefersReduced ? undefined : { x: xNeg10 }}
+        animate={prefersReduced ? undefined : { y: [0, -12, 0] }}
+        transition={
+          prefersReduced ? undefined : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
+        }
+        className={`hidden md:flex absolute top-14 left-[4%] p-3 rounded-2xl border shadow-lg will-change-transform ${
           isHero
             ? 'bg-white/15 border-white/30 text-white'
             : 'bg-sky-50/90 border-sky-200 text-sky-500'
@@ -184,13 +190,14 @@ export function FloatingChristmasElements({ variant = 'hero' }: { variant?: 'her
       </motion.div>
 
       <motion.div
-        animate={{ y: [0, 12, 0], rotate: [0, -8, 0], x: mouse.x * 14 }}
-        transition={{
-          y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
-          rotate: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
-          x: { type: 'spring', stiffness: 60, damping: 20 },
-        }}
-        className={`hidden lg:flex absolute bottom-28 left-[8%] p-3 rounded-2xl backdrop-blur-md border shadow-lg ${
+        style={prefersReduced ? undefined : { x: xPos14 }}
+        animate={prefersReduced ? undefined : { y: [0, 10, 0] }}
+        transition={
+          prefersReduced
+            ? undefined
+            : { duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }
+        }
+        className={`hidden lg:flex absolute bottom-28 left-[8%] p-3 rounded-2xl border shadow-lg will-change-transform ${
           isHero
             ? 'bg-white/15 border-white/30 text-[#F59E0B]'
             : 'bg-rose-50/90 border-rose-200 text-[#DC2626]'
@@ -200,13 +207,14 @@ export function FloatingChristmasElements({ variant = 'hero' }: { variant?: 'her
       </motion.div>
 
       <motion.div
-        animate={{ y: [0, -10, 0], scale: [1, 1.08, 1], x: mouse.x * 10 }}
-        transition={{
-          y: { duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.8 },
-          scale: { duration: 3.5, repeat: Infinity, ease: 'easeInOut' },
-          x: { type: 'spring', stiffness: 60, damping: 20 },
-        }}
-        className="hidden lg:flex absolute top-20 right-[6%] items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-sky-200 shadow-md"
+        style={prefersReduced ? undefined : { x: xPos10 }}
+        animate={prefersReduced ? undefined : { y: [0, -9, 0] }}
+        transition={
+          prefersReduced
+            ? undefined
+            : { duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }
+        }
+        className="hidden lg:flex absolute top-20 right-[6%] items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-sky-200 shadow-md will-change-transform"
       >
         <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
         <span className="w-2 h-2 rounded-full bg-[#4285F4]" />
