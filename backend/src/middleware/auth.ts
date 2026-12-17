@@ -32,7 +32,14 @@ export function verifySessionToken(token: string): AuthPayload | null {
 }
 
 export function requireAuth(req: Request, res: Response, next: NextFunction): void {
-  const token = req.cookies?.[SESSION_COOKIE_NAME];
+  const cookieToken = req.cookies?.[SESSION_COOKIE_NAME];
+  const authHeader = req.headers.authorization;
+  const bearerToken =
+    typeof authHeader === 'string' && authHeader.startsWith('Bearer ')
+      ? authHeader.slice(7).trim()
+      : undefined;
+
+  const token = cookieToken || bearerToken;
   if (!token) {
     res.status(401).json({ error: 'Authentication required' });
     return;
