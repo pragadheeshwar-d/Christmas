@@ -92,7 +92,7 @@ export function LandingPage() {
       {/* ============================================================
           ABOVE-THE-FOLD: SPLIT-SCREEN HERO (LEFT) + REGISTRATION (RIGHT)
          ============================================================ */}
-      <section className="relative bg-gradient-to-br from-[#C81E1E] via-[#DC2626] to-[#991B1B] text-white pb-24 sm:pb-28 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[#C94A4A] via-[#D65A5A] to-[#A83838] text-white pb-24 sm:pb-28 overflow-hidden">
         {/* Traditional Twinkling Fairy-Light Garland */}
         <FairyLightGarland />
 
