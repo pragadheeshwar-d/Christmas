@@ -47,8 +47,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       {/* 3-Second Santa Claus Page-Loading Intro */}
       <SantaLoader />
 
-      {/* Full-Page Continuous Snowfall (No Pause/Play Controls) */}
-      <SnowfallCanvas enabled={true} density={72} />
+      {/* Full-Page Continuous Heavy Snowfall (No Pause/Play Controls) */}
+      <SnowfallCanvas enabled={true} density={190} />
 
       {/* Minimal Sticky Navbar (No Login Button) */}
       <header
