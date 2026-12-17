@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <clipPath id="circleClip">
+      <circle cx="64" cy="64" r="60" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#circleClip)">
+    <!-- Subtle translucent glass circle border (transparent background) -->
+    <circle cx="64" cy="64" r="59" stroke="rgba(148,163,184,0.35)" stroke-width="2" fill="none" />
+    <!-- Left Bracket: Red top + Blue bottom -->
+    <path d="M53.5 41.5L27.5 56.5C23.5 58.8 23.5 64.5 27.5 66.8L53.5 81.8" stroke="#EA4335" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M27.5 64L53.5 81.8" stroke="#4285F4" stroke-width="11" stroke-linecap="round" />
+    <!-- Right Bracket: Green top + Yellow bottom -->
+    <path d="M74.5 41.5L100.5 56.5C104.5 58.8 104.5 64.5 100.5 66.8L74.5 81.8" stroke="#34A853" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M100.5 64L74.5 81.8" stroke="#FBBC05" stroke-width="11" stroke-linecap="round" />
+  </g>
+</svg>

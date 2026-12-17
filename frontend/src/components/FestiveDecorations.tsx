@@ -9,18 +9,17 @@ export function GoogleColorBar({ className = '' }: { className?: string }) {
 export function GdgocLogo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
-      {/* Google-styled angled bracket mark with holly star accent */}
-      <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-white shadow-sm border border-sky-200/80 shrink-0">
-        <svg viewBox="0 0 36 24" className="w-6 h-4" aria-hidden="true">
-          <path d="M11 4L3 12L11 20" stroke="#EA4335" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <path d="M11 4L3 12" stroke="#4285F4" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-          <path d="M25 4L33 12L25 20" stroke="#34A853" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <path d="M25 4L33 12" stroke="#FBBC05" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-        </svg>
+      {/* Transparent Circular GDG Logo with Holly Star Accent */}
+      <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-transparent shrink-0">
+        <img
+          src="/gdg-logo.svg"
+          alt="GDGoC KCE Logo"
+          className="w-9 h-9 rounded-full object-contain"
+        />
         <motion.span
           animate={{ rotate: [0, 15, -15, 0], scale: [1, 1.15, 1] }}
           transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#15803D] border border-white flex items-center justify-center shadow-xs"
+          className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#15803D] border border-white flex items-center justify-center shadow-xs"
         >
           <Star className="w-2.5 h-2.5 text-[#F59E0B] fill-[#F59E0B]" />
         </motion.span>

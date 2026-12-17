@@ -131,9 +131,11 @@ export function RegistrationReceipt({
           <div className="px-6 sm:px-8 pt-6 pb-5 bg-gradient-to-b from-sky-50/80 to-white border-b border-dashed border-sky-200">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-[#EA4335]">
-                  <Snowflake className="w-5 h-5" />
-                </div>
+                <img
+                  src="/gdg-logo.svg"
+                  alt="GDGoC KCE Logo"
+                  className="w-9 h-9 rounded-full object-contain shrink-0"
+                />
                 <div>
                   <h1 className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 flex items-center gap-1.5">
                     <span>GDGoC KCE</span>
