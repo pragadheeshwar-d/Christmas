@@ -250,6 +250,7 @@ export function SideRegistrationCard({
     member: MemberFields,
     setMember: React.Dispatch<React.SetStateAction<MemberFields>>
   ) => {
+    const departments = ['CSE', 'IT', 'CY', 'AD', 'ECE', 'EEE', 'VLSI', 'CIVIL', 'MECH'];
     const fields: Array<{
       key: keyof MemberFields;
       label: string;
@@ -257,9 +258,9 @@ export function SideRegistrationCard({
       type: string;
       autoComplete?: string;
     }> = [
-      { key: 'fullName', label: 'Full Name', placeholder: 'e.g. Aarav Sharma', type: 'text', autoComplete: 'name' },
-      { key: 'rollNumber', label: 'Roll Number', placeholder: 'e.g. 23CS042', type: 'text' },
-      { key: 'department', label: 'Department', placeholder: 'e.g. CSE / IT / ECE', type: 'text' },
+      { key: 'fullName', label: 'Full Name', placeholder: 'e.g. Sriram', type: 'text', autoComplete: 'name' },
+      { key: 'rollNumber', label: 'Roll Number', placeholder: 'e.g. 717825F101', type: 'text' },
+      { key: 'department', label: 'Department', placeholder: 'Select Department', type: 'select' },
       { key: 'email', label: 'Email Address', placeholder: 'e.g. name@college.edu', type: 'email', autoComplete: 'email' },
     ];
 
@@ -278,31 +279,62 @@ export function SideRegistrationCard({
                 {f.label} <span className="text-[#DC2626]" aria-hidden="true">*</span>
               </label>
               <div className="relative">
-                <input
-                  id={inputId}
-                  name={fieldKey}
-                  type={f.type}
-                  required
-                  autoComplete={f.autoComplete}
-                  autoCapitalize={f.type === 'email' ? 'none' : undefined}
-                  spellCheck={f.type === 'email' ? false : undefined}
-                  value={member[f.key]}
-                  onChange={(e) => {
-                    setMember({ ...member, [f.key]: e.target.value });
-                    clearFieldError(fieldKey);
-                  }}
-                  placeholder={f.placeholder}
-                  aria-invalid={Boolean(err)}
-                  aria-describedby={err ? errorId : undefined}
-                  className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-white border text-slate-900 text-sm placeholder:text-slate-400 transition focus:outline-none focus:ring-4 ${
-                    err
-                      ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-red-100'
-                      : valid
-                        ? 'border-[#34A853] focus:border-[#38BDF8] focus:ring-sky-100'
-                        : 'border-sky-200 focus:border-[#38BDF8] focus:ring-sky-100'
-                  }`}
-                />
-                {valid && !err && (
+                {f.type === 'select' ? (
+                  <select
+                    id={inputId}
+                    name={fieldKey}
+                    required
+                    value={member[f.key]}
+                    onChange={(e) => {
+                      setMember({ ...member, [f.key]: e.target.value });
+                      clearFieldError(fieldKey);
+                    }}
+                    aria-invalid={Boolean(err)}
+                    aria-describedby={err ? errorId : undefined}
+                    className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-white border text-sm transition focus:outline-none focus:ring-4 cursor-pointer ${
+                      member[f.key] ? 'text-slate-900' : 'text-slate-400'
+                    } ${
+                      err
+                        ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-red-100'
+                        : valid
+                          ? 'border-[#34A853] focus:border-[#38BDF8] focus:ring-sky-100'
+                          : 'border-sky-200 focus:border-[#38BDF8] focus:ring-sky-100'
+                    }`}
+                  >
+                    <option value="">{f.placeholder}</option>
+                    {departments.map((dept) => (
+                      <option key={dept} value={dept} className="text-slate-900">
+                        {dept}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id={inputId}
+                    name={fieldKey}
+                    type={f.type}
+                    required
+                    autoComplete={f.autoComplete}
+                    autoCapitalize={f.type === 'email' ? 'none' : undefined}
+                    spellCheck={f.type === 'email' ? false : undefined}
+                    value={member[f.key]}
+                    onChange={(e) => {
+                      setMember({ ...member, [f.key]: e.target.value });
+                      clearFieldError(fieldKey);
+                    }}
+                    placeholder={f.placeholder}
+                    aria-invalid={Boolean(err)}
+                    aria-describedby={err ? errorId : undefined}
+                    className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-white border text-slate-900 text-sm placeholder:text-slate-400 transition focus:outline-none focus:ring-4 ${
+                      err
+                        ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-red-100'
+                        : valid
+                          ? 'border-[#34A853] focus:border-[#38BDF8] focus:ring-sky-100'
+                          : 'border-sky-200 focus:border-[#38BDF8] focus:ring-sky-100'
+                    }`}
+                  />
+                )}
+                {valid && !err && f.type !== 'select' && (
                   <CheckCircle2
                     aria-hidden="true"
                     className="w-4 h-4 text-[#34A853] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"

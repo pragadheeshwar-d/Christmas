@@ -21,6 +21,7 @@ import {
   SnowWaveDivider,
 } from '../components/FestiveDecorations';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
+import { SantaSleighIntro } from '../components/SantaSleighIntro';
 import {
   RegisteredTeamData,
   SideRegistrationCard,
@@ -94,6 +95,9 @@ export function LandingPage() {
       <section className="relative bg-gradient-to-br from-[#C81E1E] via-[#DC2626] to-[#991B1B] text-white pb-24 sm:pb-28 overflow-hidden">
         {/* Traditional Twinkling Fairy-Light Garland */}
         <FairyLightGarland />
+
+        {/* Santa Claus Coming in His Sleigh Intro */}
+        <SantaSleighIntro />
 
         {/* Subtle Warm Gold & Ice Glow */}
         <div
@@ -316,6 +320,10 @@ export function LandingPage() {
             <p className="text-slate-600 text-sm sm:text-base">
               Two exciting stages from the Online Qualifier to the On-Campus Grand Finale.
             </p>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-[#15803D] text-xs sm:text-sm font-bold shadow-xs">
+              <Award className="w-4 h-4 shrink-0" />
+              <span>Participation Certificates will be generated for all participating teams!</span>
+            </div>
           </motion.div>
 
           {/* Interactive Alternating Timeline */}
