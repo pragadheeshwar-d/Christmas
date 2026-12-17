@@ -261,7 +261,7 @@ export function SideRegistrationCard({
       { key: 'fullName', label: 'Full Name', placeholder: 'e.g. Sriram', type: 'text', autoComplete: 'name' },
       { key: 'rollNumber', label: 'Roll Number', placeholder: 'e.g. 717825F101', type: 'text' },
       { key: 'department', label: 'Department', placeholder: 'Select Department', type: 'select' },
-      { key: 'email', label: 'Email Address', placeholder: 'e.g. name@college.edu', type: 'email', autoComplete: 'email' },
+      { key: 'email', label: 'Email Address', placeholder: 'e.g. 717825f101@kce.ac.in', type: 'email', autoComplete: 'email' },
     ];
 
     return (
