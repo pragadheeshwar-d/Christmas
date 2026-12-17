@@ -87,9 +87,9 @@ export function LoginPage() {
 
         {/* Right Side: Frosty Glass Login Card */}
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.45, delay: 0.08 }}
+          initial={{ opacity: 0, x: 55 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ type: 'spring', stiffness: 90, damping: 18, delay: 0.08 }}
           className="lg:col-span-5"
         >
           <div className="frost-card w-full rounded-3xl overflow-hidden shadow-2xl">

@@ -13,9 +13,9 @@ export function RulesPage() {
   return (
     <div className="min-h-[calc(100vh-8rem)] flex items-center w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 py-12">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
+        initial={{ opacity: 0, x: -48 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ type: 'spring', stiffness: 90, damping: 18 }}
         className="frost-card w-full rounded-3xl overflow-hidden"
       >
         <GoogleColorBar />
@@ -36,9 +36,9 @@ export function RulesPage() {
             {rules.map((rule, idx) => (
               <motion.li
                 key={rule}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: idx * 0.04 }}
+                initial={{ opacity: 0, x: idx % 2 === 0 ? -24 : 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ type: 'spring', stiffness: 110, damping: 18, delay: idx * 0.04 }}
                 className="flex items-start gap-3 p-4 rounded-2xl bg-white border border-sky-200/80 text-slate-700 text-sm sm:text-base shadow-xs"
               >
                 <CheckCircle2 className="w-5 h-5 text-[#34A853] shrink-0 mt-0.5" />

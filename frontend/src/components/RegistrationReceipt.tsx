@@ -113,9 +113,9 @@ export function RegistrationReceipt({
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 sm:py-16">
       <motion.div
-        initial={{ opacity: 0, y: 28, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+        initial={{ opacity: 0, x: 80, scale: 0.98 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 90, damping: 18 }}
         className="w-full max-w-xl"
       >
         {/* Top Serrated Thermal Edge */}

@@ -13,9 +13,9 @@ export function AboutPage() {
   return (
     <div className="min-h-[calc(100vh-8rem)] flex items-center w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 py-12">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
+        initial={{ opacity: 0, x: -48 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ type: 'spring', stiffness: 90, damping: 18 }}
         className="frost-card w-full rounded-3xl overflow-hidden relative"
       >
         <GoogleColorBar />

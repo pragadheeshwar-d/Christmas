@@ -40,24 +40,24 @@ export function FrostTransitionOverlay({ visible }: { visible: boolean }) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.28 }}
-          className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-gradient-to-br from-[#D92626]/90 via-sky-500/85 to-[#4285F4]/90 backdrop-blur-md"
+          initial={{ x: '100%', opacity: 0.9 }}
+          animate={{ x: '0%', opacity: 1 }}
+          exit={{ x: '-100%', opacity: 0.9 }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-gradient-to-r from-[#D92626] via-sky-500 to-[#4285F4] backdrop-blur-md"
         >
           <motion.div
-            initial={{ scale: 0.7, rotate: -25, opacity: 0 }}
-            animate={{ scale: 1.15, rotate: 90, opacity: 1 }}
-            exit={{ scale: 1.4, opacity: 0 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
+            initial={{ scale: 0.85, x: 40, opacity: 0 }}
+            animate={{ scale: 1, x: 0, opacity: 1 }}
+            exit={{ scale: 0.9, x: -40, opacity: 0 }}
+            transition={{ duration: 0.25 }}
             className="flex flex-col items-center gap-3 text-white"
           >
             <div className="w-16 h-16 rounded-2xl bg-white/20 border border-white/40 flex items-center justify-center shadow-2xl">
-              <Snowflake className="w-9 h-9 text-white" />
+              <Snowflake className="w-9 h-9 text-white animate-spin" />
             </div>
             <span className="font-display font-bold text-sm tracking-widest uppercase">
-              Opening Registration...
+              Sliding to Registration...
             </span>
           </motion.div>
         </motion.div>
@@ -66,23 +66,16 @@ export function FrostTransitionOverlay({ visible }: { visible: boolean }) {
   );
 }
 
-export function StaggerSection({
-  children,
-  className = '',
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
+export function HorizontalProgressSweep({ active = true }: { active?: boolean }) {
+  if (!active) return null;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div className="w-full h-1.5 bg-sky-100 overflow-hidden relative rounded-full">
+      <motion.div
+        initial={{ x: '-100%' }}
+        animate={{ x: '100%' }}
+        transition={{ duration: 1.15, repeat: Infinity, ease: 'easeInOut' }}
+        className="h-full w-1/2 rounded-full google-bar"
+      />
+    </div>
   );
 }

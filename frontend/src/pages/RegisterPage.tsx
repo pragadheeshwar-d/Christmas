@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { apiFetch } from '../services/api';
@@ -17,6 +17,8 @@ import {
   GoogleColorBar,
   SnowWaveDivider,
 } from '../components/FestiveDecorations';
+import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
+import { HorizontalProgressSweep } from '../components/MotionPrimitives';
 import { RegistrationReceipt } from '../components/RegistrationReceipt';
 
 interface MemberFields {
@@ -79,6 +81,7 @@ export function RegisterPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [initialSweep, setInitialSweep] = useState(true);
   const [registeredTeam, setRegisteredTeam] = useState<{
     teamCode: string;
     name: string;
@@ -87,6 +90,11 @@ export function RegisterPage() {
     member2: MemberFields;
     registeredAt: string;
   } | null>(null);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setInitialSweep(false), 850);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const markTouched = (key: string) => {
     setTouched((prev) => ({ ...prev, [key]: true }));
@@ -280,9 +288,9 @@ export function RegisterPage() {
 
     return (
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.12 + index * 0.08 }}
+        initial={{ opacity: 0, x: 55 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ type: 'spring', stiffness: 90, damping: 18, delay: 0.16 + index * 0.09 }}
         className="frost-card rounded-2xl overflow-hidden flex flex-col"
         style={{ borderTopWidth: '4px', borderTopColor: config.topColor }}
       >
@@ -388,36 +396,42 @@ export function RegisterPage() {
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-2.5">
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ type: 'spring', stiffness: 95, damping: 18 }}
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/95 text-slate-900 text-xs font-extrabold shadow-md"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#4285F4]" />
             <span>GDGoC KCE × CHRISTMAS TECH QUEST 2026</span>
           </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.08 }}
-            className="font-script text-2xl sm:text-3xl text-[#FEF08A]"
-          >
-            Join the
-          </motion.p>
+          <div className="flex items-center justify-center gap-3">
+            <AnimatedChristmasTree size="compact" />
+            <div className="text-left">
+              <motion.p
+                initial={{ opacity: 0, x: 25 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ type: 'spring', stiffness: 95, damping: 18, delay: 0.06 }}
+                className="font-script text-2xl sm:text-3xl text-[#FEF08A] leading-none"
+              >
+                Join the
+              </motion.p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12 }}
-            className="font-display text-3xl sm:text-5xl font-black tracking-tight text-white"
-          >
-            Christmas Challenge!
-          </motion.h1>
+              <motion.h1
+                initial={{ opacity: 0, x: 35 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ type: 'spring', stiffness: 95, damping: 18, delay: 0.1 }}
+                className="font-display text-3xl sm:text-5xl font-black tracking-tight text-white"
+              >
+                Christmas Challenge!
+              </motion.h1>
+            </div>
+          </div>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.18 }}
+            initial={{ opacity: 0, x: -25 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ type: 'spring', stiffness: 95, damping: 18, delay: 0.14 }}
             className="text-sm sm:text-base text-rose-50 max-w-xl mx-auto"
           >
             Three minds. One team. Complete all required details carefully to receive your official
@@ -430,17 +444,18 @@ export function RegisterPage() {
         </div>
       </section>
 
-      {/* Main Registration Form Container */}
+      {/* Main Registration Form Container (Slides in Horizontally) */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 -mt-6 sm:-mt-8">
         <motion.form
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
+          initial={{ opacity: 0, x: 75 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ type: 'spring', stiffness: 90, damping: 18 }}
           onSubmit={handleSubmit}
           noValidate
           className="frost-card rounded-3xl overflow-hidden"
         >
           <GoogleColorBar />
+          <HorizontalProgressSweep active={initialSweep || submitting} />
 
           <div className="p-6 sm:p-10 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-100 pb-5">
@@ -468,8 +483,13 @@ export function RegisterPage() {
               </div>
             )}
 
-            {/* Step 1: Team Details */}
-            <section className="space-y-3">
+            {/* Step 1: Team Details (Horizontal Slide-In) */}
+            <motion.section
+              initial={{ opacity: 0, x: 45 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ type: 'spring', stiffness: 95, damping: 18, delay: 0.08 }}
+              className="space-y-3"
+            >
               <div className="flex items-center gap-2.5">
                 <span className="w-7 h-7 rounded-full bg-[#4285F4] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
                   1
@@ -528,7 +548,7 @@ export function RegisterPage() {
                   </p>
                 )}
               </div>
-            </section>
+            </motion.section>
 
             {/* Step 2: Meet Your Team (3 Columns) */}
             <section className="space-y-4">

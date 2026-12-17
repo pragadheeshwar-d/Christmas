@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Home,
   Info,
@@ -17,6 +17,7 @@ import {
 import { useAuth } from '../hooks/useAuth';
 import { GdgocLogo, GoogleColorBar } from '../components/FestiveDecorations';
 import { SnowfallCanvas } from '../components/SnowfallCanvas';
+import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 import { TransitionProvider, useFrostNavigation } from '../contexts/TransitionContext';
 
 function AppLayoutInner({ children }: { children: React.ReactNode }) {
@@ -282,20 +283,42 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
         </nav>
       </dialog>
 
-      <main className="flex-1 relative z-10">{children}</main>
+      <main className="flex-1 relative z-10 overflow-x-hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, x: 48 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -48 }}
+            transition={{ type: 'spring', stiffness: 95, damping: 18 }}
+          >
+            {children}
+          </motion.div>
+        </AnimatePresence>
+      </main>
 
-      <footer className="no-print border-t border-sky-200/70 bg-white/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <div className="flex items-center gap-2 font-semibold text-slate-700">
-            <span className="inline-flex gap-1">
-              <span className="w-2 h-2 rounded-full bg-[#4285F4]" />
-              <span className="w-2 h-2 rounded-full bg-[#EA4335]" />
-              <span className="w-2 h-2 rounded-full bg-[#FBBC05]" />
-              <span className="w-2 h-2 rounded-full bg-[#34A853]" />
-            </span>
-            <span>GDGoC KCE × Christmas Tech Quest 2026</span>
+      <footer className="no-print relative z-10 border-t border-sky-200/70 bg-white/90 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="flex items-center gap-3 font-semibold text-slate-700">
+            <AnimatedChristmasTree size="compact" />
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex gap-1">
+                  <span className="w-2 h-2 rounded-full bg-[#4285F4]" />
+                  <span className="w-2 h-2 rounded-full bg-[#EA4335]" />
+                  <span className="w-2 h-2 rounded-full bg-[#FBBC05]" />
+                  <span className="w-2 h-2 rounded-full bg-[#34A853]" />
+                </span>
+                <span>GDGoC KCE × Christmas Tech Quest 2026</span>
+              </div>
+              <div className="text-[11px] font-normal text-slate-500 mt-0.5">
+                Test Your Knowledge. Celebrate the Spirit!
+              </div>
+            </div>
           </div>
-          <div>Test Your Knowledge. Celebrate the Spirit!</div>
+          <div className="text-slate-500 font-medium">
+            Dec 20 (Round 1 Online) &bull; Dec 22 (Campus Finale)
+          </div>
         </div>
       </footer>
     </div>
