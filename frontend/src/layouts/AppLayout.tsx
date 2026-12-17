@@ -170,7 +170,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <main className="flex-1 relative z-10 overflow-x-hidden">{children}</main>
 
       {/* Snow-Capped Traditional Christmas Footer */}
-      <footer className="no-print relative z-10 bg-gradient-to-b from-[#C94A4A] to-[#A83838] text-white">
+      <footer className="no-print relative z-10 bg-gradient-to-b from-[#B91C1C] to-[#991B1B] text-white">
         <SnowWaveDivider fill="#FFFDF9" flip />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
