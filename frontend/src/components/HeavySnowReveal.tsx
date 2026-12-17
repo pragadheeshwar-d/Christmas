@@ -67,7 +67,7 @@ export function HeavySnowReveal() {
           />
 
           {/* Dense Swirling Heavy Snowfall */}
-          <SnowfallCanvas enabled={true} density={220} zIndexClass="z-10" />
+          <SnowfallCanvas enabled={true} density={180} />
         </motion.div>
       )}
     </AnimatePresence>
