@@ -429,7 +429,7 @@ export function SideRegistrationCard({
               >
                 <div>
                   <label htmlFor="side-teamName" className="block text-xs font-bold text-slate-700 mb-1">
-                    Unique Team Name <span className="text-[#DC2626]" aria-hidden="true">*</span>
+                    Team Name <span className="text-[#DC2626]" aria-hidden="true">*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -442,7 +442,7 @@ export function SideRegistrationCard({
                         setTeamName(e.target.value);
                         clearFieldError('teamName');
                       }}
-                      placeholder="Enter Unique Team Name"
+                      placeholder="Team Name"
                       aria-invalid={Boolean(fieldErrors.teamName)}
                       className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-white border text-slate-900 text-sm placeholder:text-slate-400 transition focus:outline-none focus:ring-4 ${
                         fieldErrors.teamName
