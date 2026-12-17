@@ -8,7 +8,7 @@ export function GoogleColorBar({ className = '' }: { className?: string }) {
 
 export function GdgocLogo({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
+    <div className="inline-flex items-center gap-2.5 select-none px-3 py-1.5 rounded-2xl bg-white border border-sky-200/90 shadow-xs">
       {/* Transparent Circular GDG Logo with Holly Star Accent */}
       <div className="relative flex items-center justify-center w-9 h-9 rounded-full bg-transparent shrink-0">
         <img
@@ -31,12 +31,12 @@ export function GdgocLogo({ compact = false }: { compact?: boolean }) {
           </span>
           <span className="text-xs font-extrabold text-[#C81E1E]">×</span>
           <span className="font-festive font-extrabold text-xs sm:text-sm text-[#C81E1E] tracking-wide">
-            CHRISTMAS
+            TECHXMAS 2026
           </span>
         </div>
         {!compact && (
-          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 mt-0.5 block">
-            Tech Quest 2026
+          <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-sky-700 mt-0.5 block">
+            Help Santa &amp; Save Christmas
           </span>
         )}
       </div>

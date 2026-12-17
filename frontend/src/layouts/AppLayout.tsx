@@ -180,10 +180,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <div className="flex items-center gap-2 font-display font-extrabold text-base sm:text-lg">
                 <span>GDGoC KCE</span>
                 <span className="text-[#FEF08A]">×</span>
-                <span className="font-festive text-[#FEF08A]">CHRISTMAS</span>
+                <span className="font-festive text-[#FEF08A]">TECHXMAS 2026</span>
               </div>
               <p className="text-xs sm:text-sm text-rose-100 mt-1">
-                Christmas Tech Quest 2026 &bull; Dec 20 (Online) &amp; Dec 22 (Campus Finale)
+                Help Santa and Save Christmas &bull; Dec 20 (Online) &amp; Dec 22 (Campus Finale)
               </p>
             </div>
           </div>
