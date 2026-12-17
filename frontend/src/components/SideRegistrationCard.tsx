@@ -367,7 +367,7 @@ export function SideRegistrationCard({
       <HorizontalProgressSweep active={submitting} />
       <HollyCornerAccent className="absolute top-3 right-3 z-10" />
 
-      <form onSubmit={handleSubmit} noValidate className="p-6 sm:p-8 space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="p-5 sm:p-7 lg:p-8 space-y-4 sm:space-y-5">
         {/* Card Header */}
         <div className="pr-10">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-[#C81E1E] text-[11px] font-extrabold uppercase tracking-wider mb-2">
@@ -396,7 +396,7 @@ export function SideRegistrationCard({
               className="h-full google-bar rounded-full"
             />
           </div>
-          <div className="flex justify-between text-[11px] font-bold text-slate-500">
+          <div className="flex justify-between text-[10px] sm:text-[11px] font-bold text-slate-500">
             <span className={step >= 1 ? 'text-[#4285F4]' : ''}>1. Team &amp; Lead</span>
             <span className={step >= 2 ? 'text-[#FBBC05]' : ''}>2. Member 1</span>
             <span className={step >= 3 ? 'text-[#34A853]' : ''}>3. Member 2</span>

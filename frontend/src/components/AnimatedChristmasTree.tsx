@@ -28,7 +28,7 @@ export function AnimatedChristmasTree({
   return (
     <div
       className={`relative select-none flex items-center justify-center ${
-        isCompact ? 'w-20 h-24' : 'w-64 h-72 sm:w-80 sm:h-96 mx-auto'
+        isCompact ? 'w-20 h-24' : 'w-52 h-60 sm:w-64 sm:h-72 lg:w-72 lg:h-80 xl:w-80 xl:h-96 mx-auto lg:mx-0'
       }`}
       aria-hidden="true"
     >

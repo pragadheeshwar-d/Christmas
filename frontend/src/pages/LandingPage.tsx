@@ -107,54 +107,54 @@ export function LandingPage() {
 
         <FloatingChristmasElements variant="hero" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 lg:pt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-10 xl:gap-12 items-center">
             {/* LEFT COLUMN: Traditional Christmas Showcase (6 cols) */}
             <motion.div
               initial={{ opacity: 0, x: -60 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-              className="lg:col-span-6 text-center lg:text-left space-y-5"
+              className="lg:col-span-6 text-center lg:text-left space-y-4 sm:space-y-5"
             >
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 text-slate-900 shadow-lg border border-sky-200 text-xs sm:text-sm font-bold">
-                <span className="inline-flex gap-1">
+              <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/95 text-slate-900 shadow-lg border border-sky-200 text-[11px] sm:text-sm font-bold max-w-full">
+                <span className="inline-flex gap-1 shrink-0">
                   <span className="w-2 h-2 rounded-full bg-[#4285F4]" />
                   <span className="w-2 h-2 rounded-full bg-[#EA4335]" />
                   <span className="w-2 h-2 rounded-full bg-[#FBBC05]" />
                   <span className="w-2 h-2 rounded-full bg-[#34A853]" />
                 </span>
-                <span>GDGoC KCE Presents &bull; Christmas Tech Quest 2026</span>
+                <span className="truncate">GDGoC KCE Presents &bull; Christmas Tech Quest 2026</span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.04]">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.06]">
                 <span className="block text-white">Celebrate Code &amp;</span>
                 <span className="block text-[#FEF08A] mt-1">Christmas Spirit</span>
               </h1>
 
-              <p className="text-xl sm:text-2xl font-script text-[#E0F2FE] tracking-wide">
+              <p className="text-lg sm:text-2xl font-script text-[#E0F2FE] tracking-wide">
                 Three minds. One team. One unforgettable Christmas challenge.
               </p>
 
               {/* Quick-Glance Date Pills */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/30 backdrop-blur-md text-xs sm:text-sm font-bold text-white">
-                  <Calendar className="w-3.5 h-3.5 text-[#38BDF8]" />
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5 pt-1">
+                <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/15 border border-white/30 backdrop-blur-md text-xs sm:text-sm font-bold text-white">
+                  <Calendar className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                   Round 1: Dec 20 (Online)
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#15803D]/85 border border-emerald-300/40 backdrop-blur-md text-xs sm:text-sm font-bold text-white">
-                  <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
+                <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#15803D]/85 border border-emerald-300/40 backdrop-blur-md text-xs sm:text-sm font-bold text-white">
+                  <Sparkles className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
                   Finale: Dec 22 (On-Campus)
                 </span>
               </div>
 
               {/* Animated Traditional Christmas Tree */}
-              <div className="pt-2 flex justify-center lg:justify-start">
+              <div className="pt-1 flex justify-center lg:justify-start">
                 <AnimatedChristmasTree size="hero" />
               </div>
             </motion.div>
 
             {/* RIGHT COLUMN: Horizontal Sliding Multi-Step Side Registration Card (6 cols) */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none">
               <SideRegistrationCard onSuccess={(team) => setRegisteredTeam(team)} />
             </div>
           </div>
