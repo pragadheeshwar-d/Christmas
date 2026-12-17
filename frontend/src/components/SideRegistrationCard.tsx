@@ -5,9 +5,12 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
+  Check,
   CheckCircle2,
   Crown,
   Gift,
+  Receipt,
+  RotateCcw,
   Snowflake,
   User,
 } from 'lucide-react';
@@ -90,8 +93,14 @@ const stepSlideVariants = {
 
 export function SideRegistrationCard({
   onSuccess,
+  completedTeam,
+  onViewReceipt,
+  onResetRegistration,
 }: {
   onSuccess: (data: RegisteredTeamData) => void;
+  completedTeam?: RegisteredTeamData | null;
+  onViewReceipt?: () => void;
+  onResetRegistration?: () => void;
 }) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [direction, setDirection] = useState(1);
@@ -353,6 +362,19 @@ export function SideRegistrationCard({
     );
   };
 
+  const handleResetAll = () => {
+    setTeamName('');
+    setTeamLead(emptyMember());
+    setMember1(emptyMember());
+    setMember2(emptyMember());
+    setDeclaration(false);
+    setFieldErrors({});
+    setServerError('');
+    setDirection(-1);
+    setStep(1);
+    onResetRegistration?.();
+  };
+
   const progressWidth = step === 1 ? '33.33%' : step === 2 ? '66.66%' : '100%';
 
   return (
@@ -367,7 +389,82 @@ export function SideRegistrationCard({
       <HorizontalProgressSweep active={submitting} />
       <HollyCornerAccent className="absolute top-3 right-3 z-10" />
 
-      <form onSubmit={handleSubmit} noValidate className="p-5 sm:p-7 lg:p-8 space-y-4 sm:space-y-5">
+      <AnimatePresence mode="wait">
+        {completedTeam ? (
+          <motion.div
+            key="completed-view"
+            initial={{ opacity: 0, x: 55 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -55 }}
+            transition={{ type: 'spring', stiffness: 95, damping: 18 }}
+            className="p-6 sm:p-8 lg:p-10 text-center space-y-6"
+          >
+            {/* Animated Google Green Circular Checkmark */}
+            <motion.div
+              initial={{ scale: 0, rotate: -30 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.08 }}
+              className="w-20 h-20 rounded-full bg-[#34A853] text-white flex items-center justify-center mx-auto shadow-[0_14px_30px_-6px_rgba(52,168,83,0.55)] ring-8 ring-[#34A853]/15"
+            >
+              <Check className="w-10 h-10 stroke-[3]" />
+            </motion.div>
+
+            <div className="space-y-2">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Team Registered Successfully!
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto">
+                Your squad is confirmed for GDGoC KCE × Christmas Tech Quest 2026.
+              </p>
+            </div>
+
+            {/* Compact Summary Pill */}
+            <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 px-5 py-3 rounded-2xl bg-sky-50/90 border border-sky-200 shadow-xs">
+              <span className="font-extrabold text-sm text-slate-900">
+                {completedTeam.name}
+              </span>
+              <span className="hidden sm:inline text-sky-300">&bull;</span>
+              <span className="font-mono-code font-bold text-sm text-[#1967D2] bg-white px-2.5 py-0.5 rounded-lg border border-sky-200">
+                {completedTeam.teamCode}
+              </span>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <motion.button
+                type="button"
+                onClick={handleResetAll}
+                whileHover={{ y: -2, scale: 1.02 }}
+                whileTap={{ scale: 0.96 }}
+                className="crimson-btn flex-1 py-3 px-5 rounded-full font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Register Another Team</span>
+              </motion.button>
+
+              <motion.button
+                type="button"
+                onClick={() => onViewReceipt?.()}
+                whileHover={{ y: -2, scale: 1.01 }}
+                whileTap={{ scale: 0.97 }}
+                className="ice-btn flex-1 py-3 px-5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Receipt className="w-4 h-4 text-[#4285F4]" />
+                <span>View Receipt</span>
+              </motion.button>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.form
+            key="registration-form"
+            initial={{ opacity: 0, x: -45 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 45 }}
+            transition={{ type: 'spring', stiffness: 95, damping: 18 }}
+            onSubmit={handleSubmit}
+            noValidate
+            className="p-5 sm:p-7 lg:p-8 space-y-4 sm:space-y-5"
+          >
         {/* Card Header */}
         <div className="pr-10">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-[#C81E1E] text-[11px] font-extrabold uppercase tracking-wider mb-2">
@@ -609,7 +706,9 @@ export function SideRegistrationCard({
             </motion.button>
           )}
         </div>
-      </form>
+          </motion.form>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

@@ -84,7 +84,8 @@ const TIMELINE_MILESTONES = [
 ];
 
 export function LandingPage() {
-  const [registeredTeam, setRegisteredTeam] = useState<RegisteredTeamData | null>(null);
+  const [lastRegisteredTeam, setLastRegisteredTeam] = useState<RegisteredTeamData | null>(null);
+  const [receiptOpen, setReceiptOpen] = useState(false);
 
   return (
     <div id="top" className="relative overflow-hidden">
@@ -155,7 +156,18 @@ export function LandingPage() {
 
             {/* RIGHT COLUMN: Horizontal Sliding Multi-Step Side Registration Card (6 cols) */}
             <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none">
-              <SideRegistrationCard onSuccess={(team) => setRegisteredTeam(team)} />
+              <SideRegistrationCard
+                completedTeam={lastRegisteredTeam}
+                onSuccess={(team) => {
+                  setLastRegisteredTeam(team);
+                  setReceiptOpen(true);
+                }}
+                onViewReceipt={() => setReceiptOpen(true)}
+                onResetRegistration={() => {
+                  setLastRegisteredTeam(null);
+                  setReceiptOpen(false);
+                }}
+              />
             </div>
           </div>
         </div>
@@ -452,8 +464,8 @@ export function LandingPage() {
 
       {/* Post-Registration Official Receipt Modal */}
       <ReceiptModal
-        team={registeredTeam}
-        onClose={() => setRegisteredTeam(null)}
+        team={receiptOpen ? lastRegisteredTeam : null}
+        onClose={() => setReceiptOpen(false)}
       />
     </div>
   );
