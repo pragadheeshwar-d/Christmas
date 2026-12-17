@@ -415,7 +415,7 @@ export function SideRegistrationCard({
                 Team Registered Successfully!
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto">
-                Your squad is confirmed for GDGoC KCE × TechXmas 2026 — Help Santa and Save Christmas!
+                Your squad is confirmed for GDGoC KCE × Christmas Tech Quest 2026.
               </p>
             </div>
 

@@ -58,7 +58,7 @@ export function RegistrationReceipt({
         registrationId: teamCode,
         teamName,
         teamLeadName: teamLead.fullName,
-        event: 'GDGoC KCE x TECHXMAS 2026',
+        event: 'GDGoC KCE x CHRISTMAS 2026',
       }),
     [teamCode, teamName, teamLead.fullName]
   );
@@ -148,7 +148,7 @@ export function RegistrationReceipt({
                 <span>Issued: {timestamp}</span>
                 <span className="inline-flex items-center gap-1 text-sky-700 font-semibold">
                   <Sparkles className="w-3.5 h-3.5 text-[#4285F4]" />
-                  TechXmas 2026 &bull; Help Santa &amp; Save Christmas
+                  Christmas Tech Quest 2026
                 </span>
               </div>
             </div>

@@ -124,16 +124,16 @@ export function LandingPage() {
                   <span className="w-2 h-2 rounded-full bg-[#FBBC05]" />
                   <span className="w-2 h-2 rounded-full bg-[#34A853]" />
                 </span>
-                <span className="truncate">GDGoC KCE Presents &bull; TechXmas 2026</span>
+                <span className="truncate">GDGoC KCE Presents &bull; Christmas Tech Quest 2026</span>
               </div>
 
               <h1 className="font-display text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.06]">
-                <span className="block text-white">Help Santa &amp;</span>
-                <span className="block text-[#FEF08A] mt-1">Save Christmas</span>
+                <span className="block text-white">Celebrate Code &amp;</span>
+                <span className="block text-[#FEF08A] mt-1">Christmas Spirit</span>
               </h1>
 
               <p className="text-lg sm:text-2xl font-script text-[#E0F2FE] tracking-wide">
-                TechXmas 2026 &mdash; Three minds. One team. One festive mission.
+                Three minds. One team. One unforgettable Christmas challenge.
               </p>
 
               {/* Quick-Glance Date Pills */}
@@ -205,10 +205,10 @@ export function LandingPage() {
                 </h2>
 
                 <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-                  <strong>TechXmas 2026</strong> by{' '}
+                  <strong>Christmas Tech Quest 2026</strong> by{' '}
                   <strong className="text-slate-900">GDGoC KCE</strong> is a festive, two-stage
-                  team competition where you <strong>Help Santa and Save Christmas</strong> through
-                  problem solving, rapid-fire tech trivia, and holiday camaraderie.
+                  team competition crafted to bring college innovators together through problem
+                  solving, rapid-fire tech trivia, and holiday camaraderie.
                 </p>
 
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
