@@ -1,12 +1,13 @@
 <div align="center">
 
-<h1>🎄 Christmas Tech Quest – Operation: Save Christmas</h1>
+<h1>🎄 TechXmas 2026</h1>
+<h3><em>Help Santa and Save Christmas</em></h3>
 
 <p>
-  <img alt="Event" src="https://img.shields.io/badge/Christmas%20Tech%20Quest-2026-EA4335?style=for-the-badge">
+  <img alt="TechXmas 2026" src="https://img.shields.io/badge/TechXmas-2026-EA4335?style=for-the-badge">
   <img alt="Full-Stack" src="https://img.shields.io/badge/Full--Stack-React%20%2B%20Express-4285F4?style=for-the-badge">
-  <img alt="Database" src="https://img.shields.io/badge/PostgreSQL-Prisma%20ORM-34A853?style=for-the-badge&logo=postgresql&logoColor=white">
-  <img alt="Anti-Cheat" src="https://img.shields.io/badge/Exam%20Engine-Timed%20%26%20Monitored-FBBC05?style=for-the-badge">
+  <img alt="PostgreSQL + Prisma" src="https://img.shields.io/badge/PostgreSQL-Prisma%20ORM-34A853?style=for-the-badge&logo=postgresql&logoColor=white">
+  <img alt="Vercel + Render" src="https://img.shields.io/badge/Deploy-Vercel%20%2B%20Render-FBBC05?style=for-the-badge">
 </p>
 
 <p>
@@ -18,7 +19,7 @@
 
 </div>
 
-A full-stack online team registration, CMS administration, and timed anti-cheating examination platform built for **Christmas Tech Quest 2026** (GDGoC KCE). Three-member squads register for downloadable QR receipts, compete in randomized timed quizzes with automated scoring and tie-breakers, and organizers manage the entire event from a role-based admin dashboard.
+A full-stack online team registration, CMS administration, and timed anti-cheating examination platform for **TechXmas 2026** (GDGoC KCE). Three-member squads register for downloadable QR receipts, compete in randomized timed quizzes with automated scoring and tie-breakers, and organizers manage the event through a role-based admin dashboard.
 
 ---
 
@@ -27,12 +28,12 @@ A full-stack online team registration, CMS administration, and timed anti-cheati
 <table>
   <tr>
     <td align="center" width="33%"><h3>🎟️</h3><b>Team Registration & QR</b><br><sub>3-member sign-up with unique <code>CTQ-XXXXXX</code> codes and downloadable PNG QR receipts</sub></td>
-    <td align="center" width="33%"><h3>⏱️</h3><b>Timed Exam Engine</b><br><sub>Per-session shuffled questions & options, 15s heartbeats, auto-save, and auto-submit</sub></td>
+    <td align="center" width="33%"><h3>⏱️</h3><b>Timed Exam Engine</b><br><sub>Per-session shuffled questions & options, 15s heartbeats, instant answer saving, and timer auto-submit</sub></td>
     <td align="center" width="33%"><h3>🛡️</h3><b>Activity Monitoring</b><br><sub>Logs tab switches, window blur, copy/paste, and context menu events to the database</sub></td>
   </tr>
   <tr>
     <td align="center"><h3>🏆</h3><b>Scoring & Tie-Breakers</b><br><sub>Section-wise grading, deterministic ranking, top-10 shortlisting, and 5-min tie-break rounds</sub></td>
-    <td align="center"><h3>🎛️</h3><b>Organizer CMS & Admin</b><br><sub>Team approvals, question CRUD, draft/publish CMS with versioning, audit logs, and CSV export</sub></td>
+    <td align="center"><h3>🎛️</h3><b>Organizer CMS & Admin</b><br><sub>Team approvals, draft/publish CMS with version history, schedule/rules/announcements CRUD, and logs</sub></td>
     <td align="center"><h3>🔐</h3><b>Security & Fencing</b><br><sub>JWT cookie/Bearer auth, RBAC, Helmet, rate limiting, Zod validation, and primary write fencing</sub></td>
   </tr>
 </table>
@@ -42,22 +43,24 @@ A full-stack online team registration, CMS administration, and timed anti-cheati
 ## 🛠️ Tech Stack
 
 <p align="center">
-  <img alt="React 18" src="https://img.shields.io/badge/React-18.3-4285F4?style=flat-square&logo=react&logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.7-34A853?style=flat-square&logo=typescript&logoColor=white">
-  <img alt="Vite 6" src="https://img.shields.io/badge/Vite-6.1-FBBC05?style=flat-square&logo=vite&logoColor=black">
-  <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind%20CSS-4.0-4285F4?style=flat-square&logo=tailwindcss&logoColor=white">
-  <img alt="TanStack Query" src="https://img.shields.io/badge/TanStack%20Query-5.66-EA4335?style=flat-square&logo=reactquery&logoColor=white">
-  <img alt="Framer Motion" src="https://img.shields.io/badge/Framer%20Motion-15.0.3-34A853?style=flat-square&logo=framer&logoColor=white">
+  <img alt="React 18.3.1" src="https://img.shields.io/badge/React-18.3.1-4285F4?style=flat-square&logo=react&logoColor=white">
+  <img alt="TypeScript 5.7.3" src="https://img.shields.io/badge/TypeScript-5.7.3-34A853?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Vite 6.1.0" src="https://img.shields.io/badge/Vite-6.1.0-FBBC05?style=flat-square&logo=vite&logoColor=black">
+  <img alt="Tailwind CSS 4.0.6" src="https://img.shields.io/badge/Tailwind%20CSS-4.0.6-4285F4?style=flat-square&logo=tailwindcss&logoColor=white">
+  <img alt="React Router 7.1.5" src="https://img.shields.io/badge/React%20Router-7.1.5-EA4335?style=flat-square&logo=reactrouter&logoColor=white">
+  <img alt="TanStack Query 5.66.0" src="https://img.shields.io/badge/TanStack%20Query-5.66.0-FBBC05?style=flat-square&logo=reactquery&logoColor=black">
+  <img alt="Framer Motion 15.0.3" src="https://img.shields.io/badge/Framer%20Motion-15.0.3-34A853?style=flat-square&logo=framer&logoColor=white">
 </p>
 
 <p align="center">
-  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-22-34A853?style=flat-square&logo=nodedotjs&logoColor=white">
-  <img alt="Express 4" src="https://img.shields.io/badge/Express-4.21-4285F4?style=flat-square&logo=express&logoColor=white">
-  <img alt="Prisma ORM" src="https://img.shields.io/badge/Prisma-6.4-FBBC05?style=flat-square&logo=prisma&logoColor=black">
+  <img alt="Node.js 22" src="https://img.shields.io/badge/Node.js-22-34A853?style=flat-square&logo=nodedotjs&logoColor=white">
+  <img alt="Express 4.21.2" src="https://img.shields.io/badge/Express-4.21.2-4285F4?style=flat-square&logo=express&logoColor=white">
+  <img alt="Prisma 6.4.1" src="https://img.shields.io/badge/Prisma-6.4.1-FBBC05?style=flat-square&logo=prisma&logoColor=black">
   <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Database-4285F4?style=flat-square&logo=postgresql&logoColor=white">
-  <img alt="Vitest" src="https://img.shields.io/badge/Vitest-3.0-34A853?style=flat-square&logo=vitest&logoColor=white">
+  <img alt="Vitest 3.0.6" src="https://img.shields.io/badge/Vitest-3.0.6-34A853?style=flat-square&logo=vitest&logoColor=white">
   <img alt="k6" src="https://img.shields.io/badge/k6-Load%20Test-EA4335?style=flat-square&logo=k6&logoColor=white">
-  <img alt="Wrangler" src="https://img.shields.io/badge/Cloudflare%20Workers-Wrangler-FBBC05?style=flat-square&logo=cloudflareworkers&logoColor=black">
+  <img alt="Vercel" src="https://img.shields.io/badge/Frontend-Vercel-4285F4?style=flat-square&logo=vercel&logoColor=white">
+  <img alt="Render" src="https://img.shields.io/badge/Backend-Render-34A853?style=flat-square&logo=render&logoColor=white">
 </p>
 
 <details>
@@ -69,10 +72,10 @@ Christmas/
 ├── backend/
 │   ├── prisma/schema.prisma                     # Users, Teams, Exams, Sessions, CMS & Audit tables
 │   ├── src/
-│   │   ├── admin/       auth/       cms/        # Route modules
+│   │   ├── admin/       auth/       cms/        # Admin, Auth, and CMS API routes
 │   │   ├── config/      database/   exams/      # Env config, Prisma & seeders, Exam & Tie-break APIs
 │   │   ├── middleware/  scoring/    teams/      # Auth, fencing, error handler, grading, registration
-│   │   ├── app.ts       server.ts   worker.ts   # Express app, Node server, Cloudflare Worker entry
+│   │   ├── app.ts       server.ts               # Express app setup and Node.js server entry
 │   └── tests/scoring.test.ts                    # Vitest + Supertest security & RBAC tests
 ├── frontend/
 │   └── src/
@@ -82,8 +85,9 @@ Christmas/
 ├── tests/load/                                  # k6-100-users.js & node-100-users.mjs
 ├── docs/                                        # Deployment, security, and audit documentation
 ├── .env.example                                 # Environment template
-├── package.json                                 # Root workspace scripts
-├── render.yaml  vercel.json  wrangler.jsonc     # Deployment configurations
+├── package.json                                 # Root workspace helper scripts
+├── render.yaml                                  # Render web service config (backend API)
+└── vercel.json                                  # Vercel SPA build & rewrite config (frontend)
 ```
 
 </details>
@@ -100,7 +104,7 @@ Christmas/
 cp .env.example .env
 ```
 
-Set `DATABASE_URL`, `SESSION_SECRET` (32+ chars in production), `CORS_ORIGIN`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `.env`.
+Set `DATABASE_URL`, `SESSION_SECRET` (`>= 16` chars; 32+ recommended in production), `CORS_ORIGIN`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `.env`.
 
 <details>
 <summary><b>⚙️ All Environment Variables</b></summary>
@@ -139,7 +143,7 @@ npm --prefix backend run prisma:seed
 # Terminal 1 — Backend API (http://localhost:4000)
 npm --prefix backend run dev
 
-# Terminal 2 — Frontend App (http://localhost:5173)
+# Terminal 2 — Frontend App (http://localhost:5173, proxies /api to :4000)
 npm --prefix frontend run dev
 ```
 
@@ -153,14 +157,17 @@ npm --prefix frontend run dev
   </tr>
 </table>
 
-### 4️⃣ Verify & Test
+### 4️⃣ Verify & Deploy
 
 ```bash
 npm --prefix backend run typecheck   # TypeScript check
 npm --prefix backend test            # Vitest + Supertest security & RBAC tests
-npm --prefix frontend run build      # Production frontend bundle (requires VITE_API_URL)
+npm --prefix backend run build       # Compile backend to backend/dist
+npm --prefix frontend run build      # Build frontend to frontend/dist (requires VITE_API_URL)
 k6 run tests/load/k6-100-users.js    # 100-VU exam flow load test (requires k6)
 ```
+
+> **Deployment:** Frontend deploys to **Vercel** via `vercel.json` (`frontend/dist`, set `VITE_API_URL`), and the backend API deploys to **Render** via `render.yaml` (`backend/`, health check `/api/health`) backed by PostgreSQL.
 
 ---
 
