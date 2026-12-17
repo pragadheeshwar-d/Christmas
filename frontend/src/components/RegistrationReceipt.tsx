@@ -78,10 +78,19 @@ export function RegistrationReceipt({
     if (!receiptCaptureRef.current || downloadState === 'saving') return;
     setDownloadState('saving');
     try {
+      if (document.fonts?.ready) {
+        await document.fonts.ready;
+      }
+      const exportWidth = Math.max(576, receiptCaptureRef.current.offsetWidth);
       const dataUrl = await toPng(receiptCaptureRef.current, {
-        pixelRatio: 2,
+        pixelRatio: 3,
+        width: exportWidth,
         backgroundColor: '#ffffff',
         cacheBust: true,
+        style: {
+          width: `${exportWidth}px`,
+          maxWidth: 'none',
+        },
         filter: (node) => {
           if (node instanceof HTMLElement && node.dataset?.noCapture === 'true') {
             return false;
@@ -127,19 +136,20 @@ export function RegistrationReceipt({
                     className="w-10 h-6 object-contain shrink-0"
                   />
                   <div>
-                    <h1 className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#1E1E1E] flex items-center gap-1.5">
-                      <span>TechXmas</span>
-                      <span className="text-[#EA4335]">2026</span>
-                      <span className="text-xs font-semibold text-[#4285F4]">· by GDGoC KCE</span>
+                    <h1 className="font-display font-extrabold text-lg sm:text-xl tracking-normal text-[#1E1E1E] whitespace-nowrap">
+                      TechXmas <span className="text-[#EA4335]">2026</span>{' '}
+                      <span className="text-xs font-semibold text-[#4285F4] whitespace-nowrap">
+                        &middot; by GDGoC KCE
+                      </span>
                     </h1>
-                    <p className="text-[11px] font-mono-code font-bold uppercase tracking-[0.14em] text-[#434343]">
+                    <p className="text-[11px] font-mono-code font-bold uppercase tracking-[0.14em] text-[#434343] whitespace-nowrap">
                       OFFICIAL TEAM REGISTRATION RECEIPT
                     </p>
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#CCF6C5] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-xs font-bold tracking-wider uppercase">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#34A853]" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#CCF6C5] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-xs font-bold tracking-wider uppercase whitespace-nowrap shrink-0">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#34A853] shrink-0" />
                   CONFIRMED
                 </span>
               </div>
@@ -193,8 +203,8 @@ export function RegistrationReceipt({
 
               {/* Itemized Team Summary */}
               <div className="mt-6 space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-dashed border-[#1E1E1E]/25">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#434343]">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-dashed border-[#1E1E1E]/25">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#434343] whitespace-nowrap shrink-0">
                     Team Name
                   </span>
                   <span className="text-base font-extrabold text-[#1E1E1E]">{teamName}</span>
@@ -209,14 +219,14 @@ export function RegistrationReceipt({
                   <div className="p-3.5 rounded-xl bg-[#F0F0F0]/70 border border-[#1E1E1E]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-md bg-[#C3ECF6] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[10px] font-bold uppercase tracking-wider">
+                        <span className="px-2 py-0.5 rounded-md bg-[#C3ECF6] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[10px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
                           Team Lead
                         </span>
                         <span className="font-bold text-sm text-[#1E1E1E]">{teamLead.fullName}</span>
                       </div>
-                      <div className="text-xs text-[#434343] mt-0.5">{teamLead.email}</div>
+                      <div className="text-xs text-[#434343] mt-1">{teamLead.email}</div>
                     </div>
-                    <div className="text-xs font-semibold text-[#1E1E1E] sm:text-right">
+                    <div className="text-xs font-semibold text-[#1E1E1E] sm:text-right whitespace-nowrap shrink-0">
                       {teamLead.rollNumber} &bull; {teamLead.department}
                     </div>
                   </div>
@@ -224,12 +234,12 @@ export function RegistrationReceipt({
                   {/* Member 1 */}
                   <div className="p-3.5 rounded-xl bg-[#F0F0F0]/70 border border-[#1E1E1E]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-[#FFE7A5] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[10px] font-bold uppercase tracking-wider">
+                      <span className="px-2 py-0.5 rounded-md bg-[#FFE7A5] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[10px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
                         Member 1
                       </span>
                       <span className="font-bold text-sm text-[#1E1E1E]">{member1.fullName}</span>
                     </div>
-                    <div className="text-xs font-semibold text-[#1E1E1E] sm:text-right">
+                    <div className="text-xs font-semibold text-[#1E1E1E] sm:text-right whitespace-nowrap shrink-0">
                       {member1.rollNumber} &bull; {member1.department}
                     </div>
                   </div>
@@ -237,12 +247,12 @@ export function RegistrationReceipt({
                   {/* Member 2 */}
                   <div className="p-3.5 rounded-xl bg-[#F0F0F0]/70 border border-[#1E1E1E]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-[#CCF6C5] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[10px] font-bold uppercase tracking-wider">
+                      <span className="px-2 py-0.5 rounded-md bg-[#CCF6C5] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[10px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
                         Member 2
                       </span>
                       <span className="font-bold text-sm text-[#1E1E1E]">{member2.fullName}</span>
                     </div>
-                    <div className="text-xs font-semibold text-[#1E1E1E] sm:text-right">
+                    <div className="text-xs font-semibold text-[#1E1E1E] sm:text-right whitespace-nowrap shrink-0">
                       {member2.rollNumber} &bull; {member2.department}
                     </div>
                   </div>
@@ -250,10 +260,10 @@ export function RegistrationReceipt({
 
                 {/* Pass Type */}
                 <div className="pt-3 border-t border-dashed border-[#1E1E1E]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-bold uppercase tracking-wider text-[#434343]">
+                  <span className="font-bold uppercase tracking-wider text-[#434343] whitespace-nowrap shrink-0">
                     Entry Fee / Pass Type
                   </span>
-                  <span className="font-mono-code font-bold text-[#1E1E1E] bg-[#CCF6C5] px-2.5 py-1 rounded-lg border border-[#1E1E1E]">
+                  <span className="font-mono-code font-bold text-[#1E1E1E] bg-[#CCF6C5] px-2.5 py-1 rounded-lg border border-[#1E1E1E] whitespace-nowrap shrink-0">
                     CAMPUS PASS — FREE / CONFIRMED
                   </span>
                 </div>
