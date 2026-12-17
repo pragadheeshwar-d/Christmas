@@ -42,7 +42,7 @@ const emptyMember = (): MemberFields => ({
   email: '',
 });
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX = /^[^\s@]+@kce\.ac\.in$/i;
 
 function fireFestiveConfetti() {
   const reduced =
@@ -145,7 +145,7 @@ export function SideRegistrationCard({
       errors[`${prefix}.department`] = 'Department is required.';
     }
     if (!m.email.trim() || !EMAIL_REGEX.test(m.email.trim())) {
-      errors[`${prefix}.email`] = 'Valid email address is required.';
+      errors[`${prefix}.email`] = 'Valid @kce.ac.in email address is required.';
     }
   };
 

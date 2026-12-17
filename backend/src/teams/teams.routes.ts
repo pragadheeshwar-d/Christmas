@@ -11,7 +11,13 @@ const memberSchema = z.object({
   fullName: z.string().trim().min(2, 'Full name is required').max(100),
   rollNumber: z.string().trim().min(1, 'Roll number is required').max(50),
   department: z.string().trim().min(1, 'Department is required').max(100),
-  email: z.string().trim().email('Valid email address is required'),
+  email: z
+    .string()
+    .trim()
+    .email('Valid email address is required')
+    .refine((val) => val.toLowerCase().endsWith('@kce.ac.in'), {
+      message: 'Only @kce.ac.in email addresses are allowed',
+    }),
 });
 
 const registerTeamSchema = z.object({
