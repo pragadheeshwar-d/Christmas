@@ -6,19 +6,23 @@
   }
 
   body {
-    background-color: #07182D;
+    background-color: #F8FAFC;
     background-image:
-      linear-gradient(180deg, rgba(7, 24, 45, 0.42) 0%, rgba(16, 40, 68, 0.58) 100%),
-      url('/christmas-bg.jpg');
-    background-size: cover;
-    background-position: center;
+      radial-gradient(circle at 12% 10%, rgba(224, 242, 254, 0.9) 0%, transparent 45%),
+      radial-gradient(circle at 88% 15%, rgba(254, 226, 226, 0.55) 0%, transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(224, 242, 254, 0.7) 0%, transparent 50%);
     background-attachment: fixed;
-    color: #FFFFFF;
-    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0F172A;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 }
 
 .font-display {
+  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-festive {
   font-family: 'Cinzel', Georgia, serif;
 }
 
@@ -26,65 +30,181 @@
   font-family: 'Dancing Script', cursive;
 }
 
-.festive-card {
-  background: rgba(18, 43, 69, 0.72);
-  border: 1px solid #34516B;
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Google 4-color top accent bar */
+.google-bar {
+  background: linear-gradient(
+    90deg,
+    #4285F4 0%,
+    #4285F4 25%,
+    #EA4335 25%,
+    #EA4335 50%,
+    #FBBC05 50%,
+    #FBBC05 75%,
+    #34A853 75%,
+    #34A853 100%
+  );
+}
+
+/* Frosty Ice-Blue Glass Card */
+.frost-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(125, 211, 252, 0.55);
   box-shadow:
-    0 12px 35px -10px rgba(7, 24, 45, 0.75),
-    inset 0 1px 0 0 rgba(234, 246, 255, 0.14);
-  backdrop-filter: blur(12px);
+    0 20px 45px -15px rgba(14, 116, 144, 0.14),
+    0 8px 20px -8px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.festive-card:hover {
-  border-color: #66D9EF;
+.frost-card:hover {
+  border-color: rgba(56, 189, 248, 0.85);
   box-shadow:
-    0 16px 40px -10px rgba(7, 24, 45, 0.85),
-    0 0 24px -6px rgba(102, 217, 239, 0.25),
-    inset 0 1px 0 0 rgba(234, 246, 255, 0.22);
+    0 24px 50px -15px rgba(56, 189, 248, 0.22),
+    0 10px 25px -8px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
 }
 
-.gold-btn {
-  background: linear-gradient(180deg, #ef4d5a 0%, #E63946 55%, #c82333 100%);
+/* Festive Crimson Primary CTA */
+.crimson-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #EA4335 0%, #D92626 55%, #B91C1C 100%);
   color: #FFFFFF;
   box-shadow:
-    0 4px 18px rgba(230, 57, 70, 0.45),
+    0 10px 24px -6px rgba(217, 38, 38, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-.gold-btn:hover {
-  background: linear-gradient(180deg, #f46470 0%, #ef4d5a 55%, #E63946 100%);
+.crimson-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+
+.crimson-btn:hover::after {
+  left: 140%;
+}
+
+.crimson-btn:hover {
+  background: linear-gradient(135deg, #F05245 0%, #E02E2E 55%, #C81E1E 100%);
   box-shadow:
-    0 6px 24px rgba(230, 57, 70, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    0 14px 28px -6px rgba(217, 38, 38, 0.55),
+    0 0 0 3px rgba(125, 211, 252, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-@keyframes snowfall {
-  0% {
-    transform: translateY(-10vh) translateX(0);
-    opacity: 0;
+/* Ice-Blue Secondary CTA */
+.ice-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%);
+  color: #0F172A;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 6px 18px -6px rgba(56, 189, 248, 0.35);
+}
+
+.ice-btn:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #BAE6FD 100%);
+  border-color: #38BDF8;
+  box-shadow: 0 10px 22px -6px rgba(56, 189, 248, 0.45);
+}
+
+/* Perforated Thermal Receipt Edges */
+.receipt-serrated-top {
+  background-image: radial-gradient(circle at 10px 0, transparent 7px, #ffffff 7.5px);
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+}
+
+.receipt-serrated-bottom {
+  background-image: radial-gradient(circle at 10px 10px, transparent 7px, #ffffff 7.5px);
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Native <dialog> scroll containment per modern web guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+/* Floating Bobbing Keyframes */
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
   }
-  10% {
-    opacity: 0.75;
-  }
-  90% {
-    opacity: 0.75;
-  }
-  100% {
-    transform: translateY(105vh) translateX(18px);
-    opacity: 0;
+  50% {
+    transform: translateY(-10px) rotate(3deg);
   }
 }
 
-.snowflake {
-  animation: snowfall linear infinite;
+.animate-float-slow {
+  animation: floatBob 5s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatBob 3.8s ease-in-out infinite;
+}
+
+/* Visually hidden utility for screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snowflake {
+  .animate-float-slow,
+  .animate-float-medium {
     animation: none;
   }
-  .festive-card {
+  .crimson-btn::after {
+    display: none;
+  }
+  .frost-card {
     transition: none;
+  }
+}
+
+/* Print Styles for Official Registration Receipt */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .print-receipt {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
   }
 }

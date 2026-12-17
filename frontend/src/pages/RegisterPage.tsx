@@ -1,22 +1,23 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import confetti from 'canvas-confetti';
 import { apiFetch } from '../services/api';
 import {
-  CheckCircle2,
-  Users,
-  Sparkles,
+  AlertCircle,
   ArrowRight,
-  Loader2,
-  Home,
-  User,
-  FileText,
-  GraduationCap,
-  Mail,
+  CheckCircle2,
   Crown,
   Gift,
-  Send,
-  Info,
+  Snowflake,
+  Sparkles,
+  User,
 } from 'lucide-react';
+import {
+  FloatingChristmasElements,
+  GoogleColorBar,
+  SnowWaveDivider,
+} from '../components/FestiveDecorations';
+import { RegistrationReceipt } from '../components/RegistrationReceipt';
 
 interface MemberFields {
   fullName: string;
@@ -34,14 +35,38 @@ const emptyMember = (): MemberFields => ({
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const SNOWFLAKES = [
-  { left: '8%', delay: '0s', duration: '12s', size: 'w-1.5 h-1.5' },
-  { left: '22%', delay: '2s', duration: '14s', size: 'w-1 h-1' },
-  { left: '38%', delay: '4s', duration: '11s', size: 'w-2 h-2' },
-  { left: '55%', delay: '1s', duration: '15s', size: 'w-1.5 h-1.5' },
-  { left: '72%', delay: '3s', duration: '13s', size: 'w-1 h-1' },
-  { left: '89%', delay: '1.5s', duration: '12.5s', size: 'w-1.5 h-1.5' },
-];
+function fireFestiveConfetti() {
+  const reduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  const colors = ['#EA4335', '#4285F4', '#FBBC05', '#34A853', '#FFFFFF', '#38BDF8'];
+
+  confetti({
+    particleCount: 80,
+    spread: 75,
+    origin: { y: 0.6 },
+    colors,
+  });
+
+  window.setTimeout(() => {
+    confetti({
+      particleCount: 55,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0.08, y: 0.65 },
+      colors,
+    });
+    confetti({
+      particleCount: 55,
+      angle: 120,
+      spread: 55,
+      origin: { x: 0.92, y: 0.65 },
+      colors,
+    });
+  }, 180);
+}
 
 export function RegisterPage() {
   const [teamName, setTeamName] = useState('');
@@ -50,10 +75,30 @@ export function RegisterPage() {
   const [member2, setMember2] = useState<MemberFields>(emptyMember);
   const [declaration, setDeclaration] = useState(false);
 
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [registeredTeam, setRegisteredTeam] = useState<{ teamCode: string; name: string } | null>(null);
+  const [registeredTeam, setRegisteredTeam] = useState<{
+    teamCode: string;
+    name: string;
+    teamLead: MemberFields;
+    member1: MemberFields;
+    member2: MemberFields;
+    registeredAt: string;
+  } | null>(null);
+
+  const markTouched = (key: string) => {
+    setTouched((prev) => ({ ...prev, [key]: true }));
+  };
+
+  const isFieldValid = (key: string, value: string, isEmail = false): boolean => {
+    const trimmed = value.trim();
+    if (!trimmed) return false;
+    if (key === 'teamName' || key.endsWith('.fullName')) return trimmed.length >= 2;
+    if (isEmail) return EMAIL_REGEX.test(trimmed);
+    return trimmed.length >= 1;
+  };
 
   const validate = (): boolean => {
     const errors: Record<string, string> = {};
@@ -136,7 +181,16 @@ export function RegisterPage() {
         body: JSON.stringify(payload),
       });
 
-      setRegisteredTeam(res.team);
+      fireFestiveConfetti();
+      setRegisteredTeam({
+        teamCode: res.team.teamCode,
+        name: res.team.name,
+        teamLead: payload.teamLead,
+        member1: payload.member1,
+        member2: payload.member2,
+        registeredAt: new Date().toISOString(),
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setServerError(err instanceof Error ? err.message : 'Registration failed. Please try again.');
     } finally {
@@ -146,42 +200,14 @@ export function RegisterPage() {
 
   if (registeredTeam) {
     return (
-      <div className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center bg-[#060b18] px-4 py-16">
-        <div className="festive-card max-w-lg w-full rounded-3xl p-8 sm:p-10 text-center">
-          <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center mx-auto mb-5">
-            <CheckCircle2 className="w-9 h-9 text-emerald-400" />
-          </div>
-          <h1 className="font-display text-3xl font-bold text-white mb-2">
-            Registration Confirmed!
-          </h1>
-          <p className="text-sm text-slate-300 mb-6">
-            Your three-member team is registered for{' '}
-            <strong className="text-sky-100">Christmas Quiz 2026</strong>.
-          </p>
-
-          <div className="rounded-2xl bg-white/5 border border-sky-300/35 p-5 mb-6 space-y-3 text-left">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-slate-400">Team Name</span>
-              <span className="font-semibold text-white">{registeredTeam.name}</span>
-            </div>
-            <div className="h-px bg-sky-400/20" />
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-slate-400">Registration ID</span>
-              <span className="font-mono font-bold text-sky-300 text-base">
-                {registeredTeam.teamCode}
-              </span>
-            </div>
-          </div>
-
-          <Link
-            to="/"
-            className="gold-btn w-full py-3 px-6 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 transition"
-          >
-            <Home className="w-4 h-4" />
-            <span>Return to Event Homepage</span>
-          </Link>
-        </div>
-      </div>
+      <RegistrationReceipt
+        teamCode={registeredTeam.teamCode}
+        teamName={registeredTeam.name}
+        teamLead={registeredTeam.teamLead}
+        member1={registeredTeam.member1}
+        member2={registeredTeam.member2}
+        registeredAt={registeredTeam.registeredAt}
+      />
     );
   }
 
@@ -190,247 +216,404 @@ export function RegisterPage() {
     prefix: string,
     member: MemberFields,
     setMember: React.Dispatch<React.SetStateAction<MemberFields>>,
-    variant: 'lead' | 'member1' | 'member2'
+    variant: 'lead' | 'member1' | 'member2',
+    index: number
   ) => {
-    const accent =
+    const config =
       variant === 'lead'
         ? {
-            iconWrap: 'bg-sky-400/20 border-sky-300/50 text-sky-300',
-            text: 'text-sky-100',
-            line: 'from-red-400/70 via-red-400/20 to-transparent',
+            topColor: '#4285F4',
+            badgeBg: 'bg-[#4285F4]/12 text-[#1967D2] border-[#4285F4]/30',
+            role: 'CAPTAIN',
+            Icon: Crown,
           }
         : variant === 'member1'
           ? {
-              iconWrap: 'bg-emerald-500/15 border-emerald-400/45 text-emerald-300',
-              text: 'text-emerald-200',
-              line: 'from-emerald-400/70 via-emerald-400/20 to-transparent',
+              topColor: '#FBBC05',
+              badgeBg: 'bg-[#FBBC05]/18 text-[#B06000] border-[#FBBC05]/40',
+              role: 'TEAMMATE',
+              Icon: User,
             }
           : {
-              iconWrap: 'bg-rose-500/15 border-rose-400/45 text-rose-300',
-              text: 'text-rose-200',
-              line: 'from-rose-400/70 via-rose-400/20 to-transparent',
+              topColor: '#34A853',
+              badgeBg: 'bg-[#34A853]/15 text-[#1E8E3E] border-[#34A853]/30',
+              role: 'TEAMMATE',
+              Icon: User,
             };
 
+    const RoleIcon = config.Icon;
+
+    const fields: Array<{
+      key: keyof MemberFields;
+      label: string;
+      placeholder: string;
+      type: string;
+      autoComplete?: string;
+    }> = [
+      {
+        key: 'fullName',
+        label: 'Full Name',
+        placeholder: 'Full Name',
+        type: 'text',
+        autoComplete: 'name',
+      },
+      {
+        key: 'rollNumber',
+        label: 'Roll Number',
+        placeholder: 'Roll Number',
+        type: 'text',
+      },
+      {
+        key: 'department',
+        label: 'Department',
+        placeholder: 'Department',
+        type: 'text',
+      },
+      {
+        key: 'email',
+        label: 'Email Address',
+        placeholder: 'Email Address',
+        type: 'email',
+        autoComplete: 'email',
+      },
+    ];
+
     return (
-      <div className="space-y-4 pt-4 border-t-2 border-sky-300/25" style={{
-        borderTopColor:
-          variant === 'lead'
-            ? 'rgba(251, 191, 36, 0.75)'
-            : variant === 'member1'
-              ? 'rgba(52, 211, 153, 0.75)'
-              : 'rgba(251, 113, 133, 0.75)',
-      }}>
-        <div className="flex items-center justify-between">
-          <h4 className={`text-base font-bold tracking-wide ${accent.text}`}>{title}</h4>
-          <span className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
-            {variant === 'lead' ? 'Captain' : 'Teammate'}
-          </span>
-        </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.12 + index * 0.08 }}
+        className="frost-card rounded-2xl overflow-hidden flex flex-col"
+        style={{ borderTopWidth: '4px', borderTopColor: config.topColor }}
+      >
+        <div className="p-5 sm:p-6 space-y-4 flex-1">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-sky-100">
+            <div className="flex items-center gap-2">
+              <div
+                className="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs"
+                style={{ backgroundColor: config.topColor }}
+              >
+                <RoleIcon className="w-4 h-4" />
+              </div>
+              <h4 className="text-base font-extrabold text-slate-900">{title}</h4>
+            </div>
+            <span
+              className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${config.badgeBg}`}
+            >
+              {config.role}
+            </span>
+          </div>
 
-      <div className="space-y-3">
-        <div>
-          <input
-            type="text"
-            value={member.fullName}
-            onChange={(e) => setMember({ ...member, fullName: e.target.value })}
-            placeholder="Full Name"
-            aria-label={`${title} Full Name`}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-sky-300/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
-          />
-          {fieldErrors[`${prefix}.fullName`] && (
-            <p className="mt-1 text-xs text-rose-400">{fieldErrors[`${prefix}.fullName`]}</p>
-          )}
-        </div>
+          <div className="space-y-3.5">
+            {fields.map((f) => {
+              const fieldKey = `${prefix}.${f.key}`;
+              const inputId = `${prefix}-${f.key}`;
+              const errorId = `${inputId}-error`;
+              const err = fieldErrors[fieldKey];
+              const valid = isFieldValid(fieldKey, member[f.key], f.type === 'email');
+              const showValid = valid && !err;
 
-        <div>
-          <input
-            type="text"
-            value={member.rollNumber}
-            onChange={(e) => setMember({ ...member, rollNumber: e.target.value })}
-            placeholder="Roll Number"
-            aria-label={`${title} Roll Number`}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-sky-300/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
-          />
-          {fieldErrors[`${prefix}.rollNumber`] && (
-            <p className="mt-1 text-xs text-rose-400">{fieldErrors[`${prefix}.rollNumber`]}</p>
-          )}
+              return (
+                <div key={f.key}>
+                  <label
+                    htmlFor={inputId}
+                    className="block text-xs font-bold text-slate-700 mb-1"
+                  >
+                    {f.label} <span className="text-[#EA4335]" aria-hidden="true">*</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      id={inputId}
+                      name={fieldKey}
+                      type={f.type}
+                      required
+                      autoComplete={f.autoComplete}
+                      autoCapitalize={f.type === 'email' ? 'none' : undefined}
+                      spellCheck={f.type === 'email' ? false : undefined}
+                      value={member[f.key]}
+                      onBlur={() => markTouched(fieldKey)}
+                      onChange={(e) => {
+                        setMember({ ...member, [f.key]: e.target.value });
+                        if (fieldErrors[fieldKey]) {
+                          setFieldErrors((prev) => {
+                            const next = { ...prev };
+                            delete next[fieldKey];
+                            return next;
+                          });
+                        }
+                      }}
+                      placeholder={f.placeholder}
+                      aria-invalid={Boolean(err)}
+                      aria-describedby={err ? errorId : undefined}
+                      className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-white border text-slate-900 text-sm placeholder:text-slate-400 transition focus:outline-none focus:ring-4 ${
+                        err
+                          ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-red-100'
+                          : showValid
+                            ? 'border-[#34A853] focus:border-[#38BDF8] focus:ring-sky-100'
+                            : 'border-sky-200 focus:border-[#38BDF8] focus:ring-sky-100'
+                      }`}
+                    />
+                    {showValid && (
+                      <CheckCircle2
+                        aria-hidden="true"
+                        className="w-4 h-4 text-[#34A853] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                      />
+                    )}
+                    {err && (touched[fieldKey] || true) && (
+                      <AlertCircle
+                        aria-hidden="true"
+                        className="w-4 h-4 text-[#EA4335] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                      />
+                    )}
+                  </div>
+                  {err && (
+                    <p id={errorId} className="mt-1 text-xs font-medium text-[#D92626] flex items-center gap-1">
+                      <span>{err}</span>
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
-
-        <div>
-          <input
-            type="text"
-            value={member.department}
-            onChange={(e) => setMember({ ...member, department: e.target.value })}
-            placeholder="Department"
-            aria-label={`${title} Department`}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-sky-300/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
-          />
-          {fieldErrors[`${prefix}.department`] && (
-            <p className="mt-1 text-xs text-rose-400">{fieldErrors[`${prefix}.department`]}</p>
-          )}
-        </div>
-
-        <div>
-          <input
-            type="email"
-            value={member.email}
-            onChange={(e) => setMember({ ...member, email: e.target.value })}
-            placeholder="Email Address"
-            aria-label={`${title} Email Address`}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1326] border border-sky-300/30 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
-          />
-          {fieldErrors[`${prefix}.email`] && (
-            <p className="mt-1 text-xs text-rose-400">{fieldErrors[`${prefix}.email`]}</p>
-          )}
-        </div>
-      </div>
-    </div>
+      </motion.div>
     );
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] overflow-hidden bg-transparent">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 25% 15%, rgba(245, 158, 11, 0.16), transparent 40%), radial-gradient(circle at 75% 25%, rgba(251, 191, 36, 0.12), transparent 38%), radial-gradient(circle at 50% 85%, rgba(30, 58, 138, 0.3), transparent 55%)',
-        }}
-      />
+    <div className="relative overflow-hidden pb-16">
+      {/* Bright Crimson Hero Header */}
+      <section className="relative bg-gradient-to-br from-[#D92626] via-[#EA4335] to-[#B91C1C] text-white pt-10 pb-20 sm:pt-14 sm:pb-24 overflow-hidden">
+        <FloatingChristmasElements variant="hero" />
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        {SNOWFLAKES.map((flake, idx) => (
-          <span
-            key={idx}
-            className={`snowflake absolute -top-4 rounded-full bg-white/70 blur-[0.3px] ${flake.size}`}
-            style={{
-              left: flake.left,
-              animationDelay: flake.delay,
-              animationDuration: flake.duration,
-            }}
-          />
-        ))}
-      </div>
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-2.5">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/95 text-slate-900 text-xs font-extrabold shadow-md"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#4285F4]" />
+            <span>GDGoC KCE × CHRISTMAS TECH QUEST 2026</span>
+          </motion.div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-8">
-        {/* Hero Header */}
-        <header className="text-center max-w-3xl mx-auto space-y-2">
-          <p className="font-script text-2xl sm:text-3xl text-white">Join the</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-black bg-gradient-to-b from-sky-100 via-red-400 to-red-600 bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(245,158,11,0.35)]">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.08 }}
+            className="font-script text-2xl sm:text-3xl text-[#FEF08A]"
+          >
+            Join the
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.12 }}
+            className="font-display text-3xl sm:text-5xl font-black tracking-tight text-white"
+          >
             Christmas Challenge!
-          </h1>
-          <p className="text-sm sm:text-base text-white/90 font-medium">
-            Three minds. One team. One exciting Christmas challenge.
-          </p>
-          <div className="pt-1 flex items-center justify-center gap-3 text-sky-300/70">
-            <span className="h-px w-16 bg-gradient-to-r from-transparent to-sky-300/70" />
-            <Sparkles className="w-4 h-4 text-sky-300" />
-            <span className="h-px w-16 bg-gradient-to-l from-transparent to-sky-300/70" />
-          </div>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto pt-1">
-            Register your three-member team for the Christmas Quiz 2026. Complete all required
-            details carefully to secure your participation.
-          </p>
-        </header>
+          </motion.h1>
 
-        {/* Registration Form */}
-        <form
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.18 }}
+            className="text-sm sm:text-base text-rose-50 max-w-xl mx-auto"
+          >
+            Three minds. One team. Complete all required details carefully to receive your official
+            GDGoC KCE × Christmas Registration Receipt.
+          </motion.p>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0">
+          <SnowWaveDivider fill="#F8FAFC" />
+        </div>
+      </section>
+
+      {/* Main Registration Form Container */}
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 -mt-6 sm:-mt-8">
+        <motion.form
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
           onSubmit={handleSubmit}
           noValidate
-          className="space-y-8"
+          className="frost-card rounded-3xl overflow-hidden"
         >
-          {/* Card Title */}
-          <div className="flex items-center justify-center border-b border-sky-300/25 pb-5">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-              Register Your Team
-            </h2>
-          </div>
+          <GoogleColorBar />
 
-          {(serverError || fieldErrors.form) && (
-            <div className="p-4 rounded-2xl bg-rose-950/75 border border-rose-600/60 text-rose-200 text-sm">
-              {serverError || fieldErrors.form}
-            </div>
-          )}
-
-          {/* Step 1: Team Details */}
-          <section className="space-y-3">
-            <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded-full bg-red-400 text-[#1e1304] font-bold text-xs flex items-center justify-center shrink-0">
-                1
-              </span>
-              <h3 className="text-base sm:text-lg font-bold text-white">Team Details</h3>
+          <div className="p-6 sm:p-10 space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-100 pb-5">
+              <div>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  Register Your Team
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  All fields are mandatory for team verification.
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold self-start sm:self-center">
+                <Gift className="w-3.5 h-3.5 text-[#EA4335]" />
+                <span>Free Campus Entry</span>
+              </div>
             </div>
 
-            <div className="max-w-md">
-              <input
-                type="text"
-                value={teamName}
-                onChange={(e) => setTeamName(e.target.value)}
-                placeholder="Enter Unique Team Name"
-                aria-label="Team Name"
-                className="w-full px-4 py-3 rounded-xl bg-[#070d1d] border border-sky-300/35 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-red-400"
-              />
-              {fieldErrors.teamName && (
-                <p className="mt-1.5 text-xs text-rose-400">{fieldErrors.teamName}</p>
-              )}
-            </div>
-          </section>
-
-          {/* Step 2: Meet Your Team (3 Columns) */}
-          <section className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded-full bg-red-400 text-[#1e1304] font-bold text-xs flex items-center justify-center shrink-0">
-                2
-              </span>
-              <h3 className="text-base sm:text-lg font-bold text-white">Meet Your Team</h3>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {renderMemberCard('Team Lead', 'teamLead', teamLead, setTeamLead, 'lead')}
-              {renderMemberCard('Member 1', 'member1', member1, setMember1, 'member1')}
-              {renderMemberCard('Member 2', 'member2', member2, setMember2, 'member2')}
-            </div>
-          </section>
-
-          {/* Declaration */}
-          <div className="pt-2">
-            <label className="flex items-start gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={declaration}
-                onChange={(e) => setDeclaration(e.target.checked)}
-                className="mt-1 w-4 h-4 rounded accent-red-400 cursor-pointer shrink-0"
-              />
-              <span className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                I confirm that all three team members belong to the same college and that the
-                information provided is accurate. We agree to follow the event rules and
-                regulations.
-              </span>
-            </label>
-            {fieldErrors.declaration && (
-              <p className="mt-2 text-xs text-rose-400">{fieldErrors.declaration}</p>
+            {(serverError || fieldErrors.form) && (
+              <div
+                role="alert"
+                className="p-4 rounded-2xl bg-red-50 border border-red-200 text-[#B91C1C] text-sm font-medium flex items-center gap-2.5"
+              >
+                <AlertCircle className="w-5 h-5 shrink-0 text-[#EA4335]" />
+                <span>{serverError || fieldErrors.form}</span>
+              </div>
             )}
-          </div>
 
-          {/* Submit Button */}
-          <div className="flex flex-col items-center gap-3 pt-2">
-            <button
-              type="submit"
-              disabled={submitting}
-              className="gold-btn px-10 py-3.5 rounded-full font-bold text-base inline-flex items-center justify-center gap-2.5 transition disabled:opacity-60 cursor-pointer"
-            >
-              {submitting ? (
-                <span>Submitting Registration...</span>
-              ) : (
-                <span>Register Your Team →</span>
+            {/* Step 1: Team Details */}
+            <section className="space-y-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-7 h-7 rounded-full bg-[#4285F4] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                  1
+                </span>
+                <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+                  Team Details
+                </h3>
+              </div>
+
+              <div className="max-w-md">
+                <label
+                  htmlFor="teamName"
+                  className="block text-xs font-bold text-slate-700 mb-1"
+                >
+                  Team Name <span className="text-[#EA4335]" aria-hidden="true">*</span>
+                </label>
+                <div className="relative">
+                  <input
+                    id="teamName"
+                    name="teamName"
+                    type="text"
+                    required
+                    value={teamName}
+                    onBlur={() => markTouched('teamName')}
+                    onChange={(e) => {
+                      setTeamName(e.target.value);
+                      if (fieldErrors.teamName) {
+                        setFieldErrors((prev) => {
+                          const next = { ...prev };
+                          delete next.teamName;
+                          return next;
+                        });
+                      }
+                    }}
+                    placeholder="Enter Unique Team Name"
+                    aria-invalid={Boolean(fieldErrors.teamName)}
+                    aria-describedby={fieldErrors.teamName ? 'teamName-error' : undefined}
+                    className={`w-full px-4 py-3 pr-10 rounded-xl bg-white border text-slate-900 text-sm placeholder:text-slate-400 transition focus:outline-none focus:ring-4 ${
+                      fieldErrors.teamName
+                        ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-red-100'
+                        : isFieldValid('teamName', teamName)
+                          ? 'border-[#34A853] focus:border-[#38BDF8] focus:ring-sky-100'
+                          : 'border-sky-200 focus:border-[#38BDF8] focus:ring-sky-100'
+                    }`}
+                  />
+                  {isFieldValid('teamName', teamName) && !fieldErrors.teamName && (
+                    <CheckCircle2
+                      aria-hidden="true"
+                      className="w-4 h-4 text-[#34A853] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    />
+                  )}
+                </div>
+                {fieldErrors.teamName && (
+                  <p id="teamName-error" className="mt-1.5 text-xs font-medium text-[#D92626]">
+                    {fieldErrors.teamName}
+                  </p>
+                )}
+              </div>
+            </section>
+
+            {/* Step 2: Meet Your Team (3 Columns) */}
+            <section className="space-y-4">
+              <div className="flex items-center gap-2.5">
+                <span className="w-7 h-7 rounded-full bg-[#EA4335] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                  2
+                </span>
+                <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+                  Meet Your Team
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {renderMemberCard('Team Lead', 'teamLead', teamLead, setTeamLead, 'lead', 0)}
+                {renderMemberCard('Member 1', 'member1', member1, setMember1, 'member1', 1)}
+                {renderMemberCard('Member 2', 'member2', member2, setMember2, 'member2', 2)}
+              </div>
+            </section>
+
+            {/* Declaration */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-sky-50/80 border border-sky-200/80">
+              <label
+                htmlFor="declaration-checkbox"
+                className="flex items-start gap-3 cursor-pointer"
+              >
+                <input
+                  id="declaration-checkbox"
+                  name="declaration"
+                  type="checkbox"
+                  checked={declaration}
+                  onChange={(e) => {
+                    setDeclaration(e.target.checked);
+                    if (fieldErrors.declaration) {
+                      setFieldErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.declaration;
+                        return next;
+                      });
+                    }
+                  }}
+                  aria-invalid={Boolean(fieldErrors.declaration)}
+                  aria-describedby={fieldErrors.declaration ? 'declaration-error' : undefined}
+                  className="mt-0.5 w-4 h-4 rounded accent-[#D92626] cursor-pointer shrink-0"
+                />
+                <span className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  I confirm that all three team members belong to the same college and that the
+                  information provided is accurate. We agree to follow the event rules and
+                  regulations.
+                </span>
+              </label>
+              {fieldErrors.declaration && (
+                <p id="declaration-error" className="mt-2 text-xs font-medium text-[#D92626]">
+                  {fieldErrors.declaration}
+                </p>
               )}
-            </button>
-            <p className="text-xs text-slate-400">
-              Please verify all details before submitting.
-            </p>
+            </div>
+
+            {/* Submit Button */}
+            <div className="flex flex-col items-center gap-3 pt-2">
+              <motion.button
+                type="submit"
+                disabled={submitting}
+                whileHover={submitting ? undefined : { y: -2, scale: 1.02 }}
+                whileTap={submitting ? undefined : { scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+                className="crimson-btn px-10 py-4 rounded-full font-extrabold text-base inline-flex items-center justify-center gap-2.5 disabled:opacity-70 cursor-pointer"
+              >
+                {submitting ? (
+                  <>
+                    <Snowflake className="w-5 h-5 animate-spin" />
+                    <span>Generating Official Pass...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Register Your Team</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </motion.button>
+              <p className="text-xs text-slate-500">
+                Please verify all details before submitting.
+              </p>
+            </div>
           </div>
-        </form>
+        </motion.form>
       </div>
     </div>
   );
