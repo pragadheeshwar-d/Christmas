@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Menu, X } from 'lucide-react';
 import { GdgocLogo, GoogleColorBar, SnowWaveDivider } from '../components/FestiveDecorations';
 import { SnowfallCanvas } from '../components/SnowfallCanvas';
@@ -9,7 +8,7 @@ import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 const ANCHOR_LINKS = [
   { label: 'Register', href: '#register' },
   { label: 'About', href: '#about' },
-  { label: 'Features', href: '#features' },
+  { label: 'Highlights', href: '#features' },
   { label: 'Schedule', href: '#schedule' },
 ];
 
@@ -42,19 +41,17 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-slate-900 relative overflow-x-clip">
-      {/* Full-Page Continuous Snowfall (GPU-batched, reduced-motion aware) */}
-      <SnowfallCanvas enabled={true} density={64} />
+    <div className="min-h-screen flex flex-col bg-[var(--gdg-off-white)] text-[#1E1E1E] relative overflow-x-clip">
+      {/* Lightweight Batched Snowfall */}
+      <SnowfallCanvas enabled={true} density={56} />
 
-      {/* Minimal Sticky Navbar (No Login Button) */}
+      {/* Official GDG On Campus Light Header */}
       <header
-        className={`no-print sticky top-0 z-40 transition-colors duration-200 ${
-          scrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-[0_8px_24px_-12px_rgba(14,116,144,0.16)] border-b border-sky-200/80'
-            : 'bg-white/90 backdrop-blur-sm border-b border-sky-100'
+        className={`no-print sticky top-0 z-40 transition-shadow duration-200 bg-white border-b-[1.5px] border-[#1E1E1E] ${
+          scrolled ? 'shadow-[0_4px_0_rgba(30,30,30,0.08)]' : ''
         }`}
       >
-        <GoogleColorBar className="h-1" />
+        <GoogleColorBar />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <a
@@ -65,11 +62,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             }}
             className="shrink-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
           >
-            <GdgocLogo />
+            <GdgocLogo variant="light" />
           </a>
 
-          {/* Smooth-Scroll Anchor Links + Single Register Now CTA */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm">
+          {/* Navigation Links + Primary CTA */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-sm">
             {ANCHOR_LINKS.map((item) => (
               <a
                 key={item.href}
@@ -78,26 +75,23 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   e.preventDefault();
                   scrollToSection(item.href);
                 }}
-                className="font-semibold text-slate-600 hover:text-[#C81E1E] transition-colors"
+                className="font-semibold text-[#434343] hover:text-[#4285F4] transition-colors"
               >
                 {item.label}
               </a>
             ))}
 
-            <motion.a
+            <a
               href="#register"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('#register');
               }}
-              whileHover={{ y: -1.5, scale: 1.03 }}
-              whileTap={{ scale: 0.96 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-              className="crimson-btn inline-flex items-center gap-1.5 px-5 py-2 rounded-full font-bold text-sm cursor-pointer"
+              className="gdg-btn-primary inline-flex items-center gap-1.5 px-5 py-2 rounded-full font-bold text-sm cursor-pointer"
             >
               <span>Register Now</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </motion.a>
+            </a>
           </nav>
 
           {/* Mobile Register + Menu */}
@@ -108,7 +102,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 e.preventDefault();
                 scrollToSection('#register');
               }}
-              className="crimson-btn inline-flex items-center gap-1 px-4 py-1.5 rounded-full font-bold text-xs"
+              className="gdg-btn-primary inline-flex items-center gap-1 px-4 py-1.5 rounded-full font-bold text-xs"
             >
               <span>Register Now</span>
             </a>
@@ -117,7 +111,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={openMobileMenu}
               aria-label="Open navigation menu"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-sky-200 bg-white text-slate-700 hover:bg-sky-50 cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border-[1.5px] border-[#1E1E1E] bg-white text-[#1E1E1E] hover:bg-[#F0F0F0] cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -132,18 +126,18 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         onClick={(e) => {
           if (e.target === mobileDialogRef.current) closeMobileMenu();
         }}
-        className="m-0 ml-auto h-full max-h-none w-72 max-w-[85vw] bg-white text-slate-900 p-0 shadow-2xl border-l border-sky-200"
+        className="m-0 ml-auto h-full max-h-none w-72 max-w-[85vw] bg-white text-[#1E1E1E] p-0 shadow-2xl border-l-[1.5px] border-[#1E1E1E]"
       >
         <GoogleColorBar />
-        <div className="p-5 flex items-center justify-between border-b border-slate-100">
+        <div className="p-5 flex items-center justify-between border-b border-[#1E1E1E]/15">
           <div id="mobile-nav-title">
-            <GdgocLogo compact />
+            <GdgocLogo compact variant="light" />
           </div>
           <button
             type="button"
             onClick={closeMobileMenu}
             aria-label="Close navigation menu"
-            className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-[#F0F0F0] hover:bg-[#C3ECF6] border border-[#1E1E1E] flex items-center justify-center text-[#1E1E1E] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -159,7 +153,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 closeMobileMenu();
                 scrollToSection(item.href);
               }}
-              className="block px-4 py-3 rounded-xl font-semibold text-sm text-slate-700 hover:bg-sky-50 hover:text-[#C81E1E] transition"
+              className="block px-4 py-3 rounded-xl font-semibold text-sm text-[#1E1E1E] hover:bg-[#C3ECF6]/50 transition"
             >
               {item.label}
             </a>
@@ -169,31 +163,31 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1 relative z-10 overflow-x-hidden">{children}</main>
 
-      {/* Snow-Capped Traditional Christmas Footer */}
+      {/* Festive Red Christmas Footer with Official GDG On Campus Lockup */}
       <footer className="no-print relative z-10 bg-gradient-to-b from-[#B91C1C] to-[#991B1B] text-white">
-        <SnowWaveDivider fill="#FFFDF9" flip />
+        <SnowWaveDivider fill="#F0F0F0" flip />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 text-center md:text-left">
-          <div className="flex flex-col sm:flex-row items-center gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+          <div className="flex flex-col sm:flex-row items-center gap-5">
             <AnimatedChristmasTree size="compact" />
-            <div>
-              <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-x-2 gap-y-0.5">
-                <span className="font-display font-black text-lg sm:text-xl tracking-tight text-white">
-                  TechXmas <span className="font-festive text-[#FEF08A]">2026</span>
-                </span>
-                <span className="text-xs sm:text-sm font-semibold text-rose-100">
-                  &middot; by GDGoC KCE
-                </span>
+            <div className="space-y-2.5">
+              <div className="inline-block rounded-2xl bg-white border-[1.5px] border-[#1E1E1E] px-3.5 py-2 shadow-[0_3px_0_rgba(30,30,30,0.2)]">
+                <GdgocLogo variant="light" />
               </div>
-              <p className="text-xs sm:text-sm text-rose-100/95 mt-1">
-                Help Santa and Save Christmas &bull; Round 1: Dec 20 (Online) &bull; Round 2: Date will be announced soon
+              <div className="text-xs sm:text-sm text-rose-50">
+                <strong className="text-[#FFE7A5]">TechXmas 2026</strong> &bull; Help Santa and Save
+                Christmas &bull;{' '}
+                <span className="font-mono-code text-[#C3ECF6] font-bold">#GDGOnCampus</span>
+              </div>
+              <p className="text-xs text-rose-100/95">
+                Round 1: Dec 20 (Online) &bull; Round 2: Date will be announced soon
               </p>
             </div>
           </div>
 
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-3 text-xs sm:text-sm font-semibold text-rose-100"
+            className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-3 text-xs sm:text-sm font-semibold text-rose-100"
           >
             {ANCHOR_LINKS.map((item) => (
               <a
@@ -210,15 +204,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             ))}
             <a
               href="mailto:gdgoc@kce.ac.in"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C3ECF6] hover:bg-[#57CAFF] text-[#1E1E1E] font-bold border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] transition-colors"
             >
               <Mail className="w-3.5 h-3.5 shrink-0" />
-              <span>Support: gdgoc@kce.ac.in</span>
+              <span>gdgoc@kce.ac.in</span>
             </a>
           </nav>
         </div>
 
-        <GoogleColorBar className="h-1" />
+        <GoogleColorBar />
       </footer>
     </div>
   );

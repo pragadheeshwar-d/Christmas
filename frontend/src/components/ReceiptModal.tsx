@@ -36,14 +36,14 @@ export function ReceiptModal({
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      className="m-auto w-full max-w-2xl bg-transparent p-2 sm:p-4 backdrop:bg-slate-900/60"
+      className="m-auto w-full max-w-2xl bg-transparent p-2 sm:p-4"
     >
       <div className="relative">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close receipt"
-          className="no-print absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white border border-sky-200 text-slate-600 hover:text-slate-900 hover:bg-sky-50 flex items-center justify-center shadow-md cursor-pointer"
+          className="no-print absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white border-[1.5px] border-[#1E1E1E] text-[#1E1E1E] hover:bg-[#F0F0F0] flex items-center justify-center shadow-[0_2px_0_#1E1E1E] cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>

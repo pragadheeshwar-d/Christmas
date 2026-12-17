@@ -62,55 +62,55 @@ export function InstructionsPage() {
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="frost-card rounded-3xl overflow-hidden"
+        className="gdg-card rounded-3xl overflow-hidden"
       >
         <GoogleColorBar />
         <div className="p-6 sm:p-8">
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E1E1E] mb-2">
             {exam.title}
           </h1>
-          <p className="text-slate-600 text-sm mb-6">{exam.description}</p>
+          <p className="text-[#434343] text-sm mb-6">{exam.description}</p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-            <div className="p-4 rounded-2xl bg-sky-50 border border-sky-200">
-              <Clock className="w-4 h-4 text-[#4285F4] mb-1" />
-              <span className="text-xs font-semibold text-slate-500 block">Duration</span>
-              <span className="font-extrabold text-slate-900">{exam.durationMinutes} Minutes</span>
+            <div className="p-4 rounded-2xl bg-[#C3ECF6] border-[1.5px] border-[#1E1E1E]">
+              <Clock className="w-4 h-4 text-[#1E1E1E] mb-1" />
+              <span className="text-xs font-semibold text-[#1E1E1E]/75 block">Duration</span>
+              <span className="font-extrabold text-[#1E1E1E]">{exam.durationMinutes} Minutes</span>
             </div>
-            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-              <FileCheck2 className="w-4 h-4 text-[#34A853] mb-1" />
-              <span className="text-xs font-semibold text-slate-500 block">Total Marks</span>
-              <span className="font-extrabold text-slate-900">{exam.totalMarks} Marks</span>
+            <div className="p-4 rounded-2xl bg-[#CCF6C5] border-[1.5px] border-[#1E1E1E]">
+              <FileCheck2 className="w-4 h-4 text-[#1E1E1E] mb-1" />
+              <span className="text-xs font-semibold text-[#1E1E1E]/75 block">Total Marks</span>
+              <span className="font-extrabold text-[#1E1E1E]">{exam.totalMarks} Marks</span>
             </div>
-            <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200">
-              <span className="text-xs font-semibold text-slate-500 block">Negative Marking</span>
-              <span className="font-extrabold text-slate-900">
+            <div className="p-4 rounded-2xl bg-[#FFE7A5] border-[1.5px] border-[#1E1E1E]">
+              <span className="text-xs font-semibold text-[#1E1E1E]/75 block">Negative Marking</span>
+              <span className="font-extrabold text-[#1E1E1E]">
                 {exam.negativeMarkingEnabled ? 'Enabled' : 'Disabled'}
               </span>
             </div>
           </div>
 
-          <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-2.5">
+          <h2 className="font-mono-code text-xs font-bold uppercase tracking-wider text-[#1E1E1E] mb-2.5">
             Sections
           </h2>
           <div className="grid sm:grid-cols-2 gap-2.5 mb-6">
             {exam.sections.map((s) => (
               <div
                 key={s.id}
-                className="flex justify-between px-4 py-2.5 rounded-xl bg-white border border-sky-200 text-sm"
+                className="flex justify-between px-4 py-2.5 rounded-xl bg-[#F0F0F0] border border-[#1E1E1E]/30 text-sm"
               >
-                <span className="font-semibold text-slate-800">{s.name}</span>
-                <span className="text-[#1E8E3E] font-bold">{s.totalMarks} marks</span>
+                <span className="font-semibold text-[#1E1E1E]">{s.name}</span>
+                <span className="font-mono-code text-[#34A853] font-bold">{s.totalMarks} marks</span>
               </div>
             ))}
           </div>
 
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 mb-6">
-            <div className="flex items-center gap-2 text-[#B06000] font-bold text-sm mb-1.5">
-              <ShieldAlert className="w-4 h-4" />
+          <div className="p-4 rounded-2xl bg-[#FFE7A5]/70 border-[1.5px] border-[#1E1E1E] mb-6">
+            <div className="flex items-center gap-2 text-[#1E1E1E] font-bold text-sm mb-1.5">
+              <ShieldAlert className="w-4 h-4 text-[#EA4335]" />
               <span>Fair Play &amp; Browser Activity Notice</span>
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-xs text-[#1E1E1E]/85 leading-relaxed">
               To maintain fairness, this platform records browser activity events (tab switches, window blur,
               fullscreen exits, copy/paste, and context-menu events) for organizer review. Recorded events are
               reviewed as evidence and do not cause automatic disqualification. The server timer is authoritative
@@ -119,7 +119,7 @@ export function InstructionsPage() {
           </div>
 
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-[#B91C1C] text-sm font-medium">
+            <div className="mb-4 p-3 rounded-xl bg-[#F8D8D8] border border-[#EA4335] text-[#1E1E1E] text-sm font-medium">
               {error}
             </div>
           )}
@@ -127,7 +127,7 @@ export function InstructionsPage() {
           <button
             onClick={handleStart}
             disabled={starting || exam.status !== 'LIVE'}
-            className="crimson-btn w-full py-3.5 rounded-full font-bold flex items-center justify-center gap-2 transition disabled:opacity-50 cursor-pointer"
+            className="gdg-btn-primary w-full py-3.5 rounded-full font-bold flex items-center justify-center gap-2 transition disabled:opacity-50 cursor-pointer"
           >
             <Play className="w-4 h-4" />
             <span>

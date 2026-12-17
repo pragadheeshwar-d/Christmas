@@ -285,8 +285,8 @@ export function SideRegistrationCard({
 
           return (
             <div key={f.key} className={f.key === 'fullName' || f.key === 'email' ? 'sm:col-span-2' : ''}>
-              <label htmlFor={inputId} className="block text-xs font-bold text-slate-700 mb-1">
-                {f.label} <span className="text-[#DC2626]" aria-hidden="true">*</span>
+              <label htmlFor={inputId} className="block text-xs font-bold text-[#1E1E1E] mb-1">
+                {f.label} <span className="text-[#EA4335]" aria-hidden="true">*</span>
               </label>
               <div className="relative">
                 {f.type === 'select' ? (
@@ -301,14 +301,14 @@ export function SideRegistrationCard({
                     }}
                     aria-invalid={Boolean(err)}
                     aria-describedby={err ? errorId : undefined}
-                    className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-white border text-sm transition focus:outline-none focus:ring-4 cursor-pointer ${
-                      member[f.key] ? 'text-slate-900' : 'text-slate-400'
+                    className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-[#F0F0F0]/60 border-[1.5px] text-sm transition focus:outline-none focus:ring-2 focus:bg-white cursor-pointer ${
+                      member[f.key] ? 'text-[#1E1E1E]' : 'text-[#434343]/70'
                     } ${
                       err
-                        ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-red-100'
+                        ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-[#F8D8D8]'
                         : valid
-                          ? 'border-[#34A853] focus:border-[#38BDF8] focus:ring-sky-100'
-                          : 'border-sky-200 focus:border-[#38BDF8] focus:ring-sky-100'
+                          ? 'border-[#34A853] focus:border-[#4285F4] focus:ring-[#C3ECF6]'
+                          : 'border-[#1E1E1E]/35 focus:border-[#4285F4] focus:ring-[#C3ECF6]'
                     }`}
                   >
                     <option value="">{f.placeholder}</option>
@@ -335,12 +335,12 @@ export function SideRegistrationCard({
                     placeholder={f.placeholder}
                     aria-invalid={Boolean(err)}
                     aria-describedby={err ? errorId : undefined}
-                    className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-white border text-slate-900 text-sm placeholder:text-slate-400 transition focus:outline-none focus:ring-4 ${
+                    className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-[#F0F0F0]/60 border-[1.5px] text-[#1E1E1E] text-sm placeholder:text-[#434343]/60 transition focus:outline-none focus:ring-2 focus:bg-white ${
                       err
-                        ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-red-100'
+                        ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-[#F8D8D8]'
                         : valid
-                          ? 'border-[#34A853] focus:border-[#38BDF8] focus:ring-sky-100'
-                          : 'border-sky-200 focus:border-[#38BDF8] focus:ring-sky-100'
+                          ? 'border-[#34A853] focus:border-[#4285F4] focus:ring-[#C3ECF6]'
+                          : 'border-[#1E1E1E]/35 focus:border-[#4285F4] focus:ring-[#C3ECF6]'
                     }`}
                   />
                 )}
@@ -352,7 +352,7 @@ export function SideRegistrationCard({
                 )}
               </div>
               {err && (
-                <p id={errorId} className="mt-1 text-xs font-medium text-[#C81E1E]">
+                <p id={errorId} className="mt-1 text-xs font-semibold text-[#EA4335]">
                   {err}
                 </p>
               )}
@@ -384,7 +384,7 @@ export function SideRegistrationCard({
       initial={{ opacity: 0, x: 65 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-      className="frost-card rounded-3xl overflow-hidden relative scroll-mt-24"
+      className="gdg-card rounded-3xl overflow-hidden relative scroll-mt-24"
     >
       <GoogleColorBar />
       <HorizontalProgressSweep active={submitting} />
@@ -420,12 +420,12 @@ export function SideRegistrationCard({
             </div>
 
             {/* Compact Summary Pill */}
-            <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 px-5 py-3 rounded-2xl bg-sky-50/90 border border-sky-200 shadow-xs">
-              <span className="font-extrabold text-sm text-slate-900">
+            <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 px-5 py-3 rounded-2xl bg-[#F0F0F0] border-[1.5px] border-[#1E1E1E]">
+              <span className="font-extrabold text-sm text-[#1E1E1E]">
                 {completedTeam.name}
               </span>
-              <span className="hidden sm:inline text-sky-300">&bull;</span>
-              <span className="font-mono-code font-bold text-sm text-[#1967D2] bg-white px-2.5 py-0.5 rounded-lg border border-sky-200">
+              <span className="hidden sm:inline text-[#1E1E1E]/40">&bull;</span>
+              <span className="font-mono-code font-bold text-sm text-[#1E1E1E] bg-[#C3ECF6] px-2.5 py-0.5 rounded-lg border border-[#1E1E1E]">
                 {completedTeam.teamCode}
               </span>
             </div>
@@ -435,9 +435,8 @@ export function SideRegistrationCard({
               <motion.button
                 type="button"
                 onClick={handleResetAll}
-                whileHover={{ y: -2, scale: 1.02 }}
-                whileTap={{ scale: 0.96 }}
-                className="crimson-btn flex-1 py-3 px-5 rounded-full font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                whileTap={{ scale: 0.97 }}
+                className="gdg-btn-primary flex-1 py-3 px-5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Register Another Team</span>
@@ -446,9 +445,8 @@ export function SideRegistrationCard({
               <motion.button
                 type="button"
                 onClick={() => onViewReceipt?.()}
-                whileHover={{ y: -2, scale: 1.01 }}
                 whileTap={{ scale: 0.97 }}
-                className="ice-btn flex-1 py-3 px-5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="gdg-btn-secondary flex-1 py-3 px-5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Receipt className="w-4 h-4 text-[#4285F4]" />
                 <span>View Receipt</span>
@@ -468,14 +466,14 @@ export function SideRegistrationCard({
           >
         {/* Card Header */}
         <div className="pr-10">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-[#C81E1E] text-[11px] font-extrabold uppercase tracking-wider mb-2">
-            <Gift className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F8D8D8] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[11px] font-bold uppercase tracking-wider mb-2">
+            <Gift className="w-3.5 h-3.5 text-[#EA4335]" />
             <span>Free Team Registration</span>
           </div>
-          <h2 className="font-display text-2xl font-extrabold text-slate-900">
+          <h2 className="font-display text-2xl font-extrabold text-[#1E1E1E]">
             Register Your Squad
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#434343] mt-0.5 font-medium">
             Step {step} of 3 &bull;{' '}
             {step === 1
               ? 'Team Name & Captain'
@@ -487,16 +485,16 @@ export function SideRegistrationCard({
 
         {/* Google 4-Color Horizontal Step Progress Bar */}
         <div className="space-y-2">
-          <div className="h-2 w-full rounded-full bg-sky-100 overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-[#F0F0F0] border border-[#1E1E1E]/25 overflow-hidden">
             <motion.div
               animate={{ width: progressWidth }}
               transition={{ type: 'spring', stiffness: 120, damping: 20 }}
               className="h-full google-bar rounded-full"
             />
           </div>
-          <div className="flex justify-between text-[10px] sm:text-[11px] font-bold text-slate-500">
+          <div className="flex justify-between font-mono-code text-[10px] sm:text-[11px] font-bold text-[#434343]">
             <span className={step >= 1 ? 'text-[#4285F4]' : ''}>1. Team &amp; Lead</span>
-            <span className={step >= 2 ? 'text-[#FBBC05]' : ''}>2. Member 1</span>
+            <span className={step >= 2 ? 'text-[#F9AB00]' : ''}>2. Member 1</span>
             <span className={step >= 3 ? 'text-[#34A853]' : ''}>3. Member 2</span>
           </div>
         </div>
@@ -504,7 +502,7 @@ export function SideRegistrationCard({
         {(serverError || fieldErrors.form) && (
           <div
             role="alert"
-            className="p-3 rounded-xl bg-red-50 border border-red-200 text-[#B91C1C] text-xs sm:text-sm font-medium flex items-center gap-2"
+            className="p-3 rounded-xl bg-[#F8D8D8] border-[1.5px] border-[#EA4335] text-[#1E1E1E] text-xs sm:text-sm font-medium flex items-center gap-2"
           >
             <AlertCircle className="w-4 h-4 shrink-0 text-[#EA4335]" />
             <span>{serverError || fieldErrors.form}</span>
@@ -526,8 +524,8 @@ export function SideRegistrationCard({
                 className="space-y-4"
               >
                 <div>
-                  <label htmlFor="side-teamName" className="block text-xs font-bold text-slate-700 mb-1">
-                    Team Name <span className="text-[#DC2626]" aria-hidden="true">*</span>
+                  <label htmlFor="side-teamName" className="block text-xs font-bold text-[#1E1E1E] mb-1">
+                    Team Name <span className="text-[#EA4335]" aria-hidden="true">*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -542,12 +540,12 @@ export function SideRegistrationCard({
                       }}
                       placeholder="Team Name"
                       aria-invalid={Boolean(fieldErrors.teamName)}
-                      className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-white border text-slate-900 text-sm placeholder:text-slate-400 transition focus:outline-none focus:ring-4 ${
+                      className={`w-full px-3.5 py-2.5 pr-9 rounded-xl bg-[#F0F0F0]/60 border-[1.5px] text-[#1E1E1E] text-sm placeholder:text-[#434343]/60 transition focus:outline-none focus:ring-2 focus:bg-white ${
                         fieldErrors.teamName
-                          ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-red-100'
+                          ? 'border-[#EA4335] focus:border-[#EA4335] focus:ring-[#F8D8D8]'
                           : isFieldValid('teamName', teamName)
-                            ? 'border-[#34A853] focus:border-[#38BDF8] focus:ring-sky-100'
-                            : 'border-sky-200 focus:border-[#38BDF8] focus:ring-sky-100'
+                            ? 'border-[#34A853] focus:border-[#4285F4] focus:ring-[#C3ECF6]'
+                            : 'border-[#1E1E1E]/35 focus:border-[#4285F4] focus:ring-[#C3ECF6]'
                       }`}
                     />
                     {isFieldValid('teamName', teamName) && !fieldErrors.teamName && (
@@ -555,19 +553,19 @@ export function SideRegistrationCard({
                     )}
                   </div>
                   {fieldErrors.teamName && (
-                    <p className="mt-1 text-xs font-medium text-[#C81E1E]">{fieldErrors.teamName}</p>
+                    <p className="mt-1 text-xs font-semibold text-[#EA4335]">{fieldErrors.teamName}</p>
                   )}
                 </div>
 
-                <div className="pt-2 border-t border-sky-100">
+                <div className="pt-2 border-t border-[#1E1E1E]/15">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-lg bg-[#4285F4] text-white flex items-center justify-center">
+                      <span className="w-6 h-6 rounded-lg bg-[#4285F4] border border-[#1E1E1E] text-white flex items-center justify-center">
                         <Crown className="w-3.5 h-3.5" />
                       </span>
-                      <span className="text-sm font-extrabold text-slate-900">Team Lead</span>
+                      <span className="text-sm font-extrabold text-[#1E1E1E]">Team Lead</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full bg-[#4285F4]/12 text-[#1967D2] text-[10px] font-extrabold uppercase">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#C3ECF6] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[10px] font-bold uppercase">
                       Captain
                     </span>
                   </div>
@@ -587,14 +585,14 @@ export function SideRegistrationCard({
                 transition={{ type: 'spring', stiffness: 95, damping: 18 }}
                 className="space-y-4"
               >
-                <div className="flex items-center justify-between pb-2 border-b border-sky-100">
+                <div className="flex items-center justify-between pb-2 border-b border-[#1E1E1E]/15">
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-lg bg-[#FBBC05] text-white flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-lg bg-[#F9AB00] border border-[#1E1E1E] text-[#1E1E1E] flex items-center justify-center">
                       <User className="w-3.5 h-3.5" />
                     </span>
-                    <span className="text-sm font-extrabold text-slate-900">Member 1</span>
+                    <span className="text-sm font-extrabold text-[#1E1E1E]">Member 1</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-[#FBBC05]/18 text-[#B06000] text-[10px] font-extrabold uppercase">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFE7A5] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[10px] font-bold uppercase">
                     Teammate
                   </span>
                 </div>
@@ -613,21 +611,21 @@ export function SideRegistrationCard({
                 transition={{ type: 'spring', stiffness: 95, damping: 18 }}
                 className="space-y-4"
               >
-                <div className="flex items-center justify-between pb-2 border-b border-sky-100">
+                <div className="flex items-center justify-between pb-2 border-b border-[#1E1E1E]/15">
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-lg bg-[#34A853] text-white flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-lg bg-[#34A853] border border-[#1E1E1E] text-white flex items-center justify-center">
                       <User className="w-3.5 h-3.5" />
                     </span>
-                    <span className="text-sm font-extrabold text-slate-900">Member 2</span>
+                    <span className="text-sm font-extrabold text-[#1E1E1E]">Member 2</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-[#34A853]/15 text-[#1E8E3E] text-[10px] font-extrabold uppercase">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#CCF6C5] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[10px] font-bold uppercase">
                     Teammate
                   </span>
                 </div>
 
                 {renderMemberFields('member2', member2, setMember2)}
 
-                <div className="p-3.5 rounded-xl bg-sky-50/80 border border-sky-200/80">
+                <div className="p-3.5 rounded-xl bg-[#C3ECF6]/55 border-[1.5px] border-[#1E1E1E]">
                   <label htmlFor="side-declaration" className="flex items-start gap-2.5 cursor-pointer">
                     <input
                       id="side-declaration"
@@ -638,16 +636,16 @@ export function SideRegistrationCard({
                         setDeclaration(e.target.checked);
                         clearFieldError('declaration');
                       }}
-                      className="mt-0.5 w-4 h-4 rounded accent-[#C81E1E] cursor-pointer shrink-0"
+                      className="mt-0.5 w-4 h-4 rounded accent-[#4285F4] cursor-pointer shrink-0"
                     />
-                    <span className="text-xs text-slate-700 leading-relaxed font-medium">
+                    <span className="text-xs text-[#1E1E1E] leading-relaxed font-medium">
                       I confirm that all three team members belong to the same college and that the
                       information provided is accurate. We agree to follow the event rules and
                       regulations.
                     </span>
                   </label>
                   {fieldErrors.declaration && (
-                    <p className="mt-1.5 text-xs font-medium text-[#C81E1E]">
+                    <p className="mt-1.5 text-xs font-semibold text-[#EA4335]">
                       {fieldErrors.declaration}
                     </p>
                   )}
@@ -663,9 +661,8 @@ export function SideRegistrationCard({
             <motion.button
               type="button"
               onClick={handleBack}
-              whileHover={{ x: -2 }}
-              whileTap={{ scale: 0.96 }}
-              className="ice-btn px-5 py-3 rounded-full font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer"
+              whileTap={{ scale: 0.97 }}
+              className="gdg-btn-secondary px-5 py-3 rounded-full font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -678,9 +675,8 @@ export function SideRegistrationCard({
             <motion.button
               type="button"
               onClick={handleNext}
-              whileHover={{ y: -1.5, scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
-              className="crimson-btn px-7 py-3 rounded-full font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer ml-auto"
+              whileTap={{ scale: 0.97 }}
+              className="gdg-btn-primary px-7 py-3 rounded-full font-bold text-sm inline-flex items-center gap-2 cursor-pointer ml-auto"
             >
               <span>Next</span>
               <ArrowRight className="w-4 h-4" />
@@ -689,9 +685,8 @@ export function SideRegistrationCard({
             <motion.button
               type="submit"
               disabled={submitting}
-              whileHover={submitting ? undefined : { y: -1.5, scale: 1.02 }}
-              whileTap={submitting ? undefined : { scale: 0.96 }}
-              className="crimson-btn px-7 py-3 rounded-full font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-70 ml-auto"
+              whileTap={submitting ? undefined : { scale: 0.97 }}
+              className="gdg-btn-primary px-7 py-3 rounded-full font-bold text-sm inline-flex items-center gap-2 cursor-pointer disabled:opacity-70 ml-auto"
             >
               {submitting ? (
                 <>
@@ -708,12 +703,12 @@ export function SideRegistrationCard({
           )}
         </div>
 
-        <div className="pt-3 border-t border-sky-100 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+        <div className="pt-3 border-t border-[#1E1E1E]/15 flex items-center justify-center gap-1.5 text-xs text-[#434343]">
           <Mail className="w-3.5 h-3.5 text-[#4285F4] shrink-0" />
           <span>Support:</span>
           <a
             href="mailto:gdgoc@kce.ac.in"
-            className="font-bold text-[#1967D2] hover:underline"
+            className="font-bold text-[#4285F4] hover:underline"
           >
             gdgoc@kce.ac.in
           </a>

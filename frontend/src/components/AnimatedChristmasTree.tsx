@@ -37,7 +37,7 @@ export function AnimatedChristmasTree({
     >
       {/* Static Soft Radial Aura (avoids expensive blur repaint on every frame) */}
       {!isCompact && (
-        <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-[#FBBC05]/25 via-sky-300/25 to-white/25 blur-2xl pointer-events-none opacity-60" />
+        <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-[#FFD427]/20 via-[#57CAFF]/20 to-white/20 blur-2xl pointer-events-none opacity-65" />
       )}
 
       <svg

@@ -27,28 +27,28 @@ export function SubmissionPage() {
 
   return (
     <div className="max-w-lg mx-auto px-4 py-16">
-      <div className="frost-card rounded-3xl overflow-hidden text-center">
+      <div className="gdg-card rounded-3xl overflow-hidden text-center">
         <GoogleColorBar />
         <div className="p-8 space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-[#CCF6C5] border-[1.5px] border-[#1E1E1E] flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8 text-[#34A853]" />
           </div>
-          <h1 className="font-display text-2xl font-extrabold text-slate-900">Examination Submitted</h1>
+          <h1 className="font-display text-2xl font-extrabold text-[#1E1E1E]">Examination Submitted</h1>
           {sub ? (
-            <div className="text-sm text-slate-600 space-y-2">
+            <div className="text-sm text-[#434343] space-y-2">
               <p>
-                Team <strong className="text-slate-900">{sub.teamName}</strong> ({sub.teamCode})
+                Team <strong className="text-[#1E1E1E]">{sub.teamName}</strong> (<span className="font-mono-code font-bold text-[#1E1E1E]">{sub.teamCode}</span>)
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#434343]">
                 Submitted at: {new Date(sub.submittedAt).toLocaleString()}
                 {sub.autoSubmitted ? ' (Auto-submitted on timer expiration)' : ''}
               </p>
-              <p className="text-xs font-semibold text-[#1E8E3E] pt-2">
+              <p className="text-xs font-semibold text-[#34A853] pt-2">
                 Your answers are locked and recorded. Official rankings will be published by the organizers.
               </p>
             </div>
           ) : (
-            <p className="text-sm text-slate-500">Your submission has been recorded.</p>
+            <p className="text-sm text-[#434343]">Your submission has been recorded.</p>
           )}
         </div>
       </div>

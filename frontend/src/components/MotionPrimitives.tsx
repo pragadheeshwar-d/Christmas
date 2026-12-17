@@ -18,8 +18,8 @@ export function FestiveButton({
     variant === 'crimson'
       ? 'crimson-btn'
       : variant === 'ice'
-        ? 'ice-btn'
-        : 'bg-white/80 hover:bg-sky-50 text-slate-800 border border-slate-200';
+        ? 'gdg-btn-secondary'
+        : 'bg-white hover:bg-[#F0F0F0] text-[#1E1E1E] border border-[#1E1E1E]/30';
 
   return (
     <motion.button
@@ -44,7 +44,7 @@ export function FrostTransitionOverlay({ visible }: { visible: boolean }) {
           animate={{ x: '0%', opacity: 1 }}
           exit={{ x: '-100%', opacity: 0.9 }}
           transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-gradient-to-r from-[#D92626] via-sky-500 to-[#4285F4] backdrop-blur-md"
+          className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-[#C81E1E]"
         >
           <motion.div
             initial={{ scale: 0.85, x: 40, opacity: 0 }}
@@ -69,7 +69,7 @@ export function FrostTransitionOverlay({ visible }: { visible: boolean }) {
 export function HorizontalProgressSweep({ active = true }: { active?: boolean }) {
   if (!active) return null;
   return (
-    <div className="w-full h-1.5 bg-sky-100 overflow-hidden relative rounded-full">
+    <div className="w-full h-1.5 bg-[#C3ECF6] overflow-hidden relative rounded-full">
       <motion.div
         initial={{ x: '-100%' }}
         animate={{ x: '100%' }}
