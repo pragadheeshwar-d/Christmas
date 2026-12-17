@@ -9,7 +9,7 @@ export function GoogleColorBar({ className = '' }: { className?: string }) {
 export function GdgocLogo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
-      {/* Google-styled angled bracket mark */}
+      {/* Google-styled angled bracket mark with holly star accent */}
       <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-white shadow-sm border border-sky-200/80 shrink-0">
         <svg viewBox="0 0 36 24" className="w-6 h-4" aria-hidden="true">
           <path d="M11 4L3 12L11 20" stroke="#EA4335" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
@@ -17,14 +17,21 @@ export function GdgocLogo({ compact = false }: { compact?: boolean }) {
           <path d="M25 4L33 12L25 20" stroke="#34A853" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           <path d="M25 4L33 12" stroke="#FBBC05" strokeWidth="3.5" strokeLinecap="round" fill="none" />
         </svg>
+        <motion.span
+          animate={{ rotate: [0, 15, -15, 0], scale: [1, 1.15, 1] }}
+          transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#15803D] border border-white flex items-center justify-center shadow-xs"
+        >
+          <Star className="w-2.5 h-2.5 text-[#F59E0B] fill-[#F59E0B]" />
+        </motion.span>
       </div>
       <div className="leading-none">
         <div className="flex items-center gap-1.5">
           <span className="font-display font-extrabold text-sm sm:text-base tracking-tight text-slate-900">
             GDGoC KCE
           </span>
-          <span className="text-xs font-extrabold text-[#D92626]">×</span>
-          <span className="font-festive font-extrabold text-xs sm:text-sm text-[#D92626] tracking-wide">
+          <span className="text-xs font-extrabold text-[#C81E1E]">×</span>
+          <span className="font-festive font-extrabold text-xs sm:text-sm text-[#C81E1E] tracking-wide">
             CHRISTMAS
           </span>
         </div>
@@ -38,8 +45,78 @@ export function GdgocLogo({ compact = false }: { compact?: boolean }) {
   );
 }
 
+export function HollyCornerAccent({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className={`w-12 h-12 pointer-events-none select-none ${className}`}
+      aria-hidden="true"
+    >
+      {/* Pine / Holly Leaves */}
+      <path
+        d="M12 22 C18 8, 34 10, 32 24 C24 26, 16 26, 12 22 Z"
+        fill="#15803D"
+      />
+      <path
+        d="M28 12 C44 6, 52 18, 40 28 C32 26, 28 20, 28 12 Z"
+        fill="#16A34A"
+      />
+      {/* Holly Berries */}
+      <circle cx="31" cy="24" r="4.5" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1" />
+      <circle cx="38" cy="27" r="4" fill="#C81E1E" stroke="#FFFFFF" strokeWidth="1" />
+      <circle cx="34" cy="32" r="3.8" fill="#EF4444" stroke="#FFFFFF" strokeWidth="1" />
+    </svg>
+  );
+}
+
+export function FairyLightGarland({ className = '' }: { className?: string }) {
+  const bulbs = [
+    { x: 60, y: 20, color: '#F59E0B', delay: 0 },
+    { x: 150, y: 28, color: '#DC2626', delay: 0.3 },
+    { x: 240, y: 22, color: '#4285F4', delay: 0.6 },
+    { x: 330, y: 28, color: '#15803D', delay: 0.9 },
+    { x: 420, y: 20, color: '#F59E0B', delay: 0.2 },
+    { x: 510, y: 28, color: '#EA4335', delay: 0.5 },
+    { x: 600, y: 22, color: '#38BDF8', delay: 0.8 },
+    { x: 690, y: 28, color: '#FBBC05', delay: 0.4 },
+    { x: 780, y: 20, color: '#34A853', delay: 0.7 },
+    { x: 870, y: 28, color: '#DC2626', delay: 0.1 },
+    { x: 960, y: 22, color: '#F59E0B', delay: 0.6 },
+    { x: 1050, y: 28, color: '#4285F4', delay: 0.3 },
+    { x: 1140, y: 20, color: '#34A853', delay: 0.8 },
+  ];
+
+  return (
+    <div aria-hidden="true" className={`w-full overflow-hidden pointer-events-none select-none ${className}`}>
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none" className="w-full h-9 sm:h-11 block">
+        <path
+          d="M0,8 Q150,38 300,14 Q450,38 600,14 Q750,38 900,14 Q1050,38 1200,10"
+          fill="none"
+          stroke="#15803D"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        {bulbs.map((b, i) => (
+          <g key={i}>
+            <motion.circle
+              cx={b.x}
+              cy={b.y}
+              r={10}
+              fill={b.color}
+              animate={{ opacity: [0.15, 0.5, 0.15], scale: [0.85, 1.25, 0.85] }}
+              transition={{ duration: 2, repeat: Infinity, delay: b.delay, ease: 'easeInOut' }}
+              style={{ transformOrigin: `${b.x}px ${b.y}px` }}
+            />
+            <circle cx={b.x} cy={b.y} r={4.5} fill={b.color} stroke="#FFFFFF" strokeWidth="1" />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 export function SnowWaveDivider({
-  fill = '#F8FAFC',
+  fill = '#FFFDF9',
   className = '',
   flip = false,
 }: {
@@ -91,80 +168,52 @@ export function FloatingChristmasElements({ variant = 'hero' }: { variant?: 'her
 
   return (
     <div aria-hidden="true" className="no-print pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Floating Snowflake Top-Left */}
       <motion.div
-        animate={{
-          y: [0, -14, 0],
-          rotate: [0, 12, 0],
-          x: mouse.x * -10,
-        }}
+        animate={{ y: [0, -14, 0], rotate: [0, 12, 0], x: mouse.x * -10 }}
         transition={{
           y: { duration: 5.5, repeat: Infinity, ease: 'easeInOut' },
           rotate: { duration: 7, repeat: Infinity, ease: 'easeInOut' },
           x: { type: 'spring', stiffness: 60, damping: 20 },
         }}
-        className={`absolute top-12 left-[6%] p-3 rounded-2xl backdrop-blur-md border shadow-lg ${
+        className={`hidden md:flex absolute top-14 left-[4%] p-3 rounded-2xl backdrop-blur-md border shadow-lg ${
           isHero
             ? 'bg-white/15 border-white/30 text-white'
             : 'bg-sky-50/90 border-sky-200 text-sky-500'
         }`}
       >
-        <Snowflake className="w-6 h-6 sm:w-7 sm:h-7" />
+        <Snowflake className="w-6 h-6" />
       </motion.div>
 
-      {/* Floating Gift Box Top-Right */}
       <motion.div
-        animate={{
-          y: [0, 12, 0],
-          rotate: [0, -8, 0],
-          x: mouse.x * 14,
-        }}
+        animate={{ y: [0, 12, 0], rotate: [0, -8, 0], x: mouse.x * 14 }}
         transition={{
           y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
           rotate: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
           x: { type: 'spring', stiffness: 60, damping: 20 },
         }}
-        className={`hidden sm:flex absolute top-16 right-[8%] p-3.5 rounded-2xl backdrop-blur-md border shadow-lg ${
+        className={`hidden lg:flex absolute bottom-28 left-[8%] p-3 rounded-2xl backdrop-blur-md border shadow-lg ${
           isHero
-            ? 'bg-white/15 border-white/30 text-[#FBBC05]'
-            : 'bg-rose-50/90 border-rose-200 text-[#EA4335]'
+            ? 'bg-white/15 border-white/30 text-[#F59E0B]'
+            : 'bg-rose-50/90 border-rose-200 text-[#DC2626]'
         }`}
       >
-        <Gift className="w-7 h-7" />
+        <Gift className="w-6 h-6" />
       </motion.div>
 
-      {/* Floating Star Bottom-Left */}
       <motion.div
-        animate={{
-          y: [0, -10, 0],
-          scale: [1, 1.08, 1],
-          x: mouse.x * 10,
-        }}
+        animate={{ y: [0, -10, 0], scale: [1, 1.08, 1], x: mouse.x * 10 }}
         transition={{
           y: { duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.8 },
           scale: { duration: 3.5, repeat: Infinity, ease: 'easeInOut' },
           x: { type: 'spring', stiffness: 60, damping: 20 },
         }}
-        className={`hidden md:flex absolute bottom-24 left-[10%] p-2.5 rounded-full backdrop-blur-md border shadow-md ${
-          isHero
-            ? 'bg-white/15 border-white/30 text-[#FBBC05]'
-            : 'bg-amber-50/90 border-amber-200 text-[#FBBC05]'
-        }`}
+        className="hidden lg:flex absolute top-20 right-[6%] items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-sky-200 shadow-md"
       >
-        <Star className="w-5 h-5 fill-current" />
-      </motion.div>
-
-      {/* Google-color Geometric Sparks */}
-      <motion.div
-        animate={{ y: [0, 10, 0], x: mouse.x * -12 }}
-        transition={{ y: { duration: 5, repeat: Infinity, ease: 'easeInOut' } }}
-        className="hidden lg:flex absolute bottom-28 right-[11%] items-center gap-2 px-3 py-2 rounded-full bg-white/90 border border-sky-200 shadow-lg"
-      >
-        <span className="w-2.5 h-2.5 rounded-full bg-[#4285F4]" />
-        <span className="w-2.5 h-2.5 rounded-full bg-[#EA4335]" />
-        <span className="w-2.5 h-2.5 rounded-full bg-[#FBBC05]" />
-        <span className="w-2.5 h-2.5 rounded-full bg-[#34A853]" />
-        <Sparkles className="w-3.5 h-3.5 text-sky-500 ml-0.5" />
+        <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
+        <span className="w-2 h-2 rounded-full bg-[#4285F4]" />
+        <span className="w-2 h-2 rounded-full bg-[#EA4335]" />
+        <span className="w-2 h-2 rounded-full bg-[#FBBC05]" />
+        <span className="w-2 h-2 rounded-full bg-[#34A853]" />
       </motion.div>
     </div>
   );

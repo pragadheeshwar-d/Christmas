@@ -27,6 +27,7 @@ export interface RegistrationReceiptProps {
   member1: ReceiptMember;
   member2: ReceiptMember;
   registeredAt?: string;
+  onClose?: () => void;
 }
 
 function BarcodeSvg({ code }: { code: string }) {
@@ -83,6 +84,7 @@ export function RegistrationReceipt({
   member1,
   member2,
   registeredAt,
+  onClose,
 }: RegistrationReceiptProps) {
   const [copied, setCopied] = useState(false);
 
@@ -111,7 +113,7 @@ export function RegistrationReceipt({
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 sm:py-16">
+    <div className="flex items-center justify-center py-2">
       <motion.div
         initial={{ opacity: 0, x: 80, scale: 0.98 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -294,13 +296,24 @@ export function RegistrationReceipt({
                 <span>Download / Print Receipt</span>
               </motion.button>
 
-              <Link
-                to="/"
-                className="crimson-btn flex-1 py-3 px-5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 transition"
-              >
-                <Home className="w-4 h-4" />
-                <span>Back to Home</span>
-              </Link>
+              {onClose ? (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="crimson-btn flex-1 py-3 px-5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 transition cursor-pointer"
+                >
+                  <Home className="w-4 h-4" />
+                  <span>Back to Home</span>
+                </button>
+              ) : (
+                <Link
+                  to="/"
+                  className="crimson-btn flex-1 py-3 px-5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 transition"
+                >
+                  <Home className="w-4 h-4" />
+                  <span>Back to Home</span>
+                </Link>
+              )}
             </div>
           </div>
         </div>

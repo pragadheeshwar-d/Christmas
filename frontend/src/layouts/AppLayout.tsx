@@ -1,33 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import {
-  Home,
-  Info,
-  Calendar,
-  ShieldCheck,
-  BookOpen,
-  Mail,
-  ArrowRight,
-  LogOut,
-  Snowflake,
-  Menu,
-  X,
-} from 'lucide-react';
-import { useAuth } from '../hooks/useAuth';
-import { GdgocLogo, GoogleColorBar } from '../components/FestiveDecorations';
+import { useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight, Mail, Menu, X } from 'lucide-react';
+import { GdgocLogo, GoogleColorBar, SnowWaveDivider } from '../components/FestiveDecorations';
 import { SnowfallCanvas } from '../components/SnowfallCanvas';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
-import { TransitionProvider, useFrostNavigation } from '../contexts/TransitionContext';
 
-function AppLayoutInner({ children }: { children: React.ReactNode }) {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+const ANCHOR_LINKS = [
+  { label: 'Register', href: '#register' },
+  { label: 'About', href: '#about' },
+  { label: 'Features', href: '#features' },
+  { label: 'Schedule', href: '#schedule' },
+];
+
+export function AppLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
-  const { navigateWithFrost } = useFrostNavigation();
-
   const [scrolled, setScrolled] = useState(false);
-  const [snowEnabled, setSnowEnabled] = useState(true);
   const mobileDialogRef = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
@@ -37,176 +25,99 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleLogout = async () => {
-    await logout();
-    navigate('/login');
-  };
+  const openMobileMenu = () => mobileDialogRef.current?.showModal();
+  const closeMobileMenu = () => mobileDialogRef.current?.close();
 
-  const openMobileMenu = () => {
-    mobileDialogRef.current?.showModal();
+  const scrollToSection = (href: string) => {
+    const id = href.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
-
-  const closeMobileMenu = () => {
-    mobileDialogRef.current?.close();
-  };
-
-  const navItems = [
-    { label: 'Home', to: '/', icon: Home, isActive: location.pathname === '/' },
-    { label: 'About', to: '/about', icon: Info, isActive: location.pathname === '/about' },
-    { label: 'Schedule', to: '/schedule', icon: Calendar, isActive: location.pathname === '/schedule' },
-    { label: 'Rules', to: '/rules', icon: ShieldCheck, isActive: location.pathname === '/rules' },
-    {
-      label: 'Instructions',
-      to: '/instructions',
-      icon: BookOpen,
-      isActive: location.pathname === '/instructions',
-    },
-    { label: 'Contact', to: '/contact', icon: Mail, isActive: location.pathname === '/contact' },
-  ];
 
   const isAdminRoute = location.pathname.startsWith('/admin');
-
   if (isAdminRoute) {
     return <div className="min-h-screen bg-slate-950 text-slate-100">{children}</div>;
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-slate-900 relative">
-      <SnowfallCanvas enabled={snowEnabled} density={50} />
+      {/* Full-Page Continuous Snowfall (No Pause/Play Controls) */}
+      <SnowfallCanvas enabled={true} density={72} />
 
+      {/* Minimal Sticky Navbar (No Login Button) */}
       <header
         className={`no-print sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-white/90 backdrop-blur-xl shadow-[0_10px_30px_-12px_rgba(14,116,144,0.18)] border-b border-sky-200/80'
-            : 'bg-white/80 backdrop-blur-lg border-b border-sky-100'
+            ? 'bg-white/92 backdrop-blur-xl shadow-[0_10px_30px_-12px_rgba(14,116,144,0.16)] border-b border-sky-200/80'
+            : 'bg-white/85 backdrop-blur-lg border-b border-sky-100'
         }`}
       >
         <GoogleColorBar className="h-1" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] rounded-xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="shrink-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+          >
             <GdgocLogo />
-          </Link>
+          </a>
 
-          {/* Desktop Navigation with Animated Active Pill */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 text-sm">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  className={`relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-full whitespace-nowrap font-semibold transition-colors ${
-                    item.isActive
-                      ? 'text-[#D92626]'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-sky-50/80'
-                  }`}
-                >
-                  {item.isActive && (
-                    <motion.span
-                      layoutId="activeNavPill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-red-50 border border-red-200/80 shadow-sm -z-10"
-                    />
-                  )}
-                  <Icon className="w-3.5 h-3.5 opacity-85" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
+          {/* Smooth-Scroll Anchor Links + Single Register Now CTA */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm">
+            {ANCHOR_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.href);
+                }}
+                className="font-semibold text-slate-600 hover:text-[#C81E1E] transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+
+            <motion.a
+              href="#register"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('#register');
+              }}
+              whileHover={{ y: -1.5, scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+              className="crimson-btn inline-flex items-center gap-1.5 px-5 py-2 rounded-full font-bold text-sm cursor-pointer"
+            >
+              <span>Register Now</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </motion.a>
           </nav>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2.5 text-sm shrink-0">
-            <motion.button
-              type="button"
-              onClick={() => setSnowEnabled((s) => !s)}
-              whileHover={{ scale: 1.06 }}
-              whileTap={{ scale: 0.94 }}
-              title={snowEnabled ? 'Pause snowfall' : 'Enable snowfall'}
-              aria-label={snowEnabled ? 'Pause snowfall' : 'Enable snowfall'}
-              className={`hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border transition cursor-pointer ${
-                snowEnabled
-                  ? 'bg-sky-50 border-sky-200 text-sky-600 hover:bg-sky-100'
-                  : 'bg-slate-50 border-slate-200 text-slate-400 hover:bg-slate-100'
-              }`}
+          {/* Mobile Register + Menu */}
+          <div className="flex md:hidden items-center gap-2">
+            <a
+              href="#register"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('#register');
+              }}
+              className="crimson-btn inline-flex items-center gap-1 px-4 py-1.5 rounded-full font-bold text-xs"
             >
-              <Snowflake className="w-4 h-4" />
-            </motion.button>
+              <span>Register Now</span>
+            </a>
 
-            {!user && (
-              <>
-                <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }}>
-                  <Link
-                    to="/login"
-                    className="hidden sm:inline-flex items-center px-4 py-2 rounded-full border border-sky-300 bg-white hover:bg-sky-50 text-slate-800 font-semibold transition text-xs sm:text-sm shadow-xs"
-                  >
-                    Login
-                  </Link>
-                </motion.div>
-
-                <motion.button
-                  type="button"
-                  onClick={() => navigateWithFrost('/register')}
-                  whileHover={{ y: -1.5, scale: 1.02 }}
-                  whileTap={{ scale: 0.96 }}
-                  transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-                  className="crimson-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-xs sm:text-sm cursor-pointer"
-                >
-                  <span>Register Your Team</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </motion.button>
-              </>
-            )}
-
-            {user?.role === 'PARTICIPANT' && (
-              <>
-                <span className="hidden sm:inline text-xs font-semibold px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800">
-                  {user.team?.name} ({user.team?.teamCode})
-                </span>
-                <Link
-                  to="/instructions"
-                  className="crimson-btn px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm transition"
-                >
-                  Exam
-                </Link>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="flex items-center gap-1.5 text-slate-500 hover:text-[#D92626] transition cursor-pointer font-medium"
-                >
-                  <LogOut className="w-4 h-4" />
-                  <span className="hidden sm:inline">Logout</span>
-                </button>
-              </>
-            )}
-
-            {user?.role === 'ADMIN' && (
-              <>
-                <Link
-                  to="/admin"
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-[#1967D2] hover:bg-sky-100 font-semibold text-xs sm:text-sm"
-                >
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Organizer Console</span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="flex items-center gap-1.5 text-slate-500 hover:text-[#D92626] transition cursor-pointer font-medium"
-                >
-                  <LogOut className="w-4 h-4" />
-                  <span className="hidden sm:inline">Logout</span>
-                </button>
-              </>
-            )}
-
-            {/* Mobile Menu Button */}
             <button
               type="button"
               onClick={openMobileMenu}
               aria-label="Open navigation menu"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border border-sky-200 bg-white text-slate-700 hover:bg-sky-50 cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-sky-200 bg-white text-slate-700 hover:bg-sky-50 cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -214,14 +125,14 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      {/* Native Accessible Mobile Drawer Dialog */}
+      {/* Mobile Anchor Drawer */}
       <dialog
         ref={mobileDialogRef}
         aria-labelledby="mobile-nav-title"
         onClick={(e) => {
           if (e.target === mobileDialogRef.current) closeMobileMenu();
         }}
-        className="m-0 ml-auto h-full max-h-none w-80 max-w-[85vw] bg-white text-slate-900 p-0 shadow-2xl border-l border-sky-200"
+        className="m-0 ml-auto h-full max-h-none w-72 max-w-[85vw] bg-white text-slate-900 p-0 shadow-2xl border-l border-sky-200"
       >
         <GoogleColorBar />
         <div className="p-5 flex items-center justify-between border-b border-slate-100">
@@ -238,97 +149,71 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
-        <nav className="p-4 space-y-1.5">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.label}
-                to={item.to}
-                onClick={closeMobileMenu}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition ${
-                  item.isActive
-                    ? 'bg-red-50 text-[#D92626] border border-red-200'
-                    : 'text-slate-700 hover:bg-sky-50'
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-
-          {!user && (
-            <div className="pt-4 mt-4 border-t border-slate-100 space-y-2.5">
-              <Link
-                to="/login"
-                onClick={closeMobileMenu}
-                className="w-full py-2.5 px-4 rounded-full border border-sky-300 text-slate-800 font-semibold text-sm flex items-center justify-center"
-              >
-                Login
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  closeMobileMenu();
-                  navigateWithFrost('/register');
-                }}
-                className="crimson-btn w-full py-2.5 px-4 rounded-full font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Register Your Team</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          )}
+        <nav className="p-4 space-y-2">
+          {ANCHOR_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => {
+                e.preventDefault();
+                closeMobileMenu();
+                scrollToSection(item.href);
+              }}
+              className="block px-4 py-3 rounded-xl font-semibold text-sm text-slate-700 hover:bg-sky-50 hover:text-[#C81E1E] transition"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
       </dialog>
 
-      <main className="flex-1 relative z-10 overflow-x-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, x: 48 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -48 }}
-            transition={{ type: 'spring', stiffness: 95, damping: 18 }}
-          >
-            {children}
-          </motion.div>
-        </AnimatePresence>
-      </main>
+      <main className="flex-1 relative z-10 overflow-x-hidden">{children}</main>
 
-      <footer className="no-print relative z-10 border-t border-sky-200/70 bg-white/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <div className="flex items-center gap-3 font-semibold text-slate-700">
+      {/* Snow-Capped Traditional Christmas Footer */}
+      <footer className="no-print relative z-10 bg-gradient-to-b from-[#B91C1C] to-[#991B1B] text-white">
+        <SnowWaveDivider fill="#FFFDF9" flip />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="flex items-center gap-4">
             <AnimatedChristmasTree size="compact" />
             <div>
-              <div className="flex items-center gap-2">
-                <span className="inline-flex gap-1">
-                  <span className="w-2 h-2 rounded-full bg-[#4285F4]" />
-                  <span className="w-2 h-2 rounded-full bg-[#EA4335]" />
-                  <span className="w-2 h-2 rounded-full bg-[#FBBC05]" />
-                  <span className="w-2 h-2 rounded-full bg-[#34A853]" />
-                </span>
-                <span>GDGoC KCE × Christmas Tech Quest 2026</span>
+              <div className="flex items-center gap-2 font-display font-extrabold text-base sm:text-lg">
+                <span>GDGoC KCE</span>
+                <span className="text-[#FEF08A]">×</span>
+                <span className="font-festive text-[#FEF08A]">CHRISTMAS</span>
               </div>
-              <div className="text-[11px] font-normal text-slate-500 mt-0.5">
-                Test Your Knowledge. Celebrate the Spirit!
-              </div>
+              <p className="text-xs sm:text-sm text-rose-100 mt-1">
+                Christmas Tech Quest 2026 &bull; Dec 20 (Online) &amp; Dec 22 (Campus Finale)
+              </p>
             </div>
           </div>
-          <div className="text-slate-500 font-medium">
-            Dec 20 (Round 1 Online) &bull; Dec 22 (Campus Finale)
+
+          <div className="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm font-semibold text-rose-100">
+            {ANCHOR_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.href);
+                }}
+                className="hover:text-white transition"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="mailto:christmasquiz@event.com"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white transition"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>Contact Organizers</span>
+            </a>
           </div>
         </div>
+
+        <GoogleColorBar className="h-1" />
       </footer>
     </div>
-  );
-}
-
-export function AppLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <TransitionProvider>
-      <AppLayoutInner>{children}</AppLayoutInner>
-    </TransitionProvider>
   );
 }
