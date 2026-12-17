@@ -186,7 +186,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-rose-100/95 mt-1">
-                Help Santa and Save Christmas &bull; Dec 20 (Online) &amp; Dec 22 (Campus Finale)
+                Help Santa and Save Christmas &bull; Round 1: Dec 20 (Online) &bull; Round 2: Date will be announced soon
               </p>
             </div>
           </div>

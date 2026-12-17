@@ -40,7 +40,7 @@ const FEATURES = [
     color: '#15803D',
     bg: 'bg-[#15803D]/10 border-[#15803D]/25',
     title: 'Festive Campus Finale',
-    desc: 'Top teams from Round 1 advance to an electrifying on-campus finale at KCE on Tuesday, Dec 22.',
+    desc: 'Top teams from Round 1 advance to an electrifying on-campus finale at KCE (date will be announced soon).',
   },
   {
     icon: Trophy,
@@ -72,12 +72,12 @@ const TIMELINE_MILESTONES = [
   },
   {
     id: 'finale',
-    stage: 'Main Event',
-    title: 'Shortlisted Teams — Campus Finale',
-    date: 'Tuesday, December 22, 2026',
+    stage: 'Round 2',
+    title: 'Shortlisted Students — Campus Finale',
+    date: 'Date will be announced soon',
     mode: 'On-Campus Finale • GDGoC KCE',
     details:
-      'Shortlisted students from Round 1 gather on campus on Tuesday, Dec 22 for the live TechXmas 2026 showdown, awards, and celebration.',
+      'Shortlisted students from Round 1 advance to the Round 2 On-Campus Finale at GDGoC KCE. The exact date will be announced soon—stay tuned!',
     theme: 'festive' as const,
     icon: Trophy,
   },
@@ -141,15 +141,11 @@ export function LandingPage() {
                 by GDGoC KCE &bull; Three minds. One team. One unforgettable festive tech quest.
               </p>
 
-              {/* Quick-Glance Date Pills */}
+              {/* Quick-Glance Date Pill (Round 1 Alone) */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5 pt-1">
                 <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/15 border border-white/30 backdrop-blur-md text-xs sm:text-sm font-bold text-white">
                   <Calendar className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                   Round 1: Dec 20 (Online)
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#15803D]/85 border border-emerald-300/40 backdrop-blur-md text-xs sm:text-sm font-bold text-white">
-                  <Sparkles className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
-                  Finale: Dec 22 (On-Campus)
                 </span>
               </div>
 
@@ -220,7 +216,7 @@ export function LandingPage() {
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                   Assemble a squad of three from your college—one Captain and two Teammates—battle
                   through the Online Qualifier on <strong>Sunday, Dec 20</strong>, and earn your
-                  spot in the On-Campus Grand Finale on <strong>Tuesday, Dec 22</strong>.
+                  spot in the Round 2 On-Campus Grand Finale (<strong>date will be announced soon</strong>).
                 </p>
               </div>
 
