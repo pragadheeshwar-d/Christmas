@@ -7,6 +7,7 @@ import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 
 const ANCHOR_LINKS = [
   { label: 'Register', href: '#register' },
+  { label: 'Quiz', href: '#quiz' },
   { label: 'About', href: '#about' },
   { label: 'Highlights', href: '#features' },
   { label: 'Schedule', href: '#schedule' },

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Clock } from 'lucide-react';
+import { Lock } from 'lucide-react';
 
 export const REGISTRATION_DEADLINE = new Date('2026-12-19T23:59:59+05:30').getTime();
 
@@ -48,11 +48,11 @@ export function useRegistrationCountdown(): CountdownState {
   return state;
 }
 
-const UNITS = [
-  { key: 'days', label: 'DAYS', color: '#4285F4' },
-  { key: 'hours', label: 'HRS', color: '#EA4335' },
-  { key: 'minutes', label: 'MINS', color: '#FBBC05' },
-  { key: 'seconds', label: 'SECS', color: '#34A853' },
+const COMPACT_UNITS = [
+  { key: 'days', suffix: 'd', color: '#4285F4' },
+  { key: 'hours', suffix: 'h', color: '#EA4335' },
+  { key: 'minutes', suffix: 'm', color: '#FBBC05' },
+  { key: 'seconds', suffix: 's', color: '#34A853' },
 ] as const;
 
 export function RegistrationCountdown({ countdown }: { countdown: CountdownState }) {
@@ -60,60 +60,65 @@ export function RegistrationCountdown({ countdown }: { countdown: CountdownState
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="rounded-2xl bg-white/95 backdrop-blur-md border-[1.5px] border-[#1E1E1E] shadow-[0_3px_0_#1E1E1E] p-3.5 sm:p-4"
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="relative overflow-hidden rounded-full bg-white/95 backdrop-blur-md border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2"
     >
-      {/* Header Label */}
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        {countdown.isClosed ? (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-[#EA4335] text-[#C81E1E] font-mono-code text-[11px] font-extrabold tracking-wider uppercase">
-            <Clock className="w-3.5 h-3.5" />
-            REGISTRATION CLOSED
+      {/* Subtle Animated Glass Shimmer Sweep */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ x: '-120%' }}
+        animate={{ x: '220%' }}
+        transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 3.2, ease: 'easeInOut' }}
+        className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-sky-200/45 to-transparent -skew-x-12"
+      />
+
+      {/* Left Compact Label */}
+      {countdown.isClosed ? (
+        <span className="relative z-10 inline-flex items-center gap-1.5 text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-[#C81E1E]">
+          <Lock className="w-3 h-3 shrink-0" />
+          <span>REGISTRATIONS CLOSED</span>
+        </span>
+      ) : (
+        <div className="relative z-10 inline-flex items-center gap-2 text-[11px] font-bold text-[#1E1E1E]">
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EA4335] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EA4335]" />
           </span>
-        ) : (
-          <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono-code font-bold tracking-wider uppercase text-[#1E1E1E]">
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EA4335] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#EA4335]" />
-            </span>
-            <span>REGISTRATION CLOSES IN &bull; SAT, DEC 19 &bull; 11:59 PM</span>
-          </div>
-        )}
-      </div>
+          <span className="whitespace-nowrap">Closes Sat, Dec 19 &bull; 11:59 PM</span>
+        </div>
+      )}
 
-      {/* 4 Uniform Google-Accented Digit Boxes */}
-      <div className="grid grid-cols-4 gap-2 sm:gap-3">
-        {UNITS.map((unit) => {
-          const rawVal = countdown.mounted ? countdown[unit.key] : 0;
-          const formatted = pad(rawVal);
-
+      {/* Right Inline Tabular-Nums Badges */}
+      <div className="relative z-10 flex items-center gap-1 ml-auto">
+        {COMPACT_UNITS.map((unit, idx) => {
+          const val = countdown.mounted ? countdown[unit.key] : 0;
+          const formatted = pad(val);
           return (
-            <div
-              key={unit.key}
-              className="rounded-xl bg-[#F0F9FF] border border-sky-200/90 overflow-hidden text-center shadow-xs"
-              style={{ borderTopWidth: '3px', borderTopColor: unit.color }}
-            >
-              <div className="pt-2 pb-1.5 px-1">
-                <div className="relative h-7 sm:h-8 flex items-center justify-center overflow-hidden">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.span
-                      key={formatted}
-                      initial={{ y: -10, opacity: 0, scale: 0.92 }}
-                      animate={{ y: 0, opacity: 1, scale: 1 }}
-                      exit={{ y: 10, opacity: 0, scale: 0.92 }}
-                      transition={{ duration: 0.22, ease: 'easeOut' }}
-                      className="font-mono-code text-xl sm:text-2xl font-extrabold text-[#1E1E1E] tabular-nums leading-none"
-                    >
-                      {formatted}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-                <div className="mt-0.5 text-[10px] font-bold tracking-[0.14em] text-[#434343]">
-                  {unit.label}
-                </div>
+            <div key={unit.key} className="inline-flex items-center gap-1">
+              <div
+                className="px-1.5 py-0.5 rounded-md bg-[#F8FAFC] border border-slate-200 font-mono-code text-[11px] font-extrabold text-[#1E1E1E] tabular-nums inline-flex items-center justify-center overflow-hidden min-w-[34px]"
+                style={{ borderBottomWidth: '2px', borderBottomColor: unit.color }}
+              >
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                    key={formatted}
+                    initial={{ y: -8, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: 8, opacity: 0 }}
+                    transition={{ duration: 0.18, ease: 'easeOut' }}
+                  >
+                    {formatted}
+                    <span className="text-[9px] font-bold text-slate-500 ml-[1px]">
+                      {unit.suffix}
+                    </span>
+                  </motion.span>
+                </AnimatePresence>
               </div>
+              {idx < COMPACT_UNITS.length - 1 && (
+                <span className="text-[10px] font-extrabold text-slate-400">:</span>
+              )}
             </div>
           );
         })}
