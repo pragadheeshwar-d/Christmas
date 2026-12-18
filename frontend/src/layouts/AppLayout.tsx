@@ -1,13 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Mail, Menu, X } from 'lucide-react';
-import { GdgocLogo, GoogleColorBar, SnowWaveDivider } from '../components/FestiveDecorations';
+import {
+  GdgQuizChristmasIcon,
+  GdgocLogo,
+  GoogleColorBar,
+  SnowWaveDivider,
+} from '../components/FestiveDecorations';
 import { SnowfallCanvas } from '../components/SnowfallCanvas';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 
 const ANCHOR_LINKS = [
   { label: 'Register', href: '#register' },
-  { label: 'Quiz', href: '#quiz' },
   { label: 'About', href: '#about' },
   { label: 'Highlights', href: '#features' },
   { label: 'Schedule', href: '#schedule' },
@@ -15,6 +19,7 @@ const ANCHOR_LINKS = [
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const mobileDialogRef = useRef<HTMLDialogElement | null>(null);
 
@@ -30,6 +35,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   const scrollToSection = (href: string) => {
     const id = href.replace('#', '');
+    if (location.pathname !== '/') {
+      navigate('/');
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -66,8 +78,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <GdgocLogo variant="light" />
           </a>
 
-          {/* Navigation Links + Primary CTA */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-sm">
+          {/* Navigation Links + Highlighted Quiz Button + Primary CTA */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-6 text-sm">
             {ANCHOR_LINKS.map((item) => (
               <a
                 key={item.href}
@@ -82,6 +94,22 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </a>
             ))}
 
+            {/* Highlighted Separate Quiz Portal Pill with Animated GDG Christmas-Cap Icon */}
+            <Link
+              to="/quiz"
+              className={`group relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-[1.5px] border-[#1E1E1E] font-bold text-sm transition-all shadow-[0_2px_0_#1E1E1E] hover:-translate-y-0.5 ${
+                location.pathname === '/quiz'
+                  ? 'bg-[#FFE7A5] text-[#1E1E1E]'
+                  : 'bg-[#E8F0FE] hover:bg-[#C3ECF6] text-[#1E1E1E]'
+              }`}
+            >
+              <GdgQuizChristmasIcon />
+              <span>Quiz</span>
+              <span className="px-1.5 py-0.5 rounded-full bg-[#EA4335] text-white text-[10px] font-extrabold uppercase tracking-wider leading-none">
+                R1
+              </span>
+            </Link>
+
             <a
               href="#register"
               onClick={(e) => {
@@ -95,17 +123,25 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             </a>
           </nav>
 
-          {/* Mobile Register + Menu */}
+          {/* Mobile Quiz + Register + Menu */}
           <div className="flex md:hidden items-center gap-2">
+            <Link
+              to="/quiz"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-[1.5px] border-[#1E1E1E] bg-[#E8F0FE] text-[#1E1E1E] font-bold text-xs shadow-[0_2px_0_#1E1E1E]"
+            >
+              <GdgQuizChristmasIcon className="w-5 h-5" />
+              <span>Quiz</span>
+            </Link>
+
             <a
               href="#register"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('#register');
               }}
-              className="gdg-btn-primary inline-flex items-center gap-1 px-4 py-1.5 rounded-full font-bold text-xs"
+              className="gdg-btn-primary inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full font-bold text-xs"
             >
-              <span>Register Now</span>
+              <span>Register</span>
             </a>
 
             <button
@@ -145,6 +181,20 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav className="p-4 space-y-2">
+          <Link
+            to="/quiz"
+            onClick={closeMobileMenu}
+            className="flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#E8F0FE] border-[1.5px] border-[#1E1E1E] text-[#1E1E1E]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <GdgQuizChristmasIcon />
+              <span>Quiz Countdown</span>
+            </span>
+            <span className="px-2 py-0.5 rounded-full bg-[#EA4335] text-white text-[10px] font-extrabold uppercase">
+              Round 1
+            </span>
+          </Link>
+
           {ANCHOR_LINKS.map((item) => (
             <a
               key={item.href}

@@ -30,7 +30,6 @@ import {
   RegistrationCountdown,
   useRegistrationCountdown,
 } from '../components/RegistrationCountdown';
-import { QuizCountdownSection } from '../components/QuizCountdownSection';
 
 const FEATURES = [
   {
@@ -404,11 +403,6 @@ export function LandingPage() {
           </div>
         </div>
       </section>
-
-      {/* ============================================================
-          SECTION 4: FULL-SCREEN GOOGLE-THEMED QUIZ COUNTDOWN (#quiz)
-         ============================================================ */}
-      <QuizCountdownSection />
 
       {/* Post-Registration Official Receipt Modal */}
       <ReceiptModal

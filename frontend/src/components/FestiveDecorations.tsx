@@ -1,5 +1,29 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
+export function GdgQuizChristmasIcon({ className = '' }: { className?: string }) {
+  return (
+    <motion.span
+      animate={{ rotate: [-5, 5, -5] }}
+      transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+      className={`relative inline-flex items-center justify-center w-6 h-6 shrink-0 ${className}`}
+      aria-hidden="true"
+    >
+      {/* GDG 4-Color Circular Badge */}
+      <svg viewBox="0 0 32 32" className="w-6 h-6">
+        <circle cx="16" cy="18" r="11" fill="#FFFFFF" stroke="#1E1E1E" strokeWidth="1.8" />
+        <path d="M13 14.5L9.5 18L13 21.5" stroke="#EA4335" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path d="M9.5 18L13 21.5" stroke="#4285F4" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+        <path d="M19 14.5L22.5 18L19 21.5" stroke="#34A853" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path d="M22.5 18L19 21.5" stroke="#FBBC05" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+        {/* Santa / Christmas Cap on top */}
+        <path d="M8 10.5 L16 1.5 L24 10.5 Z" fill="#D92626" stroke="#1E1E1E" strokeWidth="1.3" strokeLinejoin="round" />
+        <rect x="7" y="9" width="18" height="3.5" rx="1.75" fill="#FFFFFF" stroke="#1E1E1E" strokeWidth="1.2" />
+        <circle cx="16" cy="2" r="2.2" fill="#FFFFFF" stroke="#1E1E1E" strokeWidth="1" />
+      </svg>
+    </motion.span>
+  );
+}
+
 export function GoogleColorBar({ className = '' }: { className?: string }) {
   return <div aria-hidden="true" className={`google-bar h-1 w-full ${className}`} />;
 }
