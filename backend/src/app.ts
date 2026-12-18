@@ -11,6 +11,7 @@ import { tiebreakRouter } from './exams/tiebreak.routes.js';
 import { adminRouter } from './admin/admin.routes.js';
 import { cmsRouter } from './cms/cms.routes.js';
 import { participantRouter } from './participant/participant.routes.js';
+import { participantAdminRouter } from './participant/participant.admin.routes.js';
 import { getOwnershipState, isWritablePrimary, requirePrimaryOwnership } from './middleware/fencing.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -92,6 +93,7 @@ export function createApp() {
   app.use('/api/teams', apiLimiter, teamsRouter);
   app.use('/api/exam', apiLimiter, examRouter);
   app.use('/api/tiebreak', apiLimiter, tiebreakRouter);
+  app.use('/api/admin/exams', apiLimiter, participantAdminRouter);
   app.use('/api/admin', apiLimiter, adminRouter);
   app.use('/api/cms', apiLimiter, cmsRouter);
 

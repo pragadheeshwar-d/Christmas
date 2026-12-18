@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '../database/prisma.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { recalculateRankings } from '../scoring/scoring.service.js';
+import { invalidateExamQuestionCache } from '../participant/participant.exam.service.js';
 import {
   ensureRegistrationEmailTemplate,
   REGISTRATION_TEMPLATE_VARIABLES,
@@ -383,6 +384,7 @@ adminRouter.post('/questions', async (req, res, next) => {
       },
       include: { section: true, options: true },
     });
+    invalidateExamQuestionCache(exam.id);
 
     await auditAdmin(req.user!.userId, 'CREATE_QUESTION', question.id);
     res.status(201).json({ question });
@@ -425,6 +427,7 @@ adminRouter.patch('/questions/:id', async (req, res, next) => {
       });
     });
 
+    invalidateExamQuestionCache(existing.examId);
     await auditAdmin(req.user!.userId, 'UPDATE_QUESTION', existing.id);
     res.json({ question: updated });
   } catch (err) {
@@ -440,12 +443,14 @@ adminRouter.delete('/questions/:id', async (req, res, next) => {
         where: { id: req.params.id },
         data: { isActive: false },
       });
+      invalidateExamQuestionCache(deactivated.examId);
       await auditAdmin(req.user!.userId, 'DEACTIVATE_QUESTION', req.params.id, { refCount });
       res.json({ deactivated: true, question: deactivated });
       return;
     }
 
-    await prisma.question.delete({ where: { id: req.params.id } });
+    const deleted = await prisma.question.delete({ where: { id: req.params.id }, select: { examId: true } });
+    invalidateExamQuestionCache(deleted.examId);
     await auditAdmin(req.user!.userId, 'DELETE_QUESTION', req.params.id);
     res.json({ deleted: true });
   } catch (err) {
