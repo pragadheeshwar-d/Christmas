@@ -26,6 +26,10 @@ import {
   SideRegistrationCard,
 } from '../components/SideRegistrationCard';
 import { ReceiptModal } from '../components/ReceiptModal';
+import {
+  RegistrationCountdown,
+  useRegistrationCountdown,
+} from '../components/RegistrationCountdown';
 
 const FEATURES = [
   {
@@ -86,6 +90,7 @@ const TIMELINE_MILESTONES = [
 export function LandingPage() {
   const [lastRegisteredTeam, setLastRegisteredTeam] = useState<RegisteredTeamData | null>(null);
   const [receiptOpen, setReceiptOpen] = useState(false);
+  const countdown = useRegistrationCountdown();
 
   return (
     <div id="top" className="relative overflow-hidden">
@@ -150,9 +155,11 @@ export function LandingPage() {
               </div>
             </motion.div>
 
-            {/* RIGHT COLUMN: Framed Registration Card */}
-            <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none">
+            {/* RIGHT COLUMN: Live Countdown + Framed Registration Card */}
+            <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none space-y-4">
+              <RegistrationCountdown countdown={countdown} />
               <SideRegistrationCard
+                isClosed={countdown.isClosed}
                 completedTeam={lastRegisteredTeam}
                 onSuccess={(team) => {
                   setLastRegisteredTeam(team);

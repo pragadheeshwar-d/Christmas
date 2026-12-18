@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  Clock,
   Crown,
   Gift,
   Mail,
@@ -97,11 +98,13 @@ export function SideRegistrationCard({
   completedTeam,
   onViewReceipt,
   onResetRegistration,
+  isClosed = false,
 }: {
   onSuccess: (data: RegisteredTeamData) => void;
   completedTeam?: RegisteredTeamData | null;
   onViewReceipt?: () => void;
   onResetRegistration?: () => void;
+  isClosed?: boolean;
 }) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [direction, setDirection] = useState(1);
@@ -200,7 +203,7 @@ export function SideRegistrationCard({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || isClosed) return;
     if (step < 3) {
       handleNext();
       return;
@@ -391,7 +394,62 @@ export function SideRegistrationCard({
       <HollyCornerAccent className="absolute top-3 right-3 z-10" />
 
       <AnimatePresence mode="wait">
-        {completedTeam ? (
+        {isClosed ? (
+          <motion.div
+            key="closed-view"
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -40 }}
+            transition={{ type: 'spring', stiffness: 95, damping: 18 }}
+            className="p-6 sm:p-8 lg:p-10 text-center space-y-5"
+          >
+            <div className="w-16 h-16 rounded-2xl bg-red-50 border-[1.5px] border-[#EA4335] text-[#C81E1E] flex items-center justify-center mx-auto shadow-sm">
+              <Clock className="w-8 h-8" />
+            </div>
+
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#C81E1E] font-mono-code text-[11px] font-extrabold uppercase tracking-wider">
+                Registration Closed
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E1E1E]">
+                Registrations Are Now Closed
+              </h2>
+              <p className="text-sm text-[#434343] max-w-md mx-auto leading-relaxed">
+                Thank you for the amazing response! Round 1 (Online Quiz) opens{' '}
+                <strong className="text-[#1E1E1E]">
+                  Sunday, Dec 20 (12:00 AM &ndash; 11:59 PM)
+                </strong>
+                .
+              </p>
+            </div>
+
+            {completedTeam && (
+              <div className="pt-1">
+                <motion.button
+                  type="button"
+                  onClick={() => onViewReceipt?.()}
+                  whileHover={{ y: -2, scale: 1.01 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="ice-btn py-3 px-6 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Receipt className="w-4 h-4 text-[#4285F4]" />
+                  <span>View Receipt ({completedTeam.teamCode})</span>
+                </motion.button>
+              </div>
+            )}
+
+            <div className="pt-3 border-t border-sky-100 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+              <Mail className="w-3.5 h-3.5 text-[#4285F4] shrink-0" />
+              <span>Need help? Support:</span>
+              <a
+                href="mailto:gdgoc@kce.ac.in"
+                className="font-bold text-[#1967D2] hover:underline"
+              >
+                gdgoc@kce.ac.in
+              </a>
+            </div>
+          </motion.div>
+        ) : completedTeam ? (
           <motion.div
             key="completed-view"
             initial={{ opacity: 0, x: 55 }}
