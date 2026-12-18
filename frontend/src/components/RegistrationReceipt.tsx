@@ -136,13 +136,13 @@ export function RegistrationReceipt({
                     className="w-10 h-6 object-contain shrink-0"
                   />
                   <div>
-                    <h1 className="font-display font-extrabold text-lg sm:text-xl tracking-normal text-[#1E1E1E] whitespace-nowrap">
+                    <h1 className="font-display font-extrabold text-base sm:text-xl tracking-normal text-[#1E1E1E] sm:whitespace-nowrap">
                       TechXmas <span className="text-[#EA4335]">2026</span>{' '}
                       <span className="text-xs font-semibold text-[#4285F4] whitespace-nowrap">
                         &middot; by GDGoC KCE
                       </span>
                     </h1>
-                    <p className="text-[11px] font-mono-code font-bold uppercase tracking-[0.14em] text-[#434343] whitespace-nowrap">
+                    <p className="text-[10px] sm:text-[11px] font-mono-code font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#434343]">
                       OFFICIAL TEAM REGISTRATION RECEIPT
                     </p>
                   </div>

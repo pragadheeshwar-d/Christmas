@@ -408,21 +408,21 @@ export function AdminDashboardPage() {
       <div className="google-bar h-1 w-full shrink-0" />
 
       {/* Admin Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md px-4 sm:px-6 h-15 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md px-3 sm:px-6 py-2.5 min-h-[3.75rem] flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
             <Sparkles className="w-4 h-4 text-amber-400" />
           </div>
           <div>
             <div className="font-display font-bold text-slate-900 tracking-tight text-sm sm:text-base leading-tight">
-              TechXmas 2026 <span className="text-slate-400 font-normal">· GDGoC KCE</span>
+              TechXmas 2026 <span className="hidden sm:inline text-slate-400 font-normal">· GDGoC KCE</span>
             </div>
             <div className="text-[11px] text-slate-500 font-medium">Admin Control Center</div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">
+        <div className="flex items-center gap-2">
+          <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
             Live Console
           </span>
@@ -432,25 +432,26 @@ export function AdminDashboardPage() {
             rel="noreferrer"
             className={secondaryBtnClass}
           >
-            <span>View Live Site</span>
+            <span className="hidden sm:inline">View Live Site</span>
+            <span className="sm:hidden">Site</span>
             <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
           </a>
           <button type="button" onClick={handleLogout} className={secondaryBtnClass}>
             <LogOut className="w-3.5 h-3.5 text-rose-500" />
-            <span>Log Out</span>
+            <span className="hidden sm:inline">Log Out</span>
           </button>
         </div>
       </header>
 
-      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+      <div className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col lg:flex-row gap-4 sm:gap-6">
         {/* Sidebar */}
-        <aside className="lg:w-64 shrink-0 bg-white border border-slate-200/80 shadow-sm rounded-2xl p-3.5 space-y-5 h-fit lg:sticky lg:top-20">
+        <aside className="lg:w-64 shrink-0 bg-white border border-slate-200/80 shadow-sm rounded-2xl p-3 sm:p-3.5 space-y-4 h-fit lg:sticky lg:top-20">
           {SIDEBAR_GROUPS.map((group) => (
             <div key={group.label}>
-              <div className="px-3 text-[10px] font-bold tracking-widest uppercase text-slate-400 mb-1.5">
+              <div className="px-2 sm:px-3 text-[10px] font-bold tracking-widest uppercase text-slate-400 mb-1.5">
                 {group.label}
               </div>
-              <div className="space-y-0.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1">
                 {group.items.map((item) => {
                   const Icon = item.icon;
                   const isActive = active === item.id;

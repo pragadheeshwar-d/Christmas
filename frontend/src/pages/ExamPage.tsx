@@ -198,8 +198,8 @@ export function ExamPage() {
           </div>
         </div>
 
-        <div className="gdg-card p-6 rounded-2xl space-y-5">
-          <p className="text-lg text-[#1E1E1E] font-semibold leading-relaxed">{current.prompt}</p>
+        <div className="gdg-card p-4 sm:p-6 rounded-2xl space-y-4 sm:space-y-5">
+          <p className="text-base sm:text-lg text-[#1E1E1E] font-semibold leading-relaxed">{current.prompt}</p>
 
           {current.codeSnippet && (
             <pre className="p-4 rounded-xl bg-[#1E1E1E] border-[1.5px] border-[#1E1E1E] text-[#CCF6C5] text-sm overflow-x-auto font-mono-code">

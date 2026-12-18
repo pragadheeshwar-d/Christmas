@@ -124,12 +124,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Mobile Quiz + Register + Menu */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex md:hidden items-center gap-1.5 shrink-0">
             <Link
               to="/quiz"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-[1.5px] border-[#1E1E1E] bg-[#E8F0FE] text-[#1E1E1E] font-bold text-xs shadow-[0_2px_0_#1E1E1E]"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border-[1.5px] border-[#1E1E1E] bg-[#E8F0FE] text-[#1E1E1E] font-bold text-[11px] shadow-[0_2px_0_#1E1E1E]"
             >
-              <GdgQuizChristmasIcon className="w-5 h-5" />
+              <GdgQuizChristmasIcon className="w-4 h-4" />
               <span>Quiz</span>
             </Link>
 
@@ -139,7 +139,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 e.preventDefault();
                 scrollToSection('#register');
               }}
-              className="gdg-btn-primary inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full font-bold text-xs"
+              className="gdg-btn-primary inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-bold text-[11px]"
             >
               <span>Register</span>
             </a>
@@ -148,9 +148,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={openMobileMenu}
               aria-label="Open navigation menu"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border-[1.5px] border-[#1E1E1E] bg-white text-[#1E1E1E] hover:bg-[#F0F0F0] cursor-pointer"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-xl border-[1.5px] border-[#1E1E1E] bg-white text-[#1E1E1E] hover:bg-[#F0F0F0] cursor-pointer"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4" />
             </button>
           </div>
         </div>
