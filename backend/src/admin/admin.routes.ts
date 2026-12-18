@@ -3,6 +3,10 @@ import { z } from 'zod';
 import { prisma } from '../database/prisma.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { recalculateRankings } from '../scoring/scoring.service.js';
+import {
+  ensureRegistrationEmailTemplate,
+  REGISTRATION_TEMPLATE_VARIABLES,
+} from '../email/email.service.js';
 
 export const adminRouter = Router();
 
@@ -25,7 +29,15 @@ adminRouter.get('/teams', async (_req, res, next) => {
       orderBy: { createdAt: 'desc' },
       include: {
         members: {
-          select: { id: true, fullName: true, email: true, phone: true, isCaptain: true },
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phone: true,
+            isCaptain: true,
+            qrToken: true,
+            qrGeneratedAt: true,
+          },
         },
         examSessions: {
           select: { id: true, status: true, startedAt: true, submittedAt: true, activityCount: true },
@@ -598,6 +610,100 @@ adminRouter.get('/audit-logs', async (_req, res, next) => {
       orderBy: { createdAt: 'desc' },
       take: 100,
       include: { admin: { select: { email: true, fullName: true } } },
+    });
+    res.json({ logs });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.get('/qr/:qrToken', async (req, res, next) => {
+  try {
+    const qrToken = req.params.qrToken.replace(/\.png$/i, '').trim();
+    const member = await prisma.teamMember.findUnique({
+      where: { qrToken },
+      include: {
+        team: {
+          select: { id: true, teamCode: true, name: true, status: true, createdAt: true },
+        },
+      },
+    });
+
+    if (!member) {
+      res.status(404).json({ error: 'Participant QR pass not found' });
+      return;
+    }
+
+    res.json({
+      participant: {
+        id: member.id,
+        fullName: member.fullName,
+        email: member.email,
+        phone: member.phone,
+        isCaptain: member.isCaptain,
+        qrToken: member.qrToken,
+        qrGeneratedAt: member.qrGeneratedAt,
+        team: member.team,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.get('/email-templates', async (_req, res, next) => {
+  try {
+    await ensureRegistrationEmailTemplate();
+    const templates = await prisma.emailTemplate.findMany({
+      orderBy: { key: 'asc' },
+    });
+    res.json({
+      templates,
+      variables: REGISTRATION_TEMPLATE_VARIABLES,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+const updateEmailTemplateSchema = z.object({
+  name: z.string().trim().min(2).max(120).optional(),
+  subject: z.string().trim().min(2).max(300),
+  body: z.string().trim().min(10),
+});
+
+adminRouter.put('/email-templates/:key', async (req, res, next) => {
+  try {
+    const data = updateEmailTemplateSchema.parse(req.body);
+    const key = req.params.key.trim();
+
+    const updated = await prisma.emailTemplate.upsert({
+      where: { key },
+      update: {
+        ...(data.name ? { name: data.name } : {}),
+        subject: data.subject,
+        body: data.body,
+      },
+      create: {
+        key,
+        name: data.name ?? key,
+        subject: data.subject,
+        body: data.body,
+      },
+    });
+
+    await auditAdmin(req.user!.userId, 'UPDATE_EMAIL_TEMPLATE', updated.id, { key });
+    res.json({ template: updated });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.get('/email-logs', async (_req, res, next) => {
+  try {
+    const logs = await prisma.emailDeliveryLog.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 100,
     });
     res.json({ logs });
   } catch (err) {

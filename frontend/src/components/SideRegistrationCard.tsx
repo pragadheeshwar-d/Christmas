@@ -27,6 +27,29 @@ export interface MemberFields {
   email: string;
 }
 
+export interface RegisteredParticipantQr {
+  id: string;
+  fullName: string;
+  email: string;
+  isCaptain: boolean;
+  qrToken: string | null;
+  qrDataUrl: string | null;
+}
+
+export interface EmailDeliverySummary {
+  templateKey: string;
+  status: 'sent' | 'partial' | 'skipped' | 'failed';
+  sentCount: number;
+  totalCount: number;
+  recipients: Array<{
+    email: string;
+    fullName: string;
+    qrToken: string;
+    status: 'SENT' | 'SKIPPED' | 'FAILED';
+    error?: string;
+  }>;
+}
+
 export interface RegisteredTeamData {
   teamCode: string;
   name: string;
@@ -34,6 +57,8 @@ export interface RegisteredTeamData {
   member1: MemberFields;
   member2: MemberFields;
   registeredAt: string;
+  members?: RegisteredParticipantQr[];
+  emailDelivery?: EmailDeliverySummary;
 }
 
 const emptyMember = (): MemberFields => ({
@@ -237,7 +262,14 @@ export function SideRegistrationCard({
         declaration: true as const,
       };
 
-      const res = await apiFetch<{ team: { teamCode: string; name: string } }>('/api/teams/register', {
+      const res = await apiFetch<{
+        team: {
+          teamCode: string;
+          name: string;
+          members?: RegisteredParticipantQr[];
+        };
+        emailDelivery?: EmailDeliverySummary;
+      }>('/api/teams/register', {
         method: 'POST',
         body: JSON.stringify(payload),
       });
@@ -250,6 +282,8 @@ export function SideRegistrationCard({
         member1: payload.member1,
         member2: payload.member2,
         registeredAt: new Date().toISOString(),
+        members: res.team.members,
+        emailDelivery: res.emailDelivery,
       });
     } catch (err) {
       setServerError(err instanceof Error ? err.message : 'Registration failed. Please try again.');

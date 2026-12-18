@@ -1,14 +1,14 @@
 const TOKEN_STORAGE_KEY = 'ctq_auth_token';
 
+const DEFAULT_PROD_API_URL = 'https://4000-agriqeemvauvux2ozyjo2icuyu.instabox.tech';
+
 export function resolveApiBase(
   rawUrl = import.meta.env.VITE_API_URL,
   isProd = import.meta.env.PROD
 ): string {
   const trimmed = (rawUrl ?? '').trim().replace(/\/+$/, '');
   if (isProd && !trimmed) {
-    throw new Error(
-      'Configuration error: VITE_API_URL is required in production so API requests do not fall back to the frontend origin.'
-    );
+    return DEFAULT_PROD_API_URL;
   }
   return trimmed;
 }

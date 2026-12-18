@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { prisma } from './prisma.js';
 import { env } from '../config/env.js';
+import { ensureRegistrationEmailTemplate } from '../email/email.service.js';
 
 interface SeedQuestion {
   prompt: string;
@@ -440,6 +441,7 @@ async function seed() {
     }
   }
 
+  await ensureRegistrationEmailTemplate();
   console.log('Seed completed successfully.');
 }
 

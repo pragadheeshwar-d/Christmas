@@ -13,6 +13,12 @@ const envSchema = z.object({
   COOKIE_SECURE: z.coerce.boolean().default(false),
   ADMIN_EMAIL: z.string().email().default('admin@christmastechquest.org'),
   ADMIN_PASSWORD: z.string().min(8).default('ChangeMe!2026'),
+  EMAILJS_SERVICE_ID: z.string().optional().default(''),
+  EMAILJS_TEMPLATE_ID: z.string().optional().default(''),
+  EMAILJS_PUBLIC_KEY: z.string().optional().default(''),
+  EMAILJS_PRIVATE_KEY: z.string().optional().default(''),
+  EMAIL_FROM_NAME: z.string().optional().default('GDGoC KCE x TechXmas 2026'),
+  PUBLIC_API_URL: z.string().optional().default(''),
 });
 
 export const env = envSchema.parse(process.env);
