@@ -10,25 +10,25 @@ export function SaveStatusBadge({
 }) {
   if (state === 'SAVING') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-        <Loader2 className="w-3.5 h-3.5 animate-spin text-slate-500" />
-        Saving locally (Demo)...
+      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5F6368]">
+        <Loader2 className="w-4 h-4 animate-spin text-[#5F6368]" />
+        Saving...
       </span>
     );
   }
   if (state === 'PENDING') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700">
-        <Clock className="w-3.5 h-3.5" />
-        Pending sync (Demo)
+      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700">
+        <Clock className="w-4 h-4" />
+        Pending sync
       </span>
     );
   }
   if (state === 'FAILED') {
     return (
-      <span className="inline-flex items-center gap-2 text-xs font-semibold text-red-700">
-        <AlertCircle className="w-3.5 h-3.5" />
-        Save failed (Demo)
+      <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#EA4335]">
+        <AlertCircle className="w-4 h-4" />
+        Save failed
         {onRetry && (
           <button
             type="button"
@@ -43,9 +43,9 @@ export function SaveStatusBadge({
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#166534]">
-      <CheckCircle2 className="w-3.5 h-3.5" />
-      Saved locally (Demo)
+    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700">
+      <CheckCircle2 className="w-4 h-4" />
+      Saved
     </span>
   );
 }

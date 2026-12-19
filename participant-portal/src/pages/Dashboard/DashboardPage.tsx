@@ -118,12 +118,12 @@ export function DashboardPage() {
               <GoogleChristmasTreeSvg className="w-10 h-10 shrink-0" />
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-base sm:text-lg font-extrabold text-[#202124] truncate">
+                  <h1 className="text-xl md:text-2xl font-bold tracking-tight text-[#202124] truncate">
                     {participant.fullName}
                   </h1>
                   <QuizStatusBadge status={quizState} />
                 </div>
-                <p className="text-xs text-[#5F6368] truncate">
+                <p className="text-sm md:text-[15px] text-[#5F6368] truncate">
                   {participant.email} &bull; Team: <strong className="text-[#202124]">{participant.teamName}</strong>
                 </p>
               </div>
@@ -153,25 +153,25 @@ export function DashboardPage() {
           />
         ) : (
           <section className="bg-white border border-[#DADCE0] rounded-2xl shadow-xs p-5 space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-              <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
-                <Calendar className="w-4 h-4 text-[#4285F4] shrink-0" />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
+                <Calendar className="w-5 h-5 text-[#4285F4] shrink-0" />
                 <div className="min-w-0">
-                  <span className="text-[10px] font-bold uppercase text-[#5F6368] block">Window</span>
+                  <span className="text-xs font-bold uppercase text-[#5F6368] block">Window</span>
                   <span className="font-bold text-[#202124] truncate block">Sun, Dec 20 &bull; 12 AM–11:59 PM</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
-                <Clock className="w-4 h-4 text-[#EA4335] shrink-0" />
+              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
+                <Clock className="w-5 h-5 text-[#EA4335] shrink-0" />
                 <div className="min-w-0">
-                  <span className="text-[10px] font-bold uppercase text-[#5F6368] block">Format</span>
-                  <span className="font-bold text-[#202124] truncate block">30 Shuffled Questions &bull; 30s Each</span>
+                  <span className="text-xs font-bold uppercase text-[#5F6368] block">Format</span>
+                  <span className="font-bold text-[#202124] truncate block">30 Shuffled Questions &bull; 30s</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
-                <Users className="w-4 h-4 text-[#34A853] shrink-0" />
+              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
+                <Users className="w-5 h-5 text-[#34A853] shrink-0" />
                 <div className="min-w-0">
-                  <span className="text-[10px] font-bold uppercase text-[#5F6368] block">Scoring</span>
+                  <span className="text-xs font-bold uppercase text-[#5F6368] block">Scoring</span>
                   <span className="font-bold text-[#202124] truncate block">3-Member Team Average</span>
                 </div>
               </div>
@@ -182,10 +182,10 @@ export function DashboardPage() {
               {SINGLE_LINE_RULES.map((rule) => (
                 <div
                   key={rule.num}
-                  className="py-2.5 px-4 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] flex items-center gap-3 text-xs sm:text-[13px] text-[#202124]"
+                  className="py-2.5 px-4 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] flex items-center gap-3 text-[15px] md:text-base leading-relaxed text-[#202124]"
                 >
                   <span
-                    className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${rule.bg}`}
+                    className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${rule.bg}`}
                   >
                     {rule.num}
                   </span>
@@ -196,7 +196,7 @@ export function DashboardPage() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
               {mainAction.isStart ? (
-                <label className="flex items-center gap-2.5 text-xs text-[#202124] font-medium cursor-pointer">
+                <label className="flex items-center gap-2.5 text-sm md:text-[15px] text-[#202124] font-medium cursor-pointer">
                   <input
                     type="checkbox"
                     checked={ackChecked}
@@ -206,14 +206,14 @@ export function DashboardPage() {
                   <span>I agree to fullscreen mode, 30s per-question timer, and fair-play rules.</span>
                 </label>
               ) : (
-                <span className="text-xs text-[#5F6368]">Your attempt status is synced with your squad.</span>
+                <span className="text-sm text-[#5F6368]">Your attempt status is synced with your squad.</span>
               )}
 
               <button
                 type="button"
                 disabled={mainAction.disabled || (mainAction.isStart && !ackChecked)}
                 onClick={handleMainAction}
-                className="btn-spring min-h-[46px] px-6 py-3 rounded-xl bg-[#EA4335] hover:bg-[#D92626] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                className="btn-spring h-12 px-6 rounded-xl bg-[#EA4335] hover:bg-[#D92626] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-base shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
               >
                 {mainAction.isStart && <Maximize2 className="w-4 h-4 shrink-0" />}
                 <ActionIcon className="w-4 h-4 shrink-0" />

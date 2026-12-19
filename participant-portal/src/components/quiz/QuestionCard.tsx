@@ -20,12 +20,12 @@ export function QuestionCard({
     <div className="bg-white/95 backdrop-blur-[1px] border border-[#DADCE0] rounded-2xl p-5 sm:p-7 shadow-xs space-y-5 animate-slide-x">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DADCE0]/70">
         <div className="flex items-center gap-2.5">
-          <span className="px-3 py-1 rounded-full bg-[#4285F4] text-white text-xs font-bold">
+          <span className="px-3.5 py-1 rounded-full bg-[#4285F4] text-white text-sm font-bold">
             Question {question.number} of {totalQuestions}
           </span>
-          <span className="text-xs font-medium text-[#5F6368]">{question.section}</span>
+          <span className="text-sm font-medium text-[#5F6368]">{question.section}</span>
         </div>
-        <span className="px-2.5 py-1 rounded-full bg-[#F8F9FA] border border-[#DADCE0] text-[#5F6368] text-xs font-semibold">
+        <span className="px-3 py-1 rounded-full bg-[#F8F9FA] border border-[#DADCE0] text-[#5F6368] text-sm font-semibold">
           {question.marks} pt{question.marks === 1 ? '' : 's'}
         </span>
       </div>
@@ -71,14 +71,14 @@ export function QuestionCard({
                 }
                 onSelectOption(opt.id);
               }}
-              className={`btn-spring min-h-[52px] flex items-center gap-3.5 px-4 py-3.5 rounded-xl border text-left cursor-pointer ${
+              className={`btn-spring min-h-[56px] flex items-center gap-4 px-5 py-4 rounded-xl border-2 text-left cursor-pointer ${
                 isSelected
-                  ? 'border-[#1A73E8] bg-blue-50/70 ring-1 ring-[#1A73E8]'
+                  ? 'border-[#1A73E8] bg-blue-50/75 shadow-xs'
                   : 'border-[#DADCE0] bg-white hover:border-[#4285F4] hover:bg-[#F8F9FA]'
               }`}
             >
               <span
-                className={`w-8 h-8 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0 transition ${
+                className={`w-9 h-9 rounded-lg font-mono text-sm font-bold flex items-center justify-center shrink-0 transition ${
                   isSelected
                     ? 'bg-[#1A73E8] text-white'
                     : 'bg-[#F8F9FA] border border-[#DADCE0] text-[#5F6368]'
@@ -86,7 +86,9 @@ export function QuestionCard({
               >
                 {opt.label}
               </span>
-              <span className="text-sm font-medium text-[#202124] leading-snug">{opt.text}</span>
+              <span className="text-base md:text-[17px] font-medium text-[#202124] leading-snug">
+                {opt.text}
+              </span>
             </button>
           );
         })}

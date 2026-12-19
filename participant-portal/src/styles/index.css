@@ -25,6 +25,12 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Plus Jakarta Sans", var(--font-sans);
+  }
 }
 
 .exam-no-select {

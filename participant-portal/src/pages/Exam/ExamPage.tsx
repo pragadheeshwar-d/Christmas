@@ -716,7 +716,7 @@ export function ExamPage() {
       }
       footerNode={
         <div className="max-w-2xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-3 text-sm">
             <SaveStatusBadge
               state={saveState}
               onRetry={() =>
@@ -726,8 +726,8 @@ export function ExamPage() {
                 })
               }
             />
-            <span className="text-[#5F6368]">
-              Answered: <strong className="text-[#202124]">{counts.answered}</strong> / {counts.total}
+            <span className="text-[#5F6368] font-medium">
+              Answered: <strong className="text-[#202124]">{counts.answered}</strong> / {questions.length}
             </span>
           </div>
 
@@ -736,9 +736,9 @@ export function ExamPage() {
               <button
                 type="button"
                 onClick={requestFullscreen}
-                className="px-3 py-2 rounded-xl border border-[#DADCE0] bg-[#F8F9FA] text-[#202124] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-10 px-3.5 rounded-xl border border-[#DADCE0] bg-[#F8F9FA] text-[#202124] text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Maximize2 className="w-3.5 h-3.5" />
+                <Maximize2 className="w-4 h-4" />
                 <span className="hidden sm:inline">Fullscreen</span>
               </button>
             )}
@@ -751,9 +751,9 @@ export function ExamPage() {
                 }
                 setSubmitModalOpen(true);
               }}
-              className="px-4 py-2 rounded-xl bg-[#EA4335] hover:bg-[#D92626] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-10 px-5 rounded-xl bg-[#EA4335] hover:bg-[#D92626] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <Send className="w-3.5 h-3.5" />
+              <Send className="w-4 h-4" />
               <span>Finish Quiz</span>
             </button>
           </div>
@@ -795,7 +795,7 @@ export function ExamPage() {
             }
           />
 
-          <div className="bg-white border border-[#DADCE0] rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
+          <div className="bg-white/95 backdrop-blur-[1px] border border-[#DADCE0] rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={(e) => {
@@ -805,9 +805,9 @@ export function ExamPage() {
                 }
                 handleClearResponse();
               }}
-              className="min-h-[44px] px-4 py-2 rounded-xl border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] text-xs sm:text-sm font-semibold text-[#5F6368] inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-12 px-5 rounded-xl border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] text-base font-semibold text-[#5F6368] inline-flex items-center gap-2 cursor-pointer"
             >
-              <Eraser className="w-3.5 h-3.5" />
+              <Eraser className="w-4 h-4" />
               <span>Clear</span>
             </button>
 
@@ -820,10 +820,10 @@ export function ExamPage() {
                 }
                 handleNextQuestion();
               }}
-              className="btn-spring min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="btn-spring h-12 px-6 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-base font-semibold inline-flex items-center gap-2 cursor-pointer"
             >
               <span>{currentIdx < questions.length - 1 ? 'Next Question' : 'Submit Quiz'}</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-5 h-5" />
             </button>
           </div>
         </div>

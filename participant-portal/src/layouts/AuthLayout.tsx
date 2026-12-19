@@ -3,37 +3,37 @@ import { SnowfallCanvas } from '../components/common/SnowfallCanvas';
 
 export function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col justify-between relative overflow-x-hidden bg-[#F8F9FA]">
+    <div className="min-h-screen flex flex-col justify-between relative overflow-x-hidden bg-[#FFFFFF]">
       <SnowfallCanvas />
       <GoogleColorBar />
 
       <header className="sticky top-1 z-30 bg-white/95 backdrop-blur-md border-b border-[#DADCE0]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-full border border-[#DADCE0] flex items-center justify-center shrink-0">
               <GdgLogo className="w-6 h-6" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs sm:text-sm font-extrabold tracking-tight text-[#202124] truncate">
+                <span className="text-sm sm:text-base font-extrabold tracking-tight text-[#202124] truncate">
                   GDGoC <span className="text-[#4285F4]">KCE</span> &times;{' '}
                   <span className="text-[#EA4335]">Christmas</span>
                 </span>
-                <span className="hidden sm:inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F8F9FA] text-[#5F6368] border border-[#DADCE0]">
+                <span className="hidden sm:inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#F8F9FA] text-[#5F6368] border border-[#DADCE0]">
                   TechXmas 2026
                 </span>
               </div>
             </div>
           </div>
-          <span className="text-[11px] font-bold text-[#34A853] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">
+          <span className="text-xs font-bold text-[#34A853] bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full shrink-0">
             Round 1 Portal
           </span>
         </div>
         <FairyLightGarland />
       </header>
 
-      <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-8">
-        <div className="w-full max-w-lg animate-slide-x">{children}</div>
+      <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-6 sm:py-8">
+        <div className="w-full max-w-6xl animate-slide-x">{children}</div>
       </main>
 
       <footer className="relative z-10 py-3.5 px-4 text-center text-xs text-[#5F6368] border-t border-[#DADCE0] bg-white/90">
