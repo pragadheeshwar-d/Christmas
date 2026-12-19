@@ -189,7 +189,7 @@ export function QuizCountdownSection() {
               </h2>
               <p className="text-sm sm:text-base text-[#5F6368] max-w-xl mx-auto">
                 Shortlisted teams from Round 1 advance to the{' '}
-                <strong className="text-[#202124]">Tuesday, Dec 22 On-Campus Finale</strong> at KCE.
+                <strong className="text-[#202124]">Wednesday, Dec 23 On-Campus Finale</strong> at KCE.
               </p>
             </div>
           )}
@@ -283,7 +283,7 @@ export function QuizCountdownSection() {
                   Round 2 &mdash; On-Campus Finale
                 </div>
                 <div className="font-display font-extrabold text-base sm:text-lg text-[#202124] mt-0.5">
-                  Tuesday, Dec 22, 2026
+                  Wednesday, Dec 23, 2026
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-[#5F6368] mt-0.5">
                   Shortlisted Teams at KCE

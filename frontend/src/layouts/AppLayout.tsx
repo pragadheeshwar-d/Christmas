@@ -11,7 +11,6 @@ import { SnowfallCanvas } from '../components/SnowfallCanvas';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 
 const ANCHOR_LINKS = [
-  { label: 'Register', href: '#register' },
   { label: 'About', href: '#about' },
   { label: 'Highlights', href: '#features' },
   { label: 'Schedule', href: '#schedule' },
@@ -110,39 +109,25 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </span>
             </Link>
 
-            <a
-              href="#register"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('#register');
-              }}
+            <Link
+              to="/quiz"
               className="gdg-btn-primary inline-flex items-center gap-1.5 px-5 py-2 rounded-full font-bold text-sm cursor-pointer"
             >
-              <span>Register Now</span>
+              <span>Quiz Portal</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </a>
+            </Link>
           </nav>
 
-          {/* Mobile Quiz + Register + Menu */}
+          {/* Mobile Quiz Portal + Menu */}
           <div className="flex md:hidden items-center gap-1.5 shrink-0">
             <Link
               to="/quiz"
-              className="inline-flex items-center gap-1 px-2.5 min-h-[38px] rounded-full border-[1.5px] border-[#1E1E1E] bg-[#E8F0FE] text-[#1E1E1E] font-bold text-[11px] shadow-[0_2px_0_#1E1E1E]"
+              className="gdg-btn-primary inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-full font-bold text-xs"
             >
               <GdgQuizChristmasIcon className="w-4 h-4 shrink-0" />
-              <span>Quiz</span>
+              <span>Quiz Portal</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
-
-            <a
-              href="#register"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('#register');
-              }}
-              className="gdg-btn-primary inline-flex items-center gap-1 px-3 min-h-[38px] rounded-full font-bold text-[11px]"
-            >
-              <span>Register</span>
-            </a>
 
             <button
               type="button"
@@ -188,7 +173,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           >
             <span className="inline-flex items-center gap-2">
               <GdgQuizChristmasIcon />
-              <span>Quiz Countdown</span>
+              <span>Quiz Portal</span>
             </span>
             <span className="px-2 py-0.5 rounded-full bg-[#EA4335] text-white text-[10px] font-extrabold uppercase">
               Round 1
@@ -231,7 +216,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <span className="font-mono-code text-[#C3ECF6] font-bold">#GDGOnCampus</span>
               </div>
               <p className="text-xs text-rose-100/95">
-                Round 1: Dec 20 (Online) &bull; Round 2: Date will be announced soon
+                Round 1: Dec 20 (Online) &bull; Round 2: Dec 23 (Campus Finale)
               </p>
             </div>
           </div>

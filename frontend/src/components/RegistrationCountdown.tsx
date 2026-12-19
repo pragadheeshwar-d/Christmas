@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Lock } from 'lucide-react';
 
-export const REGISTRATION_DEADLINE = new Date('2026-12-19T23:59:59+05:30').getTime();
+// Configurable Round 1 online quiz end time (Dec 20, 2026 IST) — adjust hour/minute here as needed
+export const QUIZ_END_DEADLINE = new Date('2026-12-20T23:59:59+05:30').getTime();
 
 export interface CountdownState {
   days: number;
@@ -14,7 +15,7 @@ export interface CountdownState {
 }
 
 function computeRemaining(now: number): Omit<CountdownState, 'mounted'> {
-  const diff = Math.max(0, REGISTRATION_DEADLINE - now);
+  const diff = Math.max(0, QUIZ_END_DEADLINE - now);
   if (diff <= 0) {
     return { days: 0, hours: 0, minutes: 0, seconds: 0, isClosed: true };
   }
@@ -78,7 +79,7 @@ export function RegistrationCountdown({ countdown }: { countdown: CountdownState
       {countdown.isClosed ? (
         <span className="relative z-10 inline-flex items-center gap-1.5 text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-[#C81E1E]">
           <Lock className="w-3 h-3 shrink-0" />
-          <span>REGISTRATIONS CLOSED</span>
+          <span>QUIZ ENDED</span>
         </span>
       ) : (
         <div className="relative z-10 inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-[#1E1E1E]">
@@ -86,7 +87,7 @@ export function RegistrationCountdown({ countdown }: { countdown: CountdownState
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EA4335] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EA4335]" />
           </span>
-          <span className="whitespace-nowrap">Closes Sat, Dec 19 &bull; 11:59 PM</span>
+          <span className="whitespace-nowrap">Quiz ends in</span>
         </div>
       )}
 

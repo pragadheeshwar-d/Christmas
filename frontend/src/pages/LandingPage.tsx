@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Award,
@@ -21,11 +20,7 @@ import {
   SnowWaveDivider,
 } from '../components/FestiveDecorations';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
-import {
-  RegisteredTeamData,
-  SideRegistrationCard,
-} from '../components/SideRegistrationCard';
-import { ReceiptModal } from '../components/ReceiptModal';
+import { QuizPortalCard } from '../components/QuizPortalCard';
 import {
   RegistrationCountdown,
   useRegistrationCountdown,
@@ -44,7 +39,7 @@ const FEATURES = [
     color: '#1E1E1E',
     bg: 'bg-[#CCF6C5] border-[#1E1E1E]',
     title: 'Festive Campus Finale',
-    desc: 'Top teams from Round 1 advance to an electrifying on-campus finale at KCE (date will be announced soon).',
+    desc: 'Top teams from Round 1 advance to an electrifying on-campus finale at KCE on Wednesday, Dec 23.',
   },
   {
     icon: Trophy,
@@ -78,18 +73,16 @@ const TIMELINE_MILESTONES = [
     id: 'finale',
     stage: 'Round 2',
     title: 'Shortlisted Students — Campus Finale',
-    date: 'DATE WILL BE ANNOUNCED SOON',
+    date: 'DEC 23, 2026 · WEDNESDAY',
     mode: 'On-Campus Finale · GDG on Campus KCE',
     details:
-      'Shortlisted students from Round 1 advance to the Round 2 On-Campus Finale at GDGoC KCE. The exact date will be announced soon—stay tuned!',
+      'Shortlisted students from Round 1 gather on campus on Wednesday, Dec 23 for the live TechXmas 2026 showdown, awards, and celebration.',
     theme: 'green' as const,
     icon: Trophy,
   },
 ];
 
 export function LandingPage() {
-  const [lastRegisteredTeam, setLastRegisteredTeam] = useState<RegisteredTeamData | null>(null);
-  const [receiptOpen, setReceiptOpen] = useState(false);
   const countdown = useRegistrationCountdown();
 
   return (
@@ -155,22 +148,10 @@ export function LandingPage() {
               </div>
             </motion.div>
 
-            {/* RIGHT COLUMN: Live Countdown + Framed Registration Card */}
+            {/* RIGHT COLUMN: Quiz End Countdown + Quiz Portal Card */}
             <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none space-y-4">
               <RegistrationCountdown countdown={countdown} />
-              <SideRegistrationCard
-                isClosed={countdown.isClosed}
-                completedTeam={lastRegisteredTeam}
-                onSuccess={(team) => {
-                  setLastRegisteredTeam(team);
-                  setReceiptOpen(true);
-                }}
-                onViewReceipt={() => setReceiptOpen(true)}
-                onResetRegistration={() => {
-                  setLastRegisteredTeam(null);
-                  setReceiptOpen(false);
-                }}
-              />
+              <QuizPortalCard />
             </div>
           </div>
         </div>
@@ -217,8 +198,8 @@ export function LandingPage() {
                 <p className="text-[#434343] text-sm sm:text-base leading-relaxed">
                   Assemble a squad of three from your college—one Captain and two Teammates—compete
                   in the Online Qualifier on <strong className="text-[#1E1E1E]">Sunday, Dec 20</strong>,
-                  and earn your spot in the Round 2 On-Campus Grand Finale (
-                  <strong className="text-[#1E1E1E]">date will be announced soon</strong>).
+                  and earn your spot in the Round 2 On-Campus Grand Finale on{' '}
+                  <strong className="text-[#1E1E1E]">Wednesday, Dec 23</strong>.
                 </p>
               </div>
 
@@ -232,8 +213,7 @@ export function LandingPage() {
                     3-Member Squads
                   </div>
                   <p className="text-xs sm:text-sm text-[#1E1E1E]/85 font-medium">
-                    100% Free Campus Pass &bull; Instant Official Receipt &amp; Team ID upon
-                    registration.
+                    100% Free Campus Pass &bull; Round 1 Online Qualifier &amp; Dec 23 Campus Finale.
                   </p>
                   <div className="pt-2 flex justify-center">
                     <GdgBracketMark className="w-10 h-5" outlined />
@@ -404,11 +384,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Post-Registration Official Receipt Modal */}
-      <ReceiptModal
-        team={receiptOpen ? lastRegisteredTeam : null}
-        onClose={() => setReceiptOpen(false)}
-      />
     </div>
   );
 }

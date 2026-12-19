@@ -12,7 +12,7 @@ export function QuizPage() {
             className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-bold text-[#1967D2] hover:underline"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" />
-            <span>Back to Registration</span>
+            <span>Back to Home</span>
           </Link>
           <span className="font-mono-code text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
             TechXmas 2026 &bull; Round 1 Portal
