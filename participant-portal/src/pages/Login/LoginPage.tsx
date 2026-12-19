@@ -59,29 +59,28 @@ export function LoginPage() {
   return (
     <AuthLayout>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        {/* Left Column — Christmas Red Hero with Hanging GDG Pill & Event Details */}
+        {/* Left Column — Christmas Red Hero with Static GDG Pill & Registration Portal Colors */}
         <div className="lg:col-span-7 space-y-5 text-white">
-          {/* Animated Hanging GDG Pill */}
-          <div className="inline-flex flex-col items-start">
-            <div className="hidden lg:block w-px h-7 bg-white/75 ml-12 -mt-6" aria-hidden="true" />
-            <div className="animate-gentle-swing inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border-[1.5px] border-[#202124] shadow-[0_3px_0_#202124] text-xs md:text-sm font-bold text-[#202124]">
-              <GdgLogo className="w-5 h-5 shrink-0" />
-              <span>
-                Google Developer Group{' '}
-                <span className="text-[#1A73E8]">on Campus &bull; KCE</span>
-              </span>
-            </div>
+          {/* Static, Straight, Horizontal GDG Pill */}
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border-[1.5px] border-[#202124] shadow-[0_3px_0_#202124] text-xs md:text-sm font-bold text-[#202124] rotate-0">
+            <GdgLogo className="w-5 h-5 shrink-0" />
+            <span>
+              Google Developer Group{' '}
+              <span className="text-[#1A73E8]">on Campus &bull; KCE</span>
+            </span>
           </div>
 
           <div className="flex items-center justify-between gap-6">
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/30 text-xs font-extrabold uppercase tracking-wider text-white">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-xs font-extrabold uppercase tracking-wider text-white">
                 ROUND 1: DEC 20 &bull; ONLINE
               </div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-                TechXmas 2026
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-none drop-shadow-[0_2px_0_rgba(0,0,0,0.2)]">
+                <span className="text-white">
+                  TechXmas <span className="text-[#FFE7A5]">2026</span>
+                </span>
               </h1>
-              <p className="text-base sm:text-lg font-medium italic text-red-50">
+              <p className="text-xl sm:text-2xl italic font-semibold text-[#FFE7A5] drop-shadow-[0_1px_0_rgba(0,0,0,0.18)]">
                 Help Santa and Save Christmas
               </p>
             </div>

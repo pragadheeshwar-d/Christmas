@@ -1,14 +1,16 @@
 import { FairyLightGarland, GdgLogo, GoogleColorBar } from '../components/common/GdgLogo';
+import { FireworksCanvas } from '../components/common/FireworksCanvas';
 import { SnowfallCanvas } from '../components/common/SnowfallCanvas';
 
 export function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col justify-between relative overflow-x-hidden bg-[#D93829]">
+      <FireworksCanvas />
       <SnowfallCanvas />
       <GoogleColorBar />
 
       <header className="sticky top-1 z-30 bg-white border-b-[1.5px] border-[#202124]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-full border-[1.5px] border-[#202124] flex items-center justify-center shrink-0">
               <GdgLogo className="w-6 h-6" />
@@ -25,7 +27,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           </div>
-          <span className="text-xs font-bold text-[#34A853] bg-emerald-50 border-[1.5px] border-[#202124] shadow-[0_2px_0_#202124] px-3 py-1 rounded-full shrink-0">
+          <span className="px-5 py-2.5 text-sm md:text-base font-bold bg-[#E6F4EA] text-[#137333] border-[1.5px] border-[#202124] shadow-[0_3px_0_#202124] rounded-full shrink-0">
             Round 1 Portal
           </span>
         </div>
