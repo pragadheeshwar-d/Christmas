@@ -13,6 +13,8 @@ import {
   Unlock,
 } from 'lucide-react';
 import { PortalLayout } from '../../layouts/PortalLayout';
+import { TeamStatusDrawer } from '../../components/common/TeamStatusDrawer';
+import { apiFetch } from '../../services/api';
 import { useDemoSession } from '../../services/demoSession';
 import { fireFestiveBurst } from '../../utils/confetti';
 
@@ -40,6 +42,7 @@ export function SubmissionPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [confirmationId, setConfirmationId] = useState<string | null>(() => {
     if (!storageKey) return null;
     try {
@@ -95,33 +98,49 @@ export function SubmissionPage() {
     setSubmitting(true);
     try {
       const elapsedSec = Math.max(1, Math.round((Date.now() - startTimeRef.current) / 1000));
-      const res = await fetch(`${FORMFLOW_BASE}/public/${FORMFLOW_SLUG}/submit`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          session_id: sessionIdRef.current,
-          responses: [
-            { field_id: FIELD_IDS.fullName, value: fullName.trim() },
-            { field_id: FIELD_IDS.rollNumber, value: rollNumber.trim() },
-            { field_id: FIELD_IDS.websiteRating, value: String(websiteRating) },
-            { field_id: FIELD_IDS.quizRating, value: String(quizRating) },
-            { field_id: FIELD_IDS.futureEvents, value: futureEvents },
-            { field_id: FIELD_IDS.feedback, value: feedback.trim() },
-          ],
-          completion_time_seconds: elapsedSec,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        const msg =
-          typeof data.detail === 'string'
-            ? data.detail
-            : typeof data.message === 'string'
-              ? data.message
-              : `Submission failed (${res.status})`;
-        throw new Error(msg);
+      const payload = {
+        session_id: sessionIdRef.current,
+        responses: [
+          { field_id: FIELD_IDS.fullName, value: fullName.trim() },
+          { field_id: FIELD_IDS.rollNumber, value: rollNumber.trim() },
+          { field_id: FIELD_IDS.websiteRating, value: String(websiteRating) },
+          { field_id: FIELD_IDS.quizRating, value: String(quizRating) },
+          { field_id: FIELD_IDS.futureEvents, value: futureEvents },
+          { field_id: FIELD_IDS.feedback, value: feedback.trim() },
+        ],
+        completion_time_seconds: elapsedSec,
+      };
+
+      let resultData: { success?: boolean; confirmationId?: string; error?: string } | null = null;
+      try {
+        const sameOriginRes = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (sameOriginRes.ok) {
+          resultData = await sameOriginRes.json();
+        } else if (sameOriginRes.status !== 404) {
+          const errJson = await sameOriginRes.json().catch(() => ({}));
+          throw new Error(errJson.error || `Submission failed (${sameOriginRes.status})`);
+        }
+      } catch (err) {
+        if (err instanceof Error && !err.message.includes('Failed to fetch')) {
+          throw err;
+        }
       }
-      const id = String(data.response_id || data.confirmation_id || data.id || 'RECORDED');
+
+      if (!resultData) {
+        resultData = await apiFetch<{ success?: boolean; confirmationId?: string; error?: string }>(
+          '/api/participant/feedback',
+          {
+            method: 'POST',
+            body: JSON.stringify(payload),
+          }
+        );
+      }
+
+      const id = String(resultData?.confirmationId || 'RECORDED');
       setConfirmationId(id);
       if (storageKey) {
         try {
@@ -361,12 +380,13 @@ export function SubmissionPage() {
               <div className="flex flex-wrap items-center gap-2.5 ml-auto">
                 {isUnlocked ? (
                   <>
-                    <Link
-                      to="/results/team"
-                      className="btn-spring min-h-[42px] px-4 py-2 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
+                    <button
+                      type="button"
+                      onClick={() => setDrawerOpen(true)}
+                      className="btn-spring min-h-[42px] px-4 py-2 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <span>Check Team Status</span>
-                    </Link>
+                    </button>
                     <Link
                       to="/leaderboard"
                       className="btn-spring min-h-[42px] px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
@@ -408,6 +428,8 @@ export function SubmissionPage() {
           </div>
         </div>
       </div>
+
+      <TeamStatusDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </PortalLayout>
   );
 }

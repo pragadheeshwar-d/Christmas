@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 export function ForensicWatermark({
   userName,
   teamName,
@@ -7,23 +9,38 @@ export function ForensicWatermark({
   teamName: string;
   email: string;
 }) {
+  const patternId = useId().replace(/:/g, '');
   const label = `${userName}  •  ${teamName}  •  ${email}`;
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none select-none fixed inset-0 z-0 overflow-hidden opacity-[0.045]"
+      className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden opacity-[0.11]"
     >
-      <div className="w-[170%] h-[170%] -translate-x-[25%] -translate-y-[25%] -rotate-24 grid grid-cols-2 sm:grid-cols-3 gap-12 content-around justify-items-center">
-        {Array.from({ length: 18 }).map((_, i) => (
-          <span
-            key={i}
-            className="font-sans text-xs sm:text-sm font-semibold tracking-wide text-[#202124] whitespace-nowrap"
+      <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern
+            id={patternId}
+            width="420"
+            height="170"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(-26)"
           >
-            {label}
-          </span>
-        ))}
-      </div>
+            <text
+              x="20"
+              y="75"
+              fill="#3C4043"
+              fontFamily="Inter, system-ui, -apple-system, sans-serif"
+              fontSize="14"
+              fontWeight="600"
+              letterSpacing="0.4"
+            >
+              {label}
+            </text>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+      </svg>
     </div>
   );
 }

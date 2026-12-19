@@ -17,7 +17,7 @@ export function QuestionCard({
   onUntrustedAction,
 }: QuestionCardProps) {
   return (
-    <div className="bg-white border border-[#DADCE0] rounded-2xl p-5 sm:p-7 shadow-xs space-y-5 animate-slide-x">
+    <div className="bg-white/95 backdrop-blur-[1px] border border-[#DADCE0] rounded-2xl p-5 sm:p-7 shadow-xs space-y-5 animate-slide-x">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DADCE0]/70">
         <div className="flex items-center gap-2.5">
           <span className="px-3 py-1 rounded-full bg-[#4285F4] text-white text-xs font-bold">

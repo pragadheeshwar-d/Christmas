@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   Calendar,
@@ -11,13 +11,38 @@ import {
 } from 'lucide-react';
 import { PortalLayout } from '../../layouts/PortalLayout';
 import { GoogleChristmasTreeSvg, GoogleColorBar } from '../../components/common/GdgLogo';
+import { TeamStatusDrawer } from '../../components/common/TeamStatusDrawer';
 import { useDemoSession } from '../../services/demoSession';
 import { QuizStatusBadge } from '../../components/common/StatusBadge';
 import { EmptyState, ErrorState, LoadingState } from '../../components/common/StateViews';
 
+const SINGLE_LINE_RULES = [
+  {
+    num: 1,
+    bg: 'bg-[#EA4335] text-white',
+    text: 'Tab switches, AI panels, or fullscreen exits are recorded and auto-submit at 3 warnings.',
+  },
+  {
+    num: 2,
+    bg: 'bg-[#4285F4] text-white',
+    text: 'Questions test independent logical thinking—play fairly and solve on your own.',
+  },
+  {
+    num: 3,
+    bg: 'bg-[#FBBC05] text-[#202124]',
+    text: 'All 30 questions are straightforward and designed to be solved within 30 seconds each.',
+  },
+  {
+    num: 4,
+    bg: 'bg-[#34A853] text-white',
+    text: 'Each question auto-advances at 00:00, and your final score is averaged across 3 members.',
+  },
+];
+
 export function DashboardPage() {
   const navigate = useNavigate();
   const [ackChecked, setAckChecked] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const {
     participant,
     dashboard,
@@ -25,7 +50,6 @@ export function DashboardPage() {
     dashboardError,
     refreshDashboard,
     quizState,
-    teamProgress,
     pushToast,
   } = useDemoSession();
 
@@ -47,9 +71,6 @@ export function DashboardPage() {
     );
   }
 
-  const submittedCount =
-    dashboard?.teamProgress.completedMembers ??
-    teamProgress.filter((m) => m.submissionStatus === 'SUBMITTED').length;
   const quiz = dashboard?.quiz ?? null;
 
   const getMainAction = () => {
@@ -89,10 +110,10 @@ export function DashboardPage() {
   return (
     <PortalLayout>
       <div className="max-w-4xl mx-auto space-y-4">
-        {/* 1. Mini Compact Profile & Squad Header Card */}
+        {/* 1. Compact Profile & Squad Card (No Pending Member Pills) */}
         <section className="bg-white border border-[#DADCE0] rounded-2xl shadow-xs overflow-hidden">
           <GoogleColorBar />
-          <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#DADCE0]/70">
+          <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <GoogleChristmasTreeSvg className="w-10 h-10 shrink-0" />
               <div className="min-w-0">
@@ -112,47 +133,19 @@ export function DashboardPage() {
               <span className="px-2.5 py-1 rounded-full bg-blue-50 text-[#1A73E8] border border-blue-200 font-mono text-xs font-bold">
                 ID: {participant.teamId}
               </span>
-              <Link
-                to="/results/team"
-                className="px-3 py-1 rounded-full bg-[#F8F9FA] hover:bg-slate-100 border border-[#DADCE0] text-xs font-semibold text-[#202124] inline-flex items-center gap-1"
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                className="btn-spring px-3.5 py-1.5 rounded-full bg-[#F8F9FA] hover:bg-slate-100 border border-[#DADCE0] text-xs font-bold text-[#1A73E8] inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Users className="w-3.5 h-3.5 text-[#4285F4]" />
-                <span>Squad ({submittedCount}/3)</span>
-              </Link>
+                <Users className="w-3.5 h-3.5" />
+                <span>Team Status &rarr;</span>
+              </button>
             </div>
-          </div>
-
-          <div className="px-5 py-2.5 bg-[#F8F9FA] flex flex-wrap items-center gap-2">
-            {teamProgress.map((m) => {
-              const statusLabel =
-                m.submissionStatus === 'SUBMITTED'
-                  ? 'Done'
-                  : m.quizStatus === 'IN_PROGRESS'
-                    ? 'Active'
-                    : 'Pending';
-              const dotCls =
-                m.submissionStatus === 'SUBMITTED'
-                  ? 'bg-[#34A853]'
-                  : m.quizStatus === 'IN_PROGRESS'
-                    ? 'bg-[#FBBC05]'
-                    : 'bg-slate-400';
-              return (
-                <span
-                  key={m.memberId}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#DADCE0] text-[11px]"
-                >
-                  <span className={`w-2 h-2 rounded-full shrink-0 ${dotCls}`} />
-                  <span className="font-semibold text-[#202124]">{m.fullName}</span>
-                  <span className="text-[#5F6368]">
-                    ({m.memberPosition === 1 ? 'M1 • Captain' : `M${m.memberPosition}`}) &bull; {statusLabel}
-                  </span>
-                </span>
-              );
-            })}
           </div>
         </section>
 
-        {/* 2. Compact Test Overview + 4 Fair-Play Rules + Start CTA */}
+        {/* 2. Compact Test Overview + 4 Single-Line Rules + Start CTA */}
         {!quiz ? (
           <EmptyState
             title="No Examination Configured"
@@ -160,7 +153,6 @@ export function DashboardPage() {
           />
         ) : (
           <section className="bg-white border border-[#DADCE0] rounded-2xl shadow-xs p-5 space-y-4">
-            {/* Compact 3-Pill Metadata Row */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
               <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
                 <Calendar className="w-4 h-4 text-[#4285F4] shrink-0" />
@@ -185,55 +177,21 @@ export function DashboardPage() {
               </div>
             </div>
 
-            {/* 4 Clear Pre-Exam Rules */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <div className="p-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#EA4335] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  1
-                </span>
-                <div>
-                  <div className="font-bold text-[#202124]">Tab-Switch &amp; Focus Recording</div>
-                  <p className="text-[#5F6368] leading-snug mt-0.5">
-                    Switching tabs, opening split-screen/AI panels, or exiting fullscreen is recorded, reduces your fair-play score, and auto-submits after 3 warnings.
-                  </p>
+            {/* 4 Clean Single-Line Rules */}
+            <div className="space-y-2">
+              {SINGLE_LINE_RULES.map((rule) => (
+                <div
+                  key={rule.num}
+                  className="py-2.5 px-4 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] flex items-center gap-3 text-xs sm:text-[13px] text-[#202124]"
+                >
+                  <span
+                    className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${rule.bg}`}
+                  >
+                    {rule.num}
+                  </span>
+                  <span className="font-medium lg:whitespace-nowrap truncate">{rule.text}</span>
                 </div>
-              </div>
-
-              <div className="p-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#4285F4] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  2
-                </span>
-                <div>
-                  <div className="font-bold text-[#202124]">Independent Thinking</div>
-                  <p className="text-[#5F6368] leading-snug mt-0.5">
-                    Questions are crafted around logical thinking—play independently and test your own knowledge fairly.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#FBBC05] text-[#202124] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  3
-                </span>
-                <div>
-                  <div className="font-bold text-[#202124]">Balanced &amp; Approachable Questions</div>
-                  <p className="text-[#5F6368] leading-snug mt-0.5">
-                    All 30 questions are straightforward and designed to be solved comfortably within 30 seconds per question.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#34A853] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  4
-                </span>
-                <div>
-                  <div className="font-bold text-[#202124]">Auto-Advancing 30s Timer</div>
-                  <p className="text-[#5F6368] leading-snug mt-0.5">
-                    Each question slides forward automatically at 00:00, and your team&apos;s final score is averaged across all 3 members.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
@@ -266,6 +224,8 @@ export function DashboardPage() {
           </section>
         )}
       </div>
+
+      <TeamStatusDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </PortalLayout>
   );
 }

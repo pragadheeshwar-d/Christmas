@@ -6,12 +6,14 @@ import { FairyLightGarland, GdgLogo, GoogleColorBar } from '../components/common
 import { SnowfallCanvas } from '../components/common/SnowfallCanvas';
 import { ConnectionIndicator } from '../components/common/ConnectionIndicator';
 import { NetworkDisconnectedBanner, SessionExpiredState } from '../components/common/StateViews';
+import { TeamStatusDrawer } from '../components/common/TeamStatusDrawer';
 
 export function PortalLayout({ children }: { children: React.ReactNode }) {
   const { participant, logoutDemo, isOffline, setIsOffline, isSessionExpired } = useDemoSession();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [teamDrawerOpen, setTeamDrawerOpen] = useState(false);
 
   const handleLogout = () => {
     logoutDemo();
@@ -56,9 +58,13 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
             <NavLink to="/dashboard" className={navLinkCls}>
               Lobby
             </NavLink>
-            <NavLink to="/results/team" className={navLinkCls}>
+            <button
+              type="button"
+              onClick={() => setTeamDrawerOpen(true)}
+              className="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+            >
               Team Status
-            </NavLink>
+            </button>
             <NavLink to="/leaderboard" className={navLinkCls}>
               Leaderboard
             </NavLink>
@@ -132,9 +138,16 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
             <NavLink to="/dashboard" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
               Lobby
             </NavLink>
-            <NavLink to="/results/team" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                setTeamDrawerOpen(true);
+              }}
+              className="text-left px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+            >
               Team Status
-            </NavLink>
+            </button>
             <NavLink to="/leaderboard" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
               Leaderboard
             </NavLink>
@@ -147,6 +160,8 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
         {isOffline && <NetworkDisconnectedBanner onRetry={() => setIsOffline(false)} />}
         {isSessionExpired ? <SessionExpiredState onRelogin={handleLogout} /> : children}
       </main>
+
+      <TeamStatusDrawer open={teamDrawerOpen} onClose={() => setTeamDrawerOpen(false)} />
 
       <footer className="relative z-10 py-3 px-4 text-center text-xs text-[#5F6368] border-t border-[#DADCE0] bg-white/90">
         GDGoC KCE &times; Christmas &bull; TechXmas 2026 &nbsp;|&nbsp; Support:{' '}

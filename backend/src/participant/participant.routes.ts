@@ -241,6 +241,56 @@ participantRouter.post(
   }
 );
 
+participantRouter.post('/feedback', requireParticipantPortalAuth, async (req, res, next) => {
+  try {
+    const FORMFLOW_BASE = 'https://formflow.gssriram.workers.dev/api/v1';
+    const FORMFLOW_SLUG = 'techxmas-2026-preliminary-quiz-feedback--8468bf';
+    const body = req.body ?? {};
+    let sessionId: string | null = body.session_id ?? null;
+
+    if (!sessionId) {
+      try {
+        const startRes = await fetch(`${FORMFLOW_BASE}/public/forms/${FORMFLOW_SLUG}/start`, {
+          method: 'POST',
+        });
+        if (startRes.ok) {
+          const startData = (await startRes.json()) as { session_id?: string };
+          sessionId = startData.session_id ?? null;
+        }
+      } catch {
+        // Proceed without session_id
+      }
+    }
+
+    const upstreamRes = await fetch(`${FORMFLOW_BASE}/public/${FORMFLOW_SLUG}/submit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        session_id: sessionId,
+        responses: body.responses ?? [],
+        completion_time_seconds: body.completion_time_seconds ?? 15,
+      }),
+    });
+
+    const data = (await upstreamRes.json().catch(() => ({}))) as Record<string, unknown>;
+    if (!upstreamRes.ok) {
+      res.status(upstreamRes.status).json({
+        success: false,
+        error: data?.detail || data?.message || `FormFlow returned ${upstreamRes.status}`,
+      });
+      return;
+    }
+
+    res.json({
+      success: true,
+      confirmationId: data.response_id || data.confirmation_id || data.id || 'RECORDED',
+      feedbackSubmitted: true,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Phase 5 — Participant Results & Leaderboard
 participantRouter.get('/results', requireParticipantPortalAuth, async (req, res, next) => {
   try {
