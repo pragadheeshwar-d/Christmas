@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Calendar, CheckCircle2, Clock, MapPin, Snowflake } from 'lucide-react';
 import { GoogleColorBar } from './FestiveDecorations';
+import { DancingSanta } from './DancingSanta';
+import { AnimatedChristmasTree } from './AnimatedChristmasTree';
 
 export const QUIZ_START = new Date('2026-12-20T00:00:00+05:30').getTime();
 export const QUIZ_END = new Date('2026-12-20T23:59:59+05:30').getTime();
@@ -86,7 +88,7 @@ export function QuizCountdownSection() {
   return (
     <section
       id="quiz"
-      className="relative min-h-[calc(100vh-7rem)] w-full flex flex-col justify-between bg-[#FFFFFF] border-t border-b border-slate-200 overflow-hidden scroll-mt-16"
+      className="relative min-h-screen w-full flex flex-col justify-between bg-[#FFFFFF] border-t border-b border-slate-200 overflow-hidden scroll-mt-16"
     >
       {/* Bold Flat Google 4-Color Top Accent Bar */}
       <GoogleColorBar className="h-2 shrink-0" />
@@ -113,8 +115,16 @@ export function QuizCountdownSection() {
         </div>
       </div>
 
-      {/* Main Centered Content */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 space-y-6 sm:space-y-10">
+      {/* Main Centered Full-Screen Stage */}
+      <div className="relative z-10 flex-1 flex items-center justify-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          {/* Left Desktop Flanking Character: Dancing Santa */}
+          <div className="hidden lg:flex lg:col-span-2 justify-center">
+            <DancingSanta />
+          </div>
+
+          {/* Center Quiz Countdown Content */}
+          <div className="lg:col-span-8 flex flex-col items-center space-y-6 sm:space-y-8">
         {/* Header Lockup */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -264,21 +274,36 @@ export function QuizCountdownSection() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#F8F9FA] border border-slate-200 p-5 flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-[#FCE8E6] border border-[#EA4335]/30 flex items-center justify-center shrink-0">
-              <MapPin className="w-5 h-5 text-[#EA4335]" />
+            <div className="rounded-2xl bg-[#F8F9FA] border border-slate-200 p-5 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-[#FCE8E6] border border-[#EA4335]/30 flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5 text-[#EA4335]" />
+              </div>
+              <div>
+                <div className="text-[11px] font-mono-code font-bold uppercase tracking-wider text-[#C5221F]">
+                  Round 2 &mdash; On-Campus Finale
+                </div>
+                <div className="font-display font-extrabold text-base sm:text-lg text-[#202124] mt-0.5">
+                  Tuesday, Dec 22, 2026
+                </div>
+                <div className="text-xs sm:text-sm font-semibold text-[#5F6368] mt-0.5">
+                  Shortlisted Teams at KCE
+                </div>
+              </div>
             </div>
-            <div>
-              <div className="text-[11px] font-mono-code font-bold uppercase tracking-wider text-[#C5221F]">
-                Round 2 &mdash; On-Campus Finale
-              </div>
-              <div className="font-display font-extrabold text-base sm:text-lg text-[#202124] mt-0.5">
-                Tuesday, Dec 22, 2026
-              </div>
-              <div className="text-xs sm:text-sm font-semibold text-[#5F6368] mt-0.5">
-                Shortlisted Teams at KCE
-              </div>
+          </div>
+
+          {/* Mobile & Tablet Festive Stage (Dancing Santa + Christmas Tree) */}
+          <div className="flex lg:hidden items-end justify-center gap-4 pt-2">
+            <DancingSanta />
+            <div className="pb-2">
+              <AnimatedChristmasTree size="compact" />
             </div>
+          </div>
+          </div>
+
+          {/* Right Desktop Flanking Character: Animated Christmas Tree */}
+          <div className="hidden lg:flex lg:col-span-2 justify-center">
+            <AnimatedChristmasTree size="hero" />
           </div>
         </div>
       </div>
