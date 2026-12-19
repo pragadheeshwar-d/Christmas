@@ -35,9 +35,12 @@ export function GdgLogo({ className = 'w-9 h-9' }: { className?: string }) {
   );
 }
 
-export function GoogleColorBar() {
+export function GoogleColorBar({ fixed = true, className = '' }: { fixed?: boolean; className?: string }) {
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 h-1 flex w-full" aria-hidden="true">
+    <div
+      className={`${fixed ? 'fixed top-0 left-0 right-0 z-50' : ''} h-1 flex w-full shrink-0 ${className}`}
+      aria-hidden="true"
+    >
       <div className="flex-1 bg-[#4285F4]" />
       <div className="flex-1 bg-[#EA4335]" />
       <div className="flex-1 bg-[#FBBC05]" />

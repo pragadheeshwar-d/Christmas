@@ -21,10 +21,7 @@ import {
 } from '../components/FestiveDecorations';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 import { QuizPortalCard } from '../components/QuizPortalCard';
-import {
-  RegistrationCountdown,
-  useRegistrationCountdown,
-} from '../components/RegistrationCountdown';
+import { useRegistrationCountdown } from '../components/RegistrationCountdown';
 
 const FEATURES = [
   {
@@ -90,7 +87,7 @@ export function LandingPage() {
       {/* ============================================================
           ABOVE-THE-FOLD: FESTIVE RED HERO + GDG FRAMED REGISTRATION CARD
          ============================================================ */}
-      <section className="relative bg-gradient-to-br from-[#C81E1E] via-[#DC2626] to-[#991B1B] text-white pb-20 sm:pb-24 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[#C81E1E] via-[#DC2626] to-[#991B1B] text-white pb-16 sm:pb-20 overflow-hidden">
         <FairyLightGarland />
 
         {/* Subtle Warm Gold Glow */}
@@ -103,7 +100,7 @@ export function LandingPage() {
           }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 xl:gap-12 items-center">
             {/* LEFT COLUMN: TechXmas 2026 Hero Showcase */}
             <motion.div
@@ -148,10 +145,9 @@ export function LandingPage() {
               </div>
             </motion.div>
 
-            {/* RIGHT COLUMN: Quiz End Countdown + Quiz Portal Card */}
-            <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none space-y-4">
-              <RegistrationCountdown countdown={countdown} />
-              <QuizPortalCard />
+            {/* RIGHT COLUMN: Quiz Portal Card with Prominent Quiz End Countdown */}
+            <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none">
+              <QuizPortalCard countdown={countdown} />
             </div>
           </div>
         </div>

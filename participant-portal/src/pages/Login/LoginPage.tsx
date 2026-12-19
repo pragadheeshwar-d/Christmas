@@ -139,7 +139,7 @@ export function LoginPage() {
         {/* Right Column — Tactile Outlined Student Quiz Login Card */}
         <div className="lg:col-span-5">
           <div className="bg-white border-[1.5px] border-[#202124] shadow-[0_4px_0_#202124] rounded-2xl overflow-hidden">
-            <GoogleColorBar />
+            <GoogleColorBar fixed={false} />
             <div className="px-6 pt-5 pb-1">
               <h2 className="text-xl md:text-2xl font-bold tracking-tight text-[#202124]">
                 Student Quiz Login

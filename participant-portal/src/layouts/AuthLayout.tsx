@@ -7,9 +7,9 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col justify-between relative overflow-x-hidden bg-[#D93829]">
       <FireworksCanvas />
       <SnowfallCanvas />
-      <GoogleColorBar />
 
-      <header className="sticky top-1 z-30 bg-white border-b-[1.5px] border-[#202124]">
+      <header className="sticky top-0 z-30 bg-white border-b-[1.5px] border-[#202124]">
+        <GoogleColorBar fixed={false} />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             <svg
@@ -76,10 +76,11 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
             Round 1 Portal
           </span>
         </div>
-        <FairyLightGarland />
       </header>
 
-      <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-6 sm:py-8">
+      <FairyLightGarland className="relative z-10" />
+
+      <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 pt-3 sm:pt-5 pb-6 sm:pb-8">
         <div className="w-full max-w-6xl animate-slide-x">{children}</div>
       </main>
 

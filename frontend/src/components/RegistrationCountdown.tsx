@@ -49,11 +49,11 @@ export function useRegistrationCountdown(): CountdownState {
   return state;
 }
 
-const COMPACT_UNITS = [
-  { key: 'days', suffix: 'd', color: '#4285F4' },
-  { key: 'hours', suffix: 'h', color: '#EA4335' },
-  { key: 'minutes', suffix: 'm', color: '#FBBC05' },
-  { key: 'seconds', suffix: 's', color: '#34A853' },
+const TIMER_UNITS = [
+  { key: 'days', label: 'DAYS', color: '#4285F4', labelColor: '#1967D2' },
+  { key: 'hours', label: 'HRS', color: '#EA4335', labelColor: '#C5221F' },
+  { key: 'minutes', label: 'MIN', color: '#FBBC05', labelColor: '#B06000' },
+  { key: 'seconds', label: 'SEC', color: '#34A853', labelColor: '#137333' },
 ] as const;
 
 export function RegistrationCountdown({ countdown }: { countdown: CountdownState }) {
@@ -64,62 +64,61 @@ export function RegistrationCountdown({ countdown }: { countdown: CountdownState
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden rounded-2xl sm:rounded-full bg-white/95 backdrop-blur-md border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] px-3 sm:px-3.5 py-2 flex flex-wrap items-center justify-between gap-2"
+      className="rounded-2xl bg-[#F0F0F0]/85 border-[1.5px] border-[#1E1E1E] p-3.5 sm:p-4 space-y-2.5"
     >
-      {/* Subtle Animated Glass Shimmer Sweep */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ x: '-120%' }}
-        animate={{ x: '220%' }}
-        transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 3.2, ease: 'easeInOut' }}
-        className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-sky-200/45 to-transparent -skew-x-12"
-      />
-
-      {/* Left Compact Label */}
-      {countdown.isClosed ? (
-        <span className="relative z-10 inline-flex items-center gap-1.5 text-[11px] font-mono-code font-extrabold uppercase tracking-wider text-[#C81E1E]">
-          <Lock className="w-3 h-3 shrink-0" />
-          <span>QUIZ ENDED</span>
-        </span>
-      ) : (
-        <div className="relative z-10 inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-[#1E1E1E]">
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EA4335] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EA4335]" />
+      {/* Header Row */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {countdown.isClosed ? (
+          <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono-code font-extrabold uppercase tracking-wider text-[#C5221F]">
+            <Lock className="w-4 h-4 shrink-0" />
+            <span>QUIZ ENDED</span>
           </span>
-          <span className="whitespace-nowrap">Quiz ends in</span>
-        </div>
-      )}
+        ) : (
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono-code font-extrabold uppercase tracking-wider text-[#1E1E1E]">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EA4335] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#EA4335]" />
+            </span>
+            <span>Quiz ends in</span>
+          </div>
+        )}
 
-      {/* Right Inline Tabular-Nums Badges */}
-      <div className="relative z-10 flex items-center gap-1 ml-auto">
-        {COMPACT_UNITS.map((unit, idx) => {
+        <span className="font-mono-code text-[11px] font-bold text-[#434343]">
+          Round 1 &bull; Live
+        </span>
+      </div>
+
+      {/* Prominent 4-Column Digit Tiles */}
+      <div className="grid grid-cols-4 gap-2 sm:gap-3">
+        {TIMER_UNITS.map((unit) => {
           const val = countdown.mounted ? countdown[unit.key] : 0;
           const formatted = pad(val);
           return (
-            <div key={unit.key} className="inline-flex items-center gap-1">
-              <div
-                className="px-1.5 py-0.5 rounded-md bg-[#F8FAFC] border border-slate-200 font-mono-code text-[10px] sm:text-[11px] font-extrabold text-[#1E1E1E] tabular-nums inline-flex items-center justify-center overflow-hidden min-w-[30px] sm:min-w-[34px]"
-                style={{ borderBottomWidth: '2px', borderBottomColor: unit.color }}
-              >
+            <div
+              key={unit.key}
+              className="rounded-xl bg-white border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] py-2 sm:py-2.5 px-1.5 text-center overflow-hidden"
+              style={{ borderBottomWidth: '4px', borderBottomColor: unit.color }}
+            >
+              <div className="h-8 sm:h-9 flex items-center justify-center overflow-hidden">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={formatted}
-                    initial={{ y: -8, opacity: 0 }}
+                    initial={{ y: -12, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: 8, opacity: 0 }}
+                    exit={{ y: 12, opacity: 0 }}
                     transition={{ duration: 0.18, ease: 'easeOut' }}
+                    className="font-mono-code text-2xl sm:text-3xl font-black text-[#1E1E1E] tabular-nums leading-none"
                   >
                     {formatted}
-                    <span className="text-[9px] font-bold text-slate-500 ml-[1px]">
-                      {unit.suffix}
-                    </span>
                   </motion.span>
                 </AnimatePresence>
               </div>
-              {idx < COMPACT_UNITS.length - 1 && (
-                <span className="text-[10px] font-extrabold text-slate-400">:</span>
-              )}
+              <div
+                className="mt-1 font-mono-code text-[10px] sm:text-xs font-extrabold tracking-widest"
+                style={{ color: unit.labelColor }}
+              >
+                {unit.label}
+              </div>
             </div>
           );
         })}
