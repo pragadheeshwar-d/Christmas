@@ -7,7 +7,10 @@ interface QuestionCardProps {
   totalQuestions: number;
   selectedOptionId: string | null;
   isMarkedForReview: boolean;
+  participantEmail?: string;
+  teamId?: string;
   onSelectOption: (optionId: string) => void;
+  onUntrustedAction?: (action: string) => void;
 }
 
 export function QuestionCard({
@@ -15,10 +18,13 @@ export function QuestionCard({
   totalQuestions,
   selectedOptionId,
   isMarkedForReview,
+  participantEmail,
+  teamId,
   onSelectOption,
+  onUntrustedAction,
 }: QuestionCardProps) {
   return (
-    <div className="frost-card border border-sky-100 rounded-3xl p-5 sm:p-7 shadow-md space-y-5 animate-slide-x">
+    <div className="gdg-festive-card rounded-3xl p-5 sm:p-7 shadow-sm space-y-5 animate-slide-x">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-[#4285F4] text-white text-xs font-extrabold">
@@ -39,15 +45,20 @@ export function QuestionCard({
       </div>
 
       {/* Protected Canvas Question Box */}
-      <div className="rounded-2xl bg-[#E0F2FE]/60 border border-sky-200 p-3 sm:p-4 space-y-3">
+      <div className="rounded-2xl bg-[#D6EEF8]/65 border border-[#202124]/20 p-3 sm:p-4 space-y-3">
         <div className="flex items-center justify-between px-1">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-800 inline-flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5" />
-            Protected Question Canvas
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#202124] inline-flex items-center gap-1.5">
+            <Lock className="w-3.5 h-3.5 text-[#D93829] shrink-0" />
+            <span>Protected Question Canvas</span>
           </span>
-          <span className="text-[11px] font-medium text-slate-500">{question.marks} pts</span>
+          <span className="text-[11px] font-semibold text-slate-600">{question.marks} pts</span>
         </div>
-        <ProtectedQuestionCanvas text={question.prompt} />
+        <ProtectedQuestionCanvas
+          text={question.prompt}
+          email={participantEmail}
+          teamId={teamId}
+          questionNumber={question.number}
+        />
       </div>
 
       {question.codeSnippet && (
@@ -67,7 +78,7 @@ export function QuestionCard({
       )}
 
       <div
-        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-4"
         role="radiogroup"
         aria-label={`Options for question ${question.number}`}
       >
@@ -79,11 +90,17 @@ export function QuestionCard({
               type="button"
               role="radio"
               aria-checked={isSelected}
-              onClick={() => onSelectOption(opt.id)}
-              className={`btn-spring flex items-center gap-3 p-4 rounded-2xl border-2 text-left cursor-pointer ${
+              onClick={(e) => {
+                if (!e.isTrusted) {
+                  onUntrustedAction?.('UNTRUSTED_OPTION_CLICK');
+                  return;
+                }
+                onSelectOption(opt.id);
+              }}
+              className={`btn-spring min-h-[56px] flex items-center gap-4 p-4 rounded-2xl border-[1.5px] text-left cursor-pointer ${
                 isSelected
-                  ? 'border-[#4285F4] bg-[#E0F2FE]/60 shadow-xs'
-                  : 'border-slate-200 bg-white hover:border-[#4285F4] hover:bg-[#E0F2FE]/35'
+                  ? 'border-[#4285F4] bg-[#D6EEF8]/75 shadow-xs'
+                  : 'border-[#202124]/25 bg-white hover:border-[#4285F4] hover:bg-[#D6EEF8]/35'
               }`}
             >
               <span

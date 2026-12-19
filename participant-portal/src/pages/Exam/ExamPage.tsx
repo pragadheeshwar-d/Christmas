@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
+  AlertTriangle,
   ChevronLeft,
   ChevronRight,
   Eraser,
@@ -8,6 +9,7 @@ import {
   LayoutGrid,
   Maximize2,
   Send,
+  ShieldAlert,
 } from 'lucide-react';
 import { ExamLayout } from '../../layouts/ExamLayout';
 import { useDemoSession } from '../../services/demoSession';
@@ -55,6 +57,21 @@ function deterministicShuffle<T>(items: T[], seedStr: string): T[] {
   return arr;
 }
 
+function detectAutomationAgent(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  const nav = navigator as Navigator & { webdriver?: boolean };
+  const win = window as unknown as Record<string, unknown>;
+  const doc = document as unknown as Record<string, unknown>;
+  return Boolean(
+    nav.webdriver === true ||
+      '__playwright' in win ||
+      '__puppeteer_evaluation_script__' in win ||
+      'callPhantom' in win ||
+      '_phantom' in win ||
+      '$cdc_asdjflasutopfhvcZLmcfl_' in doc
+  );
+}
+
 export function ExamPage() {
   const navigate = useNavigate();
   const {
@@ -92,10 +109,17 @@ export function ExamPage() {
   const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
   const [fullscreenExits, setFullscreenExits] = useState(0);
   const [otherViolations, setOtherViolations] = useState(0);
+  const [strikeCount, setStrikeCount] = useState(0);
+  const [screenLocked, setScreenLocked] = useState(false);
+  const [lockMessage, setLockMessage] = useState('');
+  const [resumeHint, setResumeHint] = useState('');
   const fullscreenExitsRef = useRef(0);
   const otherViolationsRef = useRef(0);
+  const strikeCountRef = useRef(0);
+  const initialWidthRef = useRef(typeof window !== 'undefined' ? window.innerWidth : 1280);
   const lastViolationAtRef = useRef(0);
   const submittingRef = useRef(false);
+  const isAutomationBlocked = useMemo(() => detectAutomationAgent(), []);
 
   const loadAttemptFromServer = useCallback(async () => {
     const examId = dashboard?.quiz?.id;
@@ -177,10 +201,14 @@ export function ExamPage() {
   }, [dashboard?.quiz?.id, dashboard?.quiz?.durationMinutes, markExamSubmitted, navigate]);
 
   useEffect(() => {
+    if (isAutomationBlocked) {
+      recordAntiCheatEvent('RESTRICTED_SHORTCUT', 'AUTOMATION_AGENT_DETECTED');
+      return;
+    }
     if (quizState === 'ACTIVE') {
       void loadAttemptFromServer();
     }
-  }, [quizState, loadAttemptFromServer]);
+  }, [quizState, loadAttemptFromServer, isAutomationBlocked, recordAntiCheatEvent]);
 
   const handleFinalize = useCallback(
     async (reason: 'MANUAL' | 'AUTO_SUBMITTED') => {
@@ -247,14 +275,34 @@ export function ExamPage() {
   const logViolation = useCallback(
     (eventType: AntiCheatEventType, detail: string, openModal = false) => {
       const now = Date.now();
-      if (now - lastViolationAtRef.current < 500) return;
+      if (now - lastViolationAtRef.current < 800) return;
       lastViolationAtRef.current = now;
+
+      const isStrikeEvent =
+        eventType !== 'COPY_ATTEMPT' && eventType !== 'CUT_ATTEMPT' && eventType !== 'PASTE_ATTEMPT';
+
+      let nextStrike = strikeCountRef.current;
+      if (isStrikeEvent) {
+        nextStrike = strikeCountRef.current + 1;
+        strikeCountRef.current = nextStrike;
+        setStrikeCount(nextStrike);
+      }
 
       recordAntiCheatEvent(eventType, detail);
       if (attemptId) {
         void apiFetch('/api/participant/anti-cheat/events', {
           method: 'POST',
-          body: JSON.stringify({ attemptId, eventType, metadata: { detail } }),
+          body: JSON.stringify({
+            attemptId,
+            eventType,
+            metadata: {
+              detail,
+              warningCount: nextStrike,
+              questionIndex: currentIdx + 1,
+              timestamp: new Date().toISOString(),
+              flag: nextStrike >= 3 ? 'AUTO_SUBMITTED_PLAGIARISM_WARNING' : undefined,
+            },
+          }),
         }).catch(() => {});
       }
 
@@ -262,43 +310,40 @@ export function ExamPage() {
         const nextFs = fullscreenExitsRef.current + 1;
         fullscreenExitsRef.current = nextFs;
         setFullscreenExits(nextFs);
-
-        if (nextFs >= 3) {
-          pushToast({
-            tone: 'error',
-            title: 'Auto-Submitted (Fullscreen Policy)',
-            description: 'Maximum limit of 3 fullscreen exits reached.',
-          });
-          void handleFinalize('AUTO_SUBMITTED');
-          return;
-        }
-      } else if (eventType !== 'COPY_ATTEMPT' && eventType !== 'CUT_ATTEMPT') {
+      } else if (isStrikeEvent) {
         const nextOther = otherViolationsRef.current + 1;
         otherViolationsRef.current = nextOther;
         setOtherViolations(nextOther);
-
-        if (nextOther >= 2) {
-          pushToast({
-            tone: 'error',
-            title: 'Auto-Submitted (Policy Violation)',
-            description: 'Maximum limit of 2 policy violations reached.',
-          });
-          void handleFinalize('AUTO_SUBMITTED');
-          return;
-        }
       }
 
-      if (openModal) {
-        setWarningOpen(true);
+      if (isStrikeEvent && nextStrike >= 3) {
+        pushToast({
+          tone: 'error',
+          title: 'Auto-Submitted (Plagiarism Warning 3/3)',
+          description: 'AUTO_SUBMITTED_PLAGIARISM_WARNING: Maximum 3 warnings reached.',
+        });
+        void handleFinalize('AUTO_SUBMITTED');
+        return;
+      }
+
+      if (
+        openModal ||
+        eventType === 'WINDOW_BLUR' ||
+        eventType === 'TAB_SWITCH' ||
+        eventType === 'FULLSCREEN_EXIT'
+      ) {
+        setLockMessage(detail);
+        setResumeHint('');
+        setScreenLocked(true);
       } else {
         pushToast({
           tone: 'warning',
-          title: `Policy Event: ${eventType}`,
+          title: `Security Warning: ${eventType}`,
           description: detail,
         });
       }
     },
-    [attemptId, recordAntiCheatEvent, pushToast, handleFinalize]
+    [attemptId, currentIdx, recordAntiCheatEvent, pushToast, handleFinalize]
   );
 
   useEffect(() => {
@@ -315,7 +360,30 @@ export function ExamPage() {
       }
     };
     const onBlur = () => {
-      logViolation('WINDOW_BLUR', 'Examination window lost focus.', false);
+      logViolation(
+        'WINDOW_BLUR',
+        'Window lost focus or an AI Assistant / overlay (Gemini Live) was opened.',
+        true
+      );
+    };
+    const onViewportResize = () => {
+      if (window.screen.width >= 768 && window.innerWidth < initialWidthRef.current - 160) {
+        logViolation(
+          'WINDOW_BLUR',
+          'Browser side panel (Ask Gemini) or split-screen resize detected.',
+          true
+        );
+      } else if (
+        window.visualViewport &&
+        window.screen.width < 768 &&
+        window.visualViewport.height < window.innerHeight * 0.72
+      ) {
+        logViolation(
+          'WINDOW_BLUR',
+          'Mobile floating AI assistant or split-screen drawer detected.',
+          true
+        );
+      }
     };
     const onCopy = (e: ClipboardEvent) => {
       e.preventDefault();
@@ -386,6 +454,8 @@ export function ExamPage() {
     document.addEventListener('fullscreenchange', onFullscreenChange);
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('blur', onBlur);
+    window.addEventListener('resize', onViewportResize);
+    window.visualViewport?.addEventListener('resize', onViewportResize);
     document.addEventListener('copy', onCopy);
     document.addEventListener('cut', onCut);
     document.addEventListener('paste', onPaste);
@@ -398,6 +468,8 @@ export function ExamPage() {
       document.removeEventListener('fullscreenchange', onFullscreenChange);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('blur', onBlur);
+      window.removeEventListener('resize', onViewportResize);
+      window.visualViewport?.removeEventListener('resize', onViewportResize);
       document.removeEventListener('copy', onCopy);
       document.removeEventListener('cut', onCut);
       document.removeEventListener('paste', onPaste);
@@ -439,6 +511,31 @@ export function ExamPage() {
   }, [questions, answers, markedMap]);
 
   if (!participant) return null;
+
+  if (isAutomationBlocked) {
+    return (
+      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center p-4">
+        <div className="max-w-lg w-full gdg-festive-card rounded-3xl p-8 text-center space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center mx-auto">
+            <ShieldAlert className="w-7 h-7 text-[#D93829]" />
+          </div>
+          <h1 className="text-xl font-extrabold text-[#202124]">
+            Automated Browser Agent Blocked
+          </h1>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Automated browsers, headless runners, or AI browser agents are strictly prohibited during TechXmas 2026. Please open the portal in a standard browser session.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate('/dashboard')}
+            className="btn-spring px-5 py-2.5 rounded-xl bg-[#D93829] text-white text-sm font-bold cursor-pointer"
+          >
+            Return to Lobby
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (quizState === 'NOT_STARTED' || quizState === 'WAITING' || quizState === 'STARTING_SOON') {
     return (
@@ -605,12 +702,12 @@ export function ExamPage() {
         <div className="flex items-center gap-2">
           <span
             className={`px-2.5 py-1 rounded-xl border text-[11px] font-mono font-extrabold tabular-nums ${
-              fullscreenExits + otherViolations >= 2
+              strikeCount >= 2
                 ? 'bg-red-50 border-[#EA4335] text-[#EA4335]'
                 : 'bg-[#F8F9FA] border-slate-200 text-slate-700'
             }`}
           >
-            {Math.min(3, fullscreenExits + otherViolations)} / 3 Warnings
+            {Math.min(3, strikeCount)} / 3 Warnings
           </span>
           <CountdownTimer remainingSeconds={remainingSeconds} totalSeconds={totalSeconds} />
         </div>
@@ -652,7 +749,13 @@ export function ExamPage() {
             )}
             <button
               type="button"
-              onClick={() => setSubmitModalOpen(true)}
+              onClick={(e) => {
+                if (!e.isTrusted) {
+                  logViolation('RESTRICTED_SHORTCUT', 'UNTRUSTED_SUBMIT_CLICK', true);
+                  return;
+                }
+                setSubmitModalOpen(true);
+              }}
               className="px-4 py-2 rounded-xl bg-[#c81e1e] hover:bg-[#991b1b] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
@@ -701,7 +804,7 @@ export function ExamPage() {
 
       <div
         className={`grid grid-cols-1 lg:grid-cols-12 gap-6 items-start transition duration-200 ${
-          !isFullscreen ? 'blur-md pointer-events-none select-none' : ''
+          screenLocked || !isFullscreen ? 'blur-[24px] pointer-events-none select-none opacity-40' : ''
         }`}
       >
         <div className="lg:col-span-8 space-y-4">
@@ -710,15 +813,26 @@ export function ExamPage() {
             totalQuestions={questions.length}
             selectedOptionId={answers[currentQuestion.id] ?? null}
             isMarkedForReview={Boolean(markedMap[currentQuestion.id])}
+            participantEmail={participant.email}
+            teamId={participant.teamId}
             onSelectOption={handleSelectOption}
+            onUntrustedAction={(action) =>
+              logViolation('RESTRICTED_SHORTCUT', `${action}: Synthetic or automated clicks are blocked.`, true)
+            }
           />
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="gdg-festive-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 disabled={currentIdx === 0}
-                onClick={() => goToQuestion(currentIdx - 1)}
+                onClick={(e) => {
+                  if (!e.isTrusted) {
+                    logViolation('RESTRICTED_SHORTCUT', 'UNTRUSTED_NAV_CLICK', true);
+                    return;
+                  }
+                  goToQuestion(currentIdx - 1);
+                }}
                 className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs sm:text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -727,7 +841,13 @@ export function ExamPage() {
 
               <button
                 type="button"
-                onClick={handleClearResponse}
+                onClick={(e) => {
+                  if (!e.isTrusted) {
+                    logViolation('RESTRICTED_SHORTCUT', 'UNTRUSTED_CLEAR_CLICK', true);
+                    return;
+                  }
+                  handleClearResponse();
+                }}
                 className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Eraser className="w-3.5 h-3.5" />
@@ -736,7 +856,13 @@ export function ExamPage() {
 
               <button
                 type="button"
-                onClick={handleToggleMark}
+                onClick={(e) => {
+                  if (!e.isTrusted) {
+                    logViolation('RESTRICTED_SHORTCUT', 'UNTRUSTED_MARK_CLICK', true);
+                    return;
+                  }
+                  handleToggleMark();
+                }}
                 className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
                   markedMap[currentQuestion.id]
                     ? 'bg-amber-50 border-amber-300 text-amber-900'
@@ -751,7 +877,13 @@ export function ExamPage() {
             <button
               type="button"
               disabled={currentIdx === questions.length - 1}
-              onClick={() => goToQuestion(currentIdx + 1)}
+              onClick={(e) => {
+                if (!e.isTrusted) {
+                  logViolation('RESTRICTED_SHORTCUT', 'UNTRUSTED_NEXT_CLICK', true);
+                  return;
+                }
+                goToQuestion(currentIdx + 1);
+              }}
               className="px-4 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] disabled:opacity-40 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               Next
@@ -769,6 +901,72 @@ export function ExamPage() {
           />
         </aside>
       </div>
+
+      {screenLocked && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4"
+          role="alertdialog"
+          aria-modal="true"
+        >
+          <div className="max-w-lg w-full bg-white border-2 border-[#D93829] rounded-3xl shadow-2xl overflow-hidden text-center">
+            <div className="bg-[#D93829] px-6 py-4 text-white flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 font-extrabold text-sm">
+                <AlertTriangle className="w-5 h-5 shrink-0" />
+                <span>PROCTORED SCREEN LOCKED</span>
+              </span>
+              <span className="px-3 py-0.5 rounded-full bg-white text-[#D93829] text-xs font-extrabold">
+                Warning {Math.min(3, strikeCount)} of 3
+              </span>
+            </div>
+            <div className="p-6 sm:p-8 space-y-4">
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#202124]">
+                ⚠️ Screen Locked — Close the other tab or AI Assistant to avoid plagiarism
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Opening Ask Gemini, Gemini Live, another browser tab, split-screen, or exiting fullscreen is strictly prohibited during this proctored exam. This warning has been recorded.
+              </p>
+              {lockMessage && (
+                <p className="text-xs font-mono bg-red-50 border border-red-200 text-[#991B1B] rounded-xl px-3 py-2">
+                  Detected: {lockMessage}
+                </p>
+              )}
+              {resumeHint && (
+                <p className="text-xs font-bold text-[#D93829]">{resumeHint}</p>
+              )}
+              <button
+                type="button"
+                onClick={async (e) => {
+                  if (!e.isTrusted) return;
+                  if (!document.hasFocus() || document.visibilityState !== 'visible') {
+                    setResumeHint('Please focus this exam tab before resuming.');
+                    return;
+                  }
+                  if (
+                    window.screen.width >= 768 &&
+                    window.innerWidth < initialWidthRef.current - 120
+                  ) {
+                    setResumeHint('Please close the browser side panel or split-screen first.');
+                    return;
+                  }
+                  try {
+                    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+                      await document.documentElement.requestFullscreen();
+                    }
+                  } catch {
+                    // Continue if browser blocks programmatic fullscreen on mobile
+                  }
+                  setResumeHint('');
+                  setScreenLocked(false);
+                }}
+                className="btn-spring min-h-[48px] w-full py-3.5 px-5 rounded-2xl bg-[#D93829] hover:bg-[#B91C1C] text-white font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Maximize2 className="w-4 h-4 shrink-0" />
+                <span>Return to Fullscreen &amp; Resume Quiz</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <AntiCheatModal
         open={warningOpen}

@@ -78,7 +78,7 @@ export function LeaderboardPage() {
     <PortalLayout>
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         {/* Header */}
-        <div className="frost-card rounded-3xl border border-sky-100 shadow-sm p-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="gdg-festive-card rounded-3xl shadow-sm p-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
               <Trophy className="w-6 h-6 text-amber-500" />
@@ -135,7 +135,7 @@ export function LeaderboardPage() {
             {top3.map((entry, idx) => {
               const isFirst = idx === 0;
               const isMe = myTeamCode && entry.teamCode?.toUpperCase() === myTeamCode;
-              const prize = idx === 0 ? '₹1,000' : idx === 1 ? '₹600' : '₹450';
+              const placeLabel = idx === 0 ? '1st Place' : idx === 1 ? '2nd Place' : '3rd Place';
               const topAccent =
                 idx === 0 ? '#FBBC05' : idx === 1 ? '#4285F4' : '#34A853';
               const palette =
@@ -158,8 +158,8 @@ export function LeaderboardPage() {
                       <span>Rank #{entry.rank}</span>
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-extrabold text-slate-800">
-                        {prize}
+                      <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#202124]/25 text-[10px] font-extrabold text-[#202124]">
+                        {placeLabel}
                       </span>
                       {isMe && (
                         <span className="px-2 py-0.5 rounded-full bg-[#4285F4] text-white text-[10px] font-bold">

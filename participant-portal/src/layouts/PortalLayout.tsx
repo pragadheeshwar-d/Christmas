@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ChevronDown, LogOut, Menu, Trophy, User, X } from 'lucide-react';
 import { useDemoSession } from '../services/demoSession';
-import { GdgLogo, GoogleColorBar } from '../components/common/GdgLogo';
+import { FairyLightGarland, GdgLogo, GoogleColorBar } from '../components/common/GdgLogo';
 import { SnowfallCanvas } from '../components/common/SnowfallCanvas';
 import { ConnectionIndicator } from '../components/common/ConnectionIndicator';
 import { NetworkDisconnectedBanner, SessionExpiredState } from '../components/common/StateViews';
@@ -26,22 +26,22 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col relative">
+    <div className="min-h-screen flex flex-col relative bg-[#FAF8F5] overflow-x-hidden">
       <SnowfallCanvas />
       <GoogleColorBar />
 
-      <header className="sticky top-1.5 z-40 px-4 sm:px-6 pt-3">
-        <div className="max-w-5xl mx-auto frost-card border border-sky-100 rounded-2xl shadow-sm px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <Link to="/dashboard" className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-full border border-slate-200/80 flex items-center justify-center shrink-0">
-              <GdgLogo className="w-8 h-8" />
+      <header className="sticky top-1 z-40 bg-white border-b-[1.5px] border-[#202124]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+          <Link to="/dashboard" className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-full border border-[#202124]/25 flex items-center justify-center shrink-0">
+              <GdgLogo className="w-7 h-7" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm sm:text-base font-extrabold tracking-tight text-[#202124] truncate">
-                  GDGoC <span className="text-[#EA4335]">x Christmas</span>
+                <span className="text-xs sm:text-sm font-extrabold tracking-tight text-[#202124] truncate">
+                  Google Developer Group <span className="text-[#4285F4]">on Campus &bull; KCE</span>
                 </span>
-                <span className="hidden sm:inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-sky-800 border border-sky-200">
+                <span className="hidden sm:inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#D6EEF8] text-[#202124] border border-[#202124]/25">
                   TechXmas 2026
                 </span>
               </div>
@@ -142,9 +142,10 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
             </NavLink>
           </div>
         )}
+        <FairyLightGarland />
       </header>
 
-      <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5 animate-slide-x">
+      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8 animate-slide-x">
         {isOffline && <NetworkDisconnectedBanner onRetry={() => setIsOffline(false)} />}
         {isSessionExpired ? <SessionExpiredState onRelogin={handleLogout} /> : children}
       </main>

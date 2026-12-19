@@ -1,4 +1,4 @@
-import { GdgLogo, GoogleColorBar } from '../components/common/GdgLogo';
+import { FairyLightGarland, GdgLogo, GoogleColorBar } from '../components/common/GdgLogo';
 import { ConnectionIndicator } from '../components/common/ConnectionIndicator';
 import { NetworkDisconnectedBanner } from '../components/common/StateViews';
 
@@ -24,11 +24,12 @@ export function ExamLayout({
   footerNode,
 }: ExamLayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col exam-no-select">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#202124] exam-no-select overflow-x-hidden">
       <GoogleColorBar />
+      <FairyLightGarland />
 
-      <header className="sticky top-1.5 z-30 px-3 sm:px-6 pt-3">
-        <div className="max-w-7xl mx-auto frost-card border border-sky-100 rounded-2xl shadow-sm px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <header className="sticky top-1.5 z-30 px-3 sm:px-6 pt-2">
+        <div className="max-w-7xl mx-auto bg-white/95 backdrop-blur-md border-[1.5px] border-[#202124] rounded-2xl shadow-sm px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-full border border-slate-200/80 flex items-center justify-center shrink-0">
               <GdgLogo className="w-7 h-7" />

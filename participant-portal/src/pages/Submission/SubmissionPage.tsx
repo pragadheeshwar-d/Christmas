@@ -114,9 +114,9 @@ export function SubmissionPage() {
 
   return (
     <PortalLayout>
-      <div className="max-w-2xl mx-auto space-y-6">
+      <div className="max-w-2xl mx-auto space-y-8">
         {/* Confirmation Card */}
-        <div className="frost-card border border-emerald-200 rounded-3xl shadow-md overflow-hidden text-center">
+        <div className="gdg-festive-card rounded-3xl shadow-sm overflow-hidden text-center">
           <div className="h-1.5 w-full bg-[#34A853]" />
           <div className="p-6 sm:p-8 space-y-5">
             <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto">
@@ -199,7 +199,7 @@ export function SubmissionPage() {
         </div>
 
         {/* Embedded Native FormFlow Feedback Card */}
-        <div className="frost-card border border-sky-100 rounded-3xl shadow-md overflow-hidden">
+        <div className="gdg-festive-card rounded-3xl shadow-sm overflow-hidden">
           <div className="h-1.5 w-full bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC05] to-[#34A853]" />
           <div className="p-6 sm:p-8 space-y-5">
             <div className="space-y-1">

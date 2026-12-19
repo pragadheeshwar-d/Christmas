@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { AlertCircle, ArrowRight, Eye, EyeOff, Info, Loader2, Sparkles, Star } from 'lucide-react';
 import { AuthLayout } from '../../layouts/AuthLayout';
-import { GoogleColorBar } from '../../components/common/GdgLogo';
+import { GoogleChristmasTreeSvg, GoogleColorBar } from '../../components/common/GdgLogo';
 import { useDemoSession } from '../../services/demoSession';
 
 const loginSchema = z.object({
@@ -48,22 +48,26 @@ export function LoginPage() {
 
   return (
     <AuthLayout>
-      <div className="frost-card border border-sky-100 rounded-3xl shadow-xl overflow-hidden">
+      <div className="gdg-festive-card rounded-3xl shadow-md overflow-hidden">
         <GoogleColorBar />
-        <div className="bg-gradient-to-r from-[#EA4335] via-[#D92626] to-[#B91C1C] px-6 py-7 text-white relative overflow-hidden">
-          <div className="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10" />
+        <div className="bg-[#D93829] px-6 py-7 text-white relative overflow-hidden flex items-center justify-between gap-4">
+          <div className="relative z-10 min-w-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold uppercase tracking-wider mb-2.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#FBBC05] shrink-0" />
+              <span>TechXmas 2026 &bull; Round 1 Portal</span>
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Student Quiz Login</h1>
+            <p className="text-red-50 text-xs sm:text-sm mt-1">
+              Each team member logs in individually. Your 3 scores average into your Team Rank.
+            </p>
+          </div>
+          <div className="hidden sm:flex items-center justify-center shrink-0 relative z-10">
+            <GoogleChristmasTreeSvg className="w-24 h-24 drop-shadow-md" />
+          </div>
           <Star
             aria-hidden="true"
-            className="w-8 h-8 text-[#FBBC05] fill-[#FBBC05] opacity-90 absolute right-5 top-5 animate-pulse"
+            className="w-6 h-6 text-[#FBBC05] fill-[#FBBC05] opacity-80 absolute right-4 top-4 sm:hidden animate-pulse"
           />
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#FBBC05] shrink-0" />
-            <span>TechXmas 2026 &bull; Round 1 Portal</span>
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Student Quiz Login</h1>
-          <p className="text-red-100 text-xs sm:text-sm mt-1">
-            Each team member logs in individually. Your 3 scores average into your Team Rank.
-          </p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="p-6 sm:p-7 space-y-4" noValidate>

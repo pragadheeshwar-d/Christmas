@@ -8,7 +8,7 @@
   --color-google-yellow: #fbbc05;
   --color-google-green: #34a853;
   --color-charcoal: #202124;
-  --color-christmas-red: #ea4335;
+  --color-christmas-red: #d93829;
   --color-evergreen: #34a853;
 }
 
@@ -17,7 +17,7 @@
   body {
     font-family: var(--font-sans);
     color: #202124;
-    background: linear-gradient(155deg, #ffffff 0%, #f8f9fa 45%, #e0f2fe 100%);
+    background: #FAF8F5;
     min-height: 100vh;
     overflow-x: hidden;
   }
@@ -31,12 +31,19 @@
   -webkit-user-select: none;
   -moz-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.gdg-festive-card {
+  background: #FFFFFF;
+  border: 1.5px solid #202124;
+  box-shadow: 0 3px 0 #202124;
 }
 
 .frost-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: #FFFFFF;
+  border: 1.5px solid #202124;
+  box-shadow: 0 3px 0 rgba(32, 33, 36, 0.9);
 }
 
 .btn-spring {
@@ -90,5 +97,4 @@
     rgba(52, 168, 83, 0.08)
   );
   border: 2px solid #4285f4;
-  box-shadow: 0 6px 24px -6px rgba(66, 133, 244, 0.25);
 }

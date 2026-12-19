@@ -8,10 +8,10 @@ import {
   Maximize2,
   Play,
   ShieldCheck,
-  Trophy,
   Users,
 } from 'lucide-react';
 import { PortalLayout } from '../../layouts/PortalLayout';
+import { GoogleChristmasTreeSvg, GoogleColorBar } from '../../components/common/GdgLogo';
 import { useDemoSession } from '../../services/demoSession';
 import { QuizStatusBadge } from '../../components/common/StatusBadge';
 import { EmptyState, ErrorState, LoadingState } from '../../components/common/StateViews';
@@ -87,215 +87,178 @@ export function DashboardPage() {
 
   return (
     <PortalLayout>
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Participant Profile */}
-        <div className="lg:col-span-5 space-y-6">
-          <section className="frost-card border border-sky-100 rounded-3xl shadow-md p-6 space-y-5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4285F4] bg-blue-50 px-3 py-1 rounded-full">
-                Participant Profile
-              </span>
-              <QuizStatusBadge status={quizState} />
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-2xl font-extrabold text-[#202124]">{participant.fullName}</h1>
+      <div className="space-y-8">
+        {/* 1. Unified Squad Banner Card */}
+        <section className="gdg-festive-card rounded-3xl shadow-sm overflow-hidden">
+          <GoogleColorBar />
+          <div className="bg-[#D93829] px-6 py-6 sm:px-8 sm:py-7 text-white flex items-center justify-between gap-6">
+            <div className="space-y-3 min-w-0 flex-1">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <QuizStatusBadge status={quizState} />
                 <span
                   className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
                     participant.memberPosition === 1
-                      ? 'bg-amber-100 text-amber-800 border-amber-200'
-                      : 'bg-sky-100 text-sky-800 border-sky-200'
+                      ? 'bg-amber-300/20 text-amber-100 border-amber-200/40'
+                      : 'bg-white/15 text-white border-white/25'
                   }`}
                 >
-                  {participant.memberPosition === 1 ? 'CAPTAIN' : 'TEAMMATE'}
+                  {participant.memberPosition === 1 ? 'CAPTAIN' : `TEAMMATE ${participant.memberPosition}`}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 mt-0.5">{participant.email}</p>
-            </div>
 
-            <div className="rounded-2xl bg-[#F8F9FA] border border-slate-200/80 p-4 space-y-2.5 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500 font-medium">Team Name</span>
-                <span className="font-extrabold text-[#202124]">{participant.teamName}</span>
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight truncate">
+                  {participant.fullName}
+                </h1>
+                <p className="text-red-50 text-xs sm:text-sm mt-0.5 truncate">{participant.email}</p>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500 font-medium">Team ID</span>
-                <span className="font-mono font-bold text-[#4285F4] bg-blue-50 px-2 py-0.5 rounded-md">
-                  {participant.teamId}
+
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 font-bold">
+                  Team: {participant.teamName}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#202124] font-mono font-extrabold">
+                  ID: {participant.teamId}
                 </span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500 font-medium">Member Position</span>
-                <span className="font-bold text-[#34A853]">Member {participant.memberPosition} of 3</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500 font-medium">Team Progress</span>
-                <span className="font-bold text-slate-700">{submittedCount} / 3 Completed</span>
-              </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5">
-              <Link
-                to="/results/team"
-                className="btn-spring min-h-[44px] flex items-center justify-center py-2.5 px-3 rounded-xl bg-[#E0F2FE] hover:bg-sky-200/70 text-sky-900 font-bold text-xs border border-sky-200 text-center"
-              >
-                Team Status ({submittedCount}/3)
-              </Link>
-            </div>
-          </section>
-
-          {/* 3-Member Squad Readiness Tracker */}
-          <section className="frost-card border border-sky-100 rounded-3xl shadow-md p-5 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#202124]">
-                <Users className="w-4 h-4 text-[#4285F4] shrink-0" />
-                <span>3-Member Squad Readiness</span>
-              </span>
-              <span className="text-[11px] font-bold text-[#34A853]">
-                {submittedCount} / 3 Ready
-              </span>
-            </div>
-            <div className="space-y-2">
-              {teamProgress.map((m) => {
-                const statusLabel =
-                  m.submissionStatus === 'SUBMITTED'
-                    ? 'Completed'
-                    : m.quizStatus === 'IN_PROGRESS'
-                      ? 'In Progress'
-                      : 'Pending';
-                const badgeCls =
-                  m.submissionStatus === 'SUBMITTED'
-                    ? 'bg-emerald-50 text-[#34A853] border-emerald-200'
-                    : m.quizStatus === 'IN_PROGRESS'
-                      ? 'bg-amber-50 text-amber-800 border-amber-200'
-                      : 'bg-slate-100 text-slate-600 border-slate-200';
-                return (
-                  <div
-                    key={m.memberId}
-                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F8F9FA] border border-slate-200/80 text-xs"
-                  >
-                    <div className="min-w-0">
-                      <span className="font-bold text-[#202124] truncate block">{m.fullName}</span>
-                      <span className="text-[10px] text-slate-500">
-                        {m.memberPosition === 1 ? 'Captain' : `Teammate ${m.memberPosition}`}
-                      </span>
-                    </div>
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border shrink-0 ${badgeCls}`}>
-                      {statusLabel}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        </div>
-
-        {/* Right: Event & Prize Bento + Arena Room */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* Event & Prize Bento Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="frost-card rounded-2xl border border-slate-200 p-4 border-t-4 border-t-[#4285F4] space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#4285F4]">
-                <Calendar className="w-3.5 h-3.5 shrink-0" />
-                <span>Round 1 Window</span>
-              </div>
-              <p className="text-xs sm:text-sm font-extrabold text-[#202124]">Sun, Dec 20</p>
-              <p className="text-[11px] text-slate-500 font-medium">12:00 AM &ndash; 11:59 PM</p>
-            </div>
-
-            <div className="frost-card rounded-2xl border border-slate-200 p-4 border-t-4 border-t-[#FBBC05] space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
-                <Clock className="w-3.5 h-3.5 shrink-0" />
-                <span>Format</span>
-              </div>
-              <p className="text-xs sm:text-sm font-extrabold text-[#202124]">Team-Average</p>
-              <p className="text-[11px] text-slate-500 font-medium">Total &divide; 3 &bull; Server Timer</p>
-            </div>
-
-            <div className="frost-card rounded-2xl border border-slate-200 p-4 border-t-4 border-t-[#34A853] space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#34A853]">
-                <Trophy className="w-3.5 h-3.5 shrink-0" />
-                <span>Prize Pool</span>
-              </div>
-              <p className="text-xs sm:text-sm font-extrabold text-[#202124]">₹2,050 Cash Pool</p>
-              <p className="text-[11px] text-slate-500 font-medium">₹1,000 | ₹600 | ₹450 + Certs</p>
+            <div className="hidden md:flex items-center justify-center shrink-0">
+              <GoogleChristmasTreeSvg className="w-28 h-28 drop-shadow-md" />
             </div>
           </div>
+
+          <div className="p-5 sm:px-8 sm:py-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-2.5 flex-1">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#202124]">
+                <Users className="w-4 h-4 text-[#4285F4] shrink-0" />
+                <span>Squad Status ({submittedCount}/3 Completed)</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {teamProgress.map((m) => {
+                  const statusLabel =
+                    m.submissionStatus === 'SUBMITTED'
+                      ? 'Completed'
+                      : m.quizStatus === 'IN_PROGRESS'
+                        ? 'In Progress'
+                        : 'Pending';
+                  const dotCls =
+                    m.submissionStatus === 'SUBMITTED'
+                      ? 'bg-[#34A853]'
+                      : m.quizStatus === 'IN_PROGRESS'
+                        ? 'bg-[#FBBC05]'
+                        : 'bg-slate-400';
+                  return (
+                    <div
+                      key={m.memberId}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF8F5] border border-[#202124]/20 text-xs"
+                    >
+                      <span className={`w-2 h-2 rounded-full shrink-0 ${dotCls}`} />
+                      <span className="font-bold text-[#202124]">{m.fullName}</span>
+                      <span className="text-[11px] font-semibold text-slate-500">
+                        ({m.memberPosition === 1 ? 'Captain' : `M${m.memberPosition}`}) &bull; {statusLabel}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <Link
+              to="/results/team"
+              className="btn-spring min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#D6EEF8] hover:bg-sky-200/80 text-[#202124] font-bold text-xs border border-[#202124]/25 shrink-0"
+            >
+              <span>Team Details</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+            </Link>
+          </div>
+        </section>
+
+        {/* 2. Focused Round 1 Arena Card */}
+        <div className="max-w-3xl mx-auto">
           {!quiz ? (
             <EmptyState
               title="No Examination Configured"
               description="The organizers have not configured an active examination yet. Please check back shortly."
             />
           ) : (
-            <section className="frost-card border border-sky-100 rounded-3xl shadow-md p-6 flex flex-col justify-between space-y-5">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <h2 className="text-lg font-extrabold text-[#202124]">
-                    Test Details &amp; Arena Room
-                  </h2>
-                  <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#34A853] border border-emerald-200">
-                    {quiz.examStatus}
+            <section className="gdg-festive-card rounded-3xl shadow-sm p-6 sm:p-8 space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4285F4]">
+                    TechXmas 2026 &bull; Round 1 Arena
                   </span>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#202124] mt-0.5">
+                    {quiz.title}
+                  </h2>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-[#F8F9FA] border border-slate-200/80 p-3.5">
-                    <p className="text-[11px] font-bold uppercase text-slate-400">Quiz Title</p>
-                    <p className="text-sm font-bold text-[#202124] mt-0.5">{quiz.title}</p>
-                  </div>
-                  <div className="rounded-2xl bg-[#F8F9FA] border border-slate-200/80 p-3.5">
-                    <p className="text-[11px] font-bold uppercase text-slate-400">Format &amp; Marks</p>
-                    <p className="text-sm font-bold text-[#202124] mt-0.5">
-                      {quiz.totalQuestions} Questions &bull;{' '}
-                      <span className="text-[#EA4335]">{quiz.durationMinutes} mins</span> &bull;{' '}
-                      {quiz.totalMarks} Marks
-                    </p>
-                  </div>
-                </div>
-
-                <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 bg-[#E0F2FE]/55 border border-sky-200/70 rounded-2xl p-4">
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-[#4285F4] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      1
-                    </span>
-                    <span>
-                      <strong>Server-Authoritative Timer:</strong> Countdown and auto-submission are strictly enforced on completion or expiration.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-[#34A853] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      2
-                    </span>
-                    <span>
-                      <strong>Team Average Scoring:</strong>{' '}
-                      <span className="font-mono text-xs">(M1 + M2 + M3) ÷ 3</span>. Your team unlocks only after all 3 members finish.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-[#EA4335] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      3
-                    </span>
-                    <span>
-                      <strong>Anti-AI Shield:</strong> Questions render on a protected canvas. Fullscreen exit, tab-switching, window blur, or restricted shortcuts are logged for review.
-                    </span>
-                  </li>
-                </ul>
+                <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#34A853] border border-emerald-300">
+                  {quiz.examStatus}
+                </span>
               </div>
 
+              {/* 3 Clear Details */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="rounded-2xl bg-[#FAF8F5] border border-[#202124]/20 p-4 space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#4285F4]">
+                    <Calendar className="w-3.5 h-3.5 shrink-0" />
+                    <span>Window</span>
+                  </div>
+                  <p className="text-sm font-extrabold text-[#202124]">Sun, Dec 20</p>
+                  <p className="text-xs text-slate-600 font-medium">12:00 AM &ndash; 11:59 PM</p>
+                </div>
+
+                <div className="rounded-2xl bg-[#FAF8F5] border border-[#202124]/20 p-4 space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#EA4335]">
+                    <Clock className="w-3.5 h-3.5 shrink-0" />
+                    <span>Format</span>
+                  </div>
+                  <p className="text-sm font-extrabold text-[#202124]">
+                    {quiz.totalQuestions} Questions &bull; {quiz.durationMinutes} Mins
+                  </p>
+                  <p className="text-xs text-slate-600 font-medium">Team-Average Score</p>
+                </div>
+
+                <div className="rounded-2xl bg-[#D6EEF8]/65 border border-[#202124]/20 p-4 space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#34A853]">
+                    <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                    <span>Integrity</span>
+                  </div>
+                  <p className="text-sm font-extrabold text-[#202124]">Proctored Canvas</p>
+                  <p className="text-xs text-slate-600 font-medium">Anti-AI Shield Active</p>
+                </div>
+              </div>
+
+              <ul className="space-y-3 text-xs sm:text-sm text-slate-700 bg-[#FAF8F5] border border-[#202124]/15 rounded-2xl p-4 sm:p-5">
+                <li className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-[#4285F4] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    1
+                  </span>
+                  <span>
+                    <strong>Team Average Scoring:</strong> Your final squad score is{' '}
+                    <span className="font-mono text-xs">(M1 + M2 + M3) &divide; 3</span> once all 3 members submit.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-[#EA4335] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    2
+                  </span>
+                  <span>
+                    <strong>Strict Anti-AI &amp; Anti-Tab Shield:</strong> Opening Ask Gemini, Gemini Live, another tab, split-screen, or exiting fullscreen immediately blurs &amp; locks the exam (3 strikes auto-submit).
+                  </span>
+                </li>
+              </ul>
+
               {mainAction.isStart && (
-                <label className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[#F8F9FA] border border-slate-200 cursor-pointer text-xs text-slate-700">
+                <label className="flex items-start gap-3 p-4 rounded-2xl bg-[#D6EEF8]/45 border border-[#202124]/25 cursor-pointer text-xs sm:text-sm text-[#202124] font-medium">
                   <input
                     type="checkbox"
                     checked={ackChecked}
                     onChange={(e) => setAckChecked(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 rounded accent-[#4285F4] shrink-0 cursor-pointer"
+                    className="mt-0.5 w-4 h-4 rounded accent-[#D93829] shrink-0 cursor-pointer"
                   />
-                  <span className="inline-flex items-start gap-1.5 leading-relaxed">
-                    <ShieldCheck className="w-4 h-4 text-[#34A853] shrink-0 mt-0.5" />
-                    <span>
-                      I agree to fullscreen mode, tab-switch monitoring, and 3-strike anti-cheat rules.
-                    </span>
+                  <span>
+                    I agree to fullscreen mode, anti-AI screen monitoring, and 3-strike plagiarism rules.
                   </span>
                 </label>
               )}
@@ -304,11 +267,11 @@ export function DashboardPage() {
                 type="button"
                 disabled={mainAction.disabled || (mainAction.isStart && !ackChecked)}
                 onClick={handleMainAction}
-                className="btn-spring min-h-[48px] w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#EA4335] to-[#D92626] hover:from-[#D92626] hover:to-[#B91C1C] disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-lg shadow-red-500/25 flex items-center justify-center gap-2 cursor-pointer"
+                className="btn-spring min-h-[50px] w-full py-4 px-6 rounded-2xl bg-[#D93829] hover:bg-[#B91C1C] disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 {mainAction.isStart && <Maximize2 className="w-4 h-4 shrink-0" />}
                 <ActionIcon className="w-4 h-4 shrink-0" />
-                <span>{mainAction.isStart ? 'Launch Round 1 Quiz' : mainAction.label}</span>
+                <span>{mainAction.isStart ? 'Start Round 1 Quiz' : mainAction.label}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
             </section>
