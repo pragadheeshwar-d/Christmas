@@ -44,7 +44,7 @@ export function ProtectedQuestionCanvas({ text }: ProtectedQuestionCanvasProps) 
       const padX = containerW < 420 ? 8 : 12;
       const padY = 8;
       const maxW = Math.max(containerW - padX * 2, 160);
-      const fontSize = containerW < 420 ? 19 : 22;
+      const fontSize = containerW < 420 ? 17 : 19;
       const lineH = Math.round(fontSize * 1.48);
 
       const ctx = canvas.getContext('2d');

@@ -795,7 +795,7 @@ export function ExamPage() {
             }
           />
 
-          <div className="bg-white/95 backdrop-blur-[1px] border border-[#DADCE0] rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
+          <div className="bg-white/95 backdrop-blur-[1px] border-[1.5px] border-[#202124] shadow-[0_3px_0_#202124] rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={(e) => {
@@ -805,7 +805,7 @@ export function ExamPage() {
                 }
                 handleClearResponse();
               }}
-              className="h-12 px-5 rounded-xl border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] text-base font-semibold text-[#5F6368] inline-flex items-center gap-2 cursor-pointer"
+              className="h-11 px-5 rounded-xl border-[1.5px] border-[#202124] shadow-[0_2px_0_#202124] bg-white hover:bg-[#F8F9FA] hover:-translate-y-0.5 active:translate-y-0.5 transition-all duration-200 text-sm md:text-[15px] font-semibold text-[#202124] inline-flex items-center gap-2 cursor-pointer"
             >
               <Eraser className="w-4 h-4" />
               <span>Clear</span>
@@ -820,10 +820,10 @@ export function ExamPage() {
                 }
                 handleNextQuestion();
               }}
-              className="btn-spring h-12 px-6 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-base font-semibold inline-flex items-center gap-2 cursor-pointer"
+              className="h-11 px-5 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm md:text-[15px] font-semibold border-[1.5px] border-[#202124] shadow-[0_3px_0_#202124] hover:-translate-y-0.5 active:translate-y-0.5 transition-all duration-200 inline-flex items-center gap-2 cursor-pointer"
             >
               <span>{currentIdx < questions.length - 1 ? 'Next Question' : 'Submit Quiz'}</span>
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>

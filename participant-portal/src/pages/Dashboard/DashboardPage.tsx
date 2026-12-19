@@ -111,7 +111,7 @@ export function DashboardPage() {
     <PortalLayout>
       <div className="max-w-4xl mx-auto space-y-4">
         {/* 1. Compact Profile & Squad Card (No Pending Member Pills) */}
-        <section className="bg-white border border-[#DADCE0] rounded-2xl shadow-xs overflow-hidden">
+        <section className="bg-white border-[1.5px] border-[#202124] shadow-[0_3px_0_#202124] rounded-2xl overflow-hidden">
           <GoogleColorBar />
           <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
@@ -123,20 +123,20 @@ export function DashboardPage() {
                   </h1>
                   <QuizStatusBadge status={quizState} />
                 </div>
-                <p className="text-sm md:text-[15px] text-[#5F6368] truncate">
+                <p className="text-xs md:text-sm font-medium text-[#5F6368] truncate">
                   {participant.email} &bull; Team: <strong className="text-[#202124]">{participant.teamName}</strong>
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-2 shrink-0 flex-wrap">
-              <span className="px-2.5 py-1 rounded-full bg-blue-50 text-[#1A73E8] border border-blue-200 font-mono text-xs font-bold">
+              <span className="px-3 py-1 rounded-full bg-blue-50 text-[#1A73E8] border-[1.5px] border-[#202124] shadow-[0_2px_0_#202124] font-mono text-xs font-bold">
                 ID: {participant.teamId}
               </span>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="btn-spring px-3.5 py-1.5 rounded-full bg-[#F8F9FA] hover:bg-slate-100 border border-[#DADCE0] text-xs font-bold text-[#1A73E8] inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-[#F8F9FA] hover:bg-slate-100 border-[1.5px] border-[#202124] shadow-[0_2px_0_#202124] hover:-translate-y-0.5 active:translate-y-0.5 transition-all duration-200 text-xs md:text-sm font-semibold text-[#1A73E8] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Users className="w-3.5 h-3.5" />
                 <span>Team Status &rarr;</span>
@@ -152,26 +152,26 @@ export function DashboardPage() {
             description="The organizers have not configured an active examination yet. Please check back shortly."
           />
         ) : (
-          <section className="bg-white border border-[#DADCE0] rounded-2xl shadow-xs p-5 space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
-                <Calendar className="w-5 h-5 text-[#4285F4] shrink-0" />
+          <section className="bg-white border-[1.5px] border-[#202124] shadow-[0_3px_0_#202124] rounded-2xl p-5 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs md:text-sm">
+              <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border-[1.5px] border-[#202124]/25">
+                <Calendar className="w-4 h-4 text-[#4285F4] shrink-0" />
                 <div className="min-w-0">
-                  <span className="text-xs font-bold uppercase text-[#5F6368] block">Window</span>
+                  <span className="text-[11px] font-bold uppercase text-[#5F6368] block">Window</span>
                   <span className="font-bold text-[#202124] truncate block">Sun, Dec 20 &bull; 12 AM–11:59 PM</span>
                 </div>
               </div>
-              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
-                <Clock className="w-5 h-5 text-[#EA4335] shrink-0" />
+              <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border-[1.5px] border-[#202124]/25">
+                <Clock className="w-4 h-4 text-[#EA4335] shrink-0" />
                 <div className="min-w-0">
-                  <span className="text-xs font-bold uppercase text-[#5F6368] block">Format</span>
+                  <span className="text-[11px] font-bold uppercase text-[#5F6368] block">Format</span>
                   <span className="font-bold text-[#202124] truncate block">30 Shuffled Questions &bull; 30s</span>
                 </div>
               </div>
-              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
-                <Users className="w-5 h-5 text-[#34A853] shrink-0" />
+              <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border-[1.5px] border-[#202124]/25">
+                <Users className="w-4 h-4 text-[#34A853] shrink-0" />
                 <div className="min-w-0">
-                  <span className="text-xs font-bold uppercase text-[#5F6368] block">Scoring</span>
+                  <span className="text-[11px] font-bold uppercase text-[#5F6368] block">Scoring</span>
                   <span className="font-bold text-[#202124] truncate block">3-Member Team Average</span>
                 </div>
               </div>
@@ -182,7 +182,7 @@ export function DashboardPage() {
               {SINGLE_LINE_RULES.map((rule) => (
                 <div
                   key={rule.num}
-                  className="py-2.5 px-4 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] flex items-center gap-3 text-[15px] md:text-base leading-relaxed text-[#202124]"
+                  className="py-2.5 px-4 rounded-xl bg-[#FAF8F5] border-[1.5px] border-[#202124]/20 flex items-center gap-3 text-sm md:text-[15px] leading-normal text-[#202124]"
                 >
                   <span
                     className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${rule.bg}`}
@@ -196,7 +196,7 @@ export function DashboardPage() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
               {mainAction.isStart ? (
-                <label className="flex items-center gap-2.5 text-sm md:text-[15px] text-[#202124] font-medium cursor-pointer">
+                <label className="flex items-center gap-2.5 text-sm text-[#202124] font-medium cursor-pointer">
                   <input
                     type="checkbox"
                     checked={ackChecked}
@@ -213,7 +213,7 @@ export function DashboardPage() {
                 type="button"
                 disabled={mainAction.disabled || (mainAction.isStart && !ackChecked)}
                 onClick={handleMainAction}
-                className="btn-spring h-12 px-6 rounded-xl bg-[#EA4335] hover:bg-[#D92626] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-base shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                className="h-11 px-5 rounded-xl bg-[#EA4335] hover:bg-[#D92626] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm md:text-[15px] border-[1.5px] border-[#202124] shadow-[0_3px_0_#202124] hover:-translate-y-0.5 active:translate-y-0.5 transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
               >
                 {mainAction.isStart && <Maximize2 className="w-4 h-4 shrink-0" />}
                 <ActionIcon className="w-4 h-4 shrink-0" />

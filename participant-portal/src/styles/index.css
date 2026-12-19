@@ -17,7 +17,7 @@
   body {
     font-family: var(--font-sans);
     color: #202124;
-    background: #F8F9FA;
+    background: #FAF8F5;
     min-height: 100vh;
     overflow-x: hidden;
   }
@@ -42,14 +42,34 @@
 
 .gdg-festive-card {
   background: #FFFFFF;
-  border: 1px solid #DADCE0;
-  box-shadow: 0 1px 3px rgba(32, 33, 36, 0.08);
+  border: 1.5px solid #202124;
+  box-shadow: 0 3px 0 #202124;
 }
 
 .frost-card {
   background: #FFFFFF;
-  border: 1px solid #DADCE0;
-  box-shadow: 0 1px 3px rgba(32, 33, 36, 0.08);
+  border: 1.5px solid #202124;
+  box-shadow: 0 3px 0 #202124;
+}
+
+.gdg-tactile-pill {
+  border: 1.5px solid #202124;
+  box-shadow: 0 2px 0 #202124;
+}
+
+@keyframes gentleSwing {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.animate-gentle-swing {
+  transform-origin: top center;
+  animation: gentleSwing 4.2s ease-in-out infinite;
 }
 
 .btn-spring {

@@ -97,7 +97,7 @@ export function TeamStatusDrawer({ open, onClose }: TeamStatusDrawerProps) {
         onClick={onClose}
       />
       <aside
-        className={`fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl border-l border-[#DADCE0] z-50 flex flex-col transition-transform duration-300 ease-out ${
+        className={`fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl border-l-[1.5px] border-[#202124] z-50 flex flex-col transition-transform duration-300 ease-out ${
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
         role="dialog"
@@ -112,14 +112,14 @@ export function TeamStatusDrawer({ open, onClose }: TeamStatusDrawerProps) {
               <Users className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-base font-extrabold text-[#202124] truncate">
+              <h2 className="text-lg md:text-xl font-bold tracking-tight text-[#202124] truncate">
                 {teamResult?.teamName ?? participant.teamName}
               </h2>
               <div className="flex items-center gap-2 mt-0.5">
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-[#F8F9FA] border border-[#DADCE0] text-[#5F6368]">
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#FAF8F5] border-[1.5px] border-[#202124]/30 text-[#202124]">
                   {teamResult?.teamCode ?? participant.teamId}
                 </span>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#1A73E8] border border-blue-200">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1A73E8] border-[1.5px] border-[#202124] shadow-[0_2px_0_#202124]">
                   {submittedCount} / 3 Completed
                 </span>
               </div>
