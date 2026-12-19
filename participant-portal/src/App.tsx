@@ -25,13 +25,19 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 }
 
 function AppRoutes() {
-  const { participant } = useDemoSession();
+  const { participant, quizState } = useDemoSession();
 
   return (
     <Routes>
       <Route
         path="/login"
-        element={participant ? <Navigate to="/dashboard" replace /> : <LoginPage />}
+        element={
+          participant ? (
+            <Navigate to={quizState === 'COMPLETED' ? '/submission' : '/dashboard'} replace />
+          ) : (
+            <LoginPage />
+          )
+        }
       />
       <Route
         path="/dashboard"

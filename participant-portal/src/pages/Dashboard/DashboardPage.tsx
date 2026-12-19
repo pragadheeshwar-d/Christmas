@@ -1,10 +1,15 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
+  Calendar,
   CheckCircle2,
   Clock,
   Maximize2,
   Play,
+  ShieldCheck,
+  Trophy,
+  Users,
 } from 'lucide-react';
 import { PortalLayout } from '../../layouts/PortalLayout';
 import { useDemoSession } from '../../services/demoSession';
@@ -13,6 +18,7 @@ import { EmptyState, ErrorState, LoadingState } from '../../components/common/St
 
 export function DashboardPage() {
   const navigate = useNavigate();
+  const [ackChecked, setAckChecked] = useState(false);
   const {
     participant,
     dashboard,
@@ -132,16 +138,90 @@ export function DashboardPage() {
             <div className="grid grid-cols-1 gap-2.5">
               <Link
                 to="/results/team"
-                className="btn-spring py-2.5 px-3 rounded-xl bg-[#E0F2FE] hover:bg-sky-200/70 text-sky-900 font-bold text-xs border border-sky-200 text-center"
+                className="btn-spring min-h-[44px] flex items-center justify-center py-2.5 px-3 rounded-xl bg-[#E0F2FE] hover:bg-sky-200/70 text-sky-900 font-bold text-xs border border-sky-200 text-center"
               >
                 Team Status ({submittedCount}/3)
               </Link>
             </div>
           </section>
+
+          {/* 3-Member Squad Readiness Tracker */}
+          <section className="frost-card border border-sky-100 rounded-3xl shadow-md p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#202124]">
+                <Users className="w-4 h-4 text-[#4285F4] shrink-0" />
+                <span>3-Member Squad Readiness</span>
+              </span>
+              <span className="text-[11px] font-bold text-[#34A853]">
+                {submittedCount} / 3 Ready
+              </span>
+            </div>
+            <div className="space-y-2">
+              {teamProgress.map((m) => {
+                const statusLabel =
+                  m.submissionStatus === 'SUBMITTED'
+                    ? 'Completed'
+                    : m.quizStatus === 'IN_PROGRESS'
+                      ? 'In Progress'
+                      : 'Pending';
+                const badgeCls =
+                  m.submissionStatus === 'SUBMITTED'
+                    ? 'bg-emerald-50 text-[#34A853] border-emerald-200'
+                    : m.quizStatus === 'IN_PROGRESS'
+                      ? 'bg-amber-50 text-amber-800 border-amber-200'
+                      : 'bg-slate-100 text-slate-600 border-slate-200';
+                return (
+                  <div
+                    key={m.memberId}
+                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F8F9FA] border border-slate-200/80 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <span className="font-bold text-[#202124] truncate block">{m.fullName}</span>
+                      <span className="text-[10px] text-slate-500">
+                        {m.memberPosition === 1 ? 'Captain' : `Teammate ${m.memberPosition}`}
+                      </span>
+                    </div>
+                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border shrink-0 ${badgeCls}`}>
+                      {statusLabel}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
         </div>
 
-        {/* Right: Test Details & Arena Room */}
+        {/* Right: Event & Prize Bento + Arena Room */}
         <div className="lg:col-span-7 space-y-6">
+          {/* Event & Prize Bento Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="frost-card rounded-2xl border border-slate-200 p-4 border-t-4 border-t-[#4285F4] space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#4285F4]">
+                <Calendar className="w-3.5 h-3.5 shrink-0" />
+                <span>Round 1 Window</span>
+              </div>
+              <p className="text-xs sm:text-sm font-extrabold text-[#202124]">Sun, Dec 20</p>
+              <p className="text-[11px] text-slate-500 font-medium">12:00 AM &ndash; 11:59 PM</p>
+            </div>
+
+            <div className="frost-card rounded-2xl border border-slate-200 p-4 border-t-4 border-t-[#FBBC05] space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
+                <Clock className="w-3.5 h-3.5 shrink-0" />
+                <span>Format</span>
+              </div>
+              <p className="text-xs sm:text-sm font-extrabold text-[#202124]">Team-Average</p>
+              <p className="text-[11px] text-slate-500 font-medium">Total &divide; 3 &bull; Server Timer</p>
+            </div>
+
+            <div className="frost-card rounded-2xl border border-slate-200 p-4 border-t-4 border-t-[#34A853] space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#34A853]">
+                <Trophy className="w-3.5 h-3.5 shrink-0" />
+                <span>Prize Pool</span>
+              </div>
+              <p className="text-xs sm:text-sm font-extrabold text-[#202124]">₹2,050 Cash Pool</p>
+              <p className="text-[11px] text-slate-500 font-medium">₹1,000 | ₹600 | ₹450 + Certs</p>
+            </div>
+          </div>
           {!quiz ? (
             <EmptyState
               title="No Examination Configured"
@@ -203,16 +283,33 @@ export function DashboardPage() {
                 </ul>
               </div>
 
+              {mainAction.isStart && (
+                <label className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[#F8F9FA] border border-slate-200 cursor-pointer text-xs text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={ackChecked}
+                    onChange={(e) => setAckChecked(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 rounded accent-[#4285F4] shrink-0 cursor-pointer"
+                  />
+                  <span className="inline-flex items-start gap-1.5 leading-relaxed">
+                    <ShieldCheck className="w-4 h-4 text-[#34A853] shrink-0 mt-0.5" />
+                    <span>
+                      I agree to fullscreen mode, tab-switch monitoring, and 3-strike anti-cheat rules.
+                    </span>
+                  </span>
+                </label>
+              )}
+
               <button
                 type="button"
-                disabled={mainAction.disabled}
+                disabled={mainAction.disabled || (mainAction.isStart && !ackChecked)}
                 onClick={handleMainAction}
-                className="btn-spring w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#EA4335] to-[#D92626] hover:from-[#D92626] hover:to-[#B91C1C] disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-lg shadow-red-500/25 flex items-center justify-center gap-2 cursor-pointer"
+                className="btn-spring min-h-[48px] w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#EA4335] to-[#D92626] hover:from-[#D92626] hover:to-[#B91C1C] disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-lg shadow-red-500/25 flex items-center justify-center gap-2 cursor-pointer"
               >
-                {mainAction.isStart && <Maximize2 className="w-4 h-4" />}
-                <ActionIcon className="w-4 h-4" />
-                <span>{mainAction.label}</span>
-                <ArrowRight className="w-4 h-4" />
+                {mainAction.isStart && <Maximize2 className="w-4 h-4 shrink-0" />}
+                <ActionIcon className="w-4 h-4 shrink-0" />
+                <span>{mainAction.isStart ? 'Launch Round 1 Quiz' : mainAction.label}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
             </section>
           )}

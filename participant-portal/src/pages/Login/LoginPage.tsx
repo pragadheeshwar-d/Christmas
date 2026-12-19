@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { AlertCircle, ArrowRight, Eye, EyeOff, Info, Loader2 } from 'lucide-react';
+import { AlertCircle, ArrowRight, Eye, EyeOff, Info, Loader2, Sparkles, Star } from 'lucide-react';
 import { AuthLayout } from '../../layouts/AuthLayout';
+import { GoogleColorBar } from '../../components/common/GdgLogo';
 import { useDemoSession } from '../../services/demoSession';
 
 const loginSchema = z.object({
@@ -48,10 +49,16 @@ export function LoginPage() {
   return (
     <AuthLayout>
       <div className="frost-card border border-sky-100 rounded-3xl shadow-xl overflow-hidden">
+        <GoogleColorBar />
         <div className="bg-gradient-to-r from-[#EA4335] via-[#D92626] to-[#B91C1C] px-6 py-7 text-white relative overflow-hidden">
           <div className="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10" />
+          <Star
+            aria-hidden="true"
+            className="w-8 h-8 text-[#FBBC05] fill-[#FBBC05] opacity-90 absolute right-5 top-5 animate-pulse"
+          />
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider mb-2">
-            GDGoC KCE &bull; Round 1 Access
+            <Sparkles className="w-3.5 h-3.5 text-[#FBBC05] shrink-0" />
+            <span>TechXmas 2026 &bull; Round 1 Portal</span>
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Student Quiz Login</h1>
           <p className="text-red-100 text-xs sm:text-sm mt-1">

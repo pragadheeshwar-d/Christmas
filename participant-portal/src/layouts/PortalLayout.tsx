@@ -119,20 +119,26 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setMobileNavOpen((o) => !o)}
               aria-label="Toggle navigation menu"
-              className="md:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0"
             >
-              {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileNavOpen ? <X className="w-4 h-4 shrink-0" /> : <Menu className="w-4 h-4 shrink-0" />}
             </button>
           </div>
         </div>
 
         {mobileNavOpen && (
-          <div className="md:hidden max-w-5xl mx-auto mt-2 frost-card border border-sky-100 rounded-2xl shadow-md px-4 py-3 flex flex-col gap-1">
+          <div className="md:hidden max-w-5xl mx-auto mt-2 frost-card border border-sky-100 rounded-2xl shadow-md px-4 py-3 flex flex-col gap-1.5">
             <NavLink to="/dashboard" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
               Lobby
             </NavLink>
             <NavLink to="/results/team" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
               Team Status
+            </NavLink>
+            <NavLink to="/results/individual" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
+              Individual Result
+            </NavLink>
+            <NavLink to="/leaderboard" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
+              Leaderboard
             </NavLink>
           </div>
         )}

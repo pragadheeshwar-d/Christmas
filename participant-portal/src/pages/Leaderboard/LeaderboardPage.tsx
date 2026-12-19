@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Award, Medal, RefreshCw, Trophy } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Award, Medal, RefreshCw, Search, Trophy } from 'lucide-react';
 import { PortalLayout } from '../../layouts/PortalLayout';
 import { useDemoSession } from '../../services/demoSession';
 import { apiFetch, ApiError } from '../../services/api';
@@ -30,6 +30,7 @@ export function LeaderboardPage() {
   const [examTitle, setExamTitle] = useState<string>(quiz?.title ?? 'TechXmas 2026 Quiz');
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
 
   const loadLeaderboard = async () => {
     const examId = quiz?.id;
@@ -63,6 +64,15 @@ export function LeaderboardPage() {
 
   const top3 = rows.slice(0, 3);
   const myTeamCode = participant?.teamId?.toUpperCase();
+  const filteredRows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return rows;
+    return rows.filter(
+      (r) =>
+        r.teamName.toLowerCase().includes(q) ||
+        r.teamCode.toLowerCase().includes(q)
+    );
+  }, [rows, query]);
 
   return (
     <PortalLayout>
@@ -125,29 +135,38 @@ export function LeaderboardPage() {
             {top3.map((entry, idx) => {
               const isFirst = idx === 0;
               const isMe = myTeamCode && entry.teamCode?.toUpperCase() === myTeamCode;
+              const prize = idx === 0 ? '₹1,000' : idx === 1 ? '₹600' : '₹450';
+              const topAccent =
+                idx === 0 ? '#FBBC05' : idx === 1 ? '#4285F4' : '#34A853';
               const palette =
                 idx === 0
                   ? 'bg-gradient-to-br from-amber-50 to-white border-amber-300'
                   : idx === 1
-                    ? 'bg-gradient-to-br from-slate-50 to-white border-slate-300'
-                    : 'bg-gradient-to-br from-orange-50 to-white border-orange-200';
+                    ? 'bg-gradient-to-br from-blue-50 to-white border-blue-200'
+                    : 'bg-gradient-to-br from-emerald-50 to-white border-emerald-200';
               return (
                 <div
                   key={entry.teamCode}
                   className={`rounded-3xl border-2 p-5 shadow-sm flex flex-col justify-between gap-3 ${palette} ${
                     isMe ? 'ring-2 ring-[#4285F4]/40' : ''
                   }`}
+                  style={{ borderTopWidth: '5px', borderTopColor: topAccent }}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700">
-                      <Medal className={`w-4 h-4 ${isFirst ? 'text-amber-500' : idx === 1 ? 'text-slate-400' : 'text-orange-400'}`} />
-                      Rank #{entry.rank}
+                      <Medal className={`w-4 h-4 shrink-0 ${isFirst ? 'text-[#FBBC05]' : idx === 1 ? 'text-[#4285F4]' : 'text-[#34A853]'}`} />
+                      <span>Rank #{entry.rank}</span>
                     </span>
-                    {isMe && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#4285F4] text-white text-[10px] font-bold">
-                        YOUR TEAM
+                    <div className="flex items-center gap-1.5">
+                      <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-extrabold text-slate-800">
+                        {prize}
                       </span>
-                    )}
+                      {isMe && (
+                        <span className="px-2 py-0.5 rounded-full bg-[#4285F4] text-white text-[10px] font-bold">
+                          YOUR TEAM
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <div>
                     <div className="text-base font-extrabold text-[#202124] truncate">{entry.teamName}</div>
@@ -155,7 +174,7 @@ export function LeaderboardPage() {
                   </div>
                   <div className="pt-2 border-t border-slate-200/70 flex items-baseline justify-between">
                     <span className="text-[11px] font-semibold text-slate-500 uppercase">Team Avg</span>
-                    <span className="text-2xl font-extrabold text-[#202124] font-mono">
+                    <span className="text-2xl font-extrabold text-[#202124] font-mono tabular-nums">
                       {Number(entry.averageScore ?? entry.teamTotalScore ?? 0).toFixed(2)}
                     </span>
                   </div>
@@ -165,31 +184,49 @@ export function LeaderboardPage() {
           </div>
         )}
 
-        {/* Full Table */}
+        {/* Search + Full Table */}
         {!loading && !error && rows.length > 0 && (
           <div className="frost-card rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div className="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div className="relative flex-1 min-w-[200px] max-w-sm">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search by team name or ID..."
+                  aria-label="Search leaderboard teams"
+                  className="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-[#202124] placeholder:text-slate-400 focus:outline-none focus:border-[#4285F4]"
+                />
+              </div>
+              <span className="text-xs font-semibold text-slate-500">
+                Showing {filteredRows.length} of {rows.length} teams
+              </span>
+            </div>
+
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead className="bg-slate-50/90 text-slate-500 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200/80">
                   <tr>
-                    <th className="px-5 py-3.5">Rank</th>
-                    <th className="px-5 py-3.5">Team</th>
-                    <th className="px-5 py-3.5 text-right">Team Avg</th>
+                    <th className="px-4 sm:px-5 py-3.5">Rank</th>
+                    <th className="px-4 sm:px-5 py-3.5">Team</th>
+                    <th className="px-4 sm:px-5 py-3.5 hidden sm:table-cell">Status</th>
+                    <th className="px-4 sm:px-5 py-3.5 text-right">Team Avg</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {rows.map((entry) => {
+                  {filteredRows.map((entry) => {
                     const isMe = myTeamCode && entry.teamCode?.toUpperCase() === myTeamCode;
                     return (
                       <tr
                         key={entry.teamCode}
-                        className={isMe ? 'bg-blue-50/70 font-semibold' : 'hover:bg-slate-50/70'}
+                        className={isMe ? 'your-team-glow font-semibold' : 'hover:bg-slate-50/70'}
                       >
-                        <td className="px-5 py-3.5 font-mono font-extrabold text-slate-900">
+                        <td className="px-4 sm:px-5 py-3.5 font-mono font-extrabold text-slate-900">
                           #{entry.rank}
                         </td>
-                        <td className="px-5 py-3.5">
-                          <div className="flex items-center gap-2">
+                        <td className="px-4 sm:px-5 py-3.5">
+                          <div className="flex items-center gap-2 flex-wrap">
                             <span className="font-bold text-[#202124]">{entry.teamName}</span>
                             {isMe && (
                               <span className="px-2 py-0.5 rounded-full bg-[#4285F4] text-white text-[10px] font-bold">
@@ -199,7 +236,14 @@ export function LeaderboardPage() {
                           </div>
                           <div className="text-[11px] font-mono text-slate-500">{entry.teamCode}</div>
                         </td>
-                        <td className="px-5 py-3.5 text-right font-mono font-extrabold text-[#202124]">
+                        <td className="px-4 sm:px-5 py-3.5 hidden sm:table-cell">
+                          {entry.rank <= 10 && (
+                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#34A853] text-[10px] font-extrabold uppercase tracking-wider">
+                              QUALIFIED
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-4 sm:px-5 py-3.5 text-right font-mono font-extrabold text-[#202124] tabular-nums">
                           {Number(entry.averageScore ?? entry.teamTotalScore ?? 0).toFixed(2)}
                         </td>
                       </tr>

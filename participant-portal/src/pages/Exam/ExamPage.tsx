@@ -23,6 +23,7 @@ import { SaveStatusBadge } from '../../components/quiz/SaveStatusBadge';
 import { QuestionPalette } from '../../components/quiz/QuestionPalette';
 import { QuestionCard } from '../../components/quiz/QuestionCard';
 import { AntiCheatModal } from '../../components/quiz/AntiCheatModal';
+import { ForensicWatermark } from '../../components/quiz/ForensicWatermark';
 import { ConfirmModal } from '../../components/common/ConfirmModal';
 import {
   ErrorState,
@@ -33,6 +34,26 @@ import {
 import { fireFestiveBurst } from '../../utils/confetti';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+function seededHash(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function deterministicShuffle<T>(items: T[], seedStr: string): T[] {
+  const arr = [...items];
+  let seed = seededHash(seedStr);
+  for (let i = arr.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 export function ExamPage() {
   const navigate = useNavigate();
@@ -103,19 +124,25 @@ export function ExamPage() {
         return;
       }
 
-      const mappedQuestions: DemoQuestion[] = detail.questions.map((q, idx) => ({
-        id: q.questionId,
-        number: idx + 1,
-        section: q.section.name,
-        marks: q.marks,
-        prompt: q.prompt,
-        codeSnippet: q.codeSnippet ?? undefined,
-        options: q.options.map((o, oIdx) => ({
-          id: o.id,
-          label: OPTION_LETTERS[oIdx] ?? String(oIdx + 1),
-          text: o.label,
-        })),
-      }));
+      const seedBase = participant?.id ?? detail.attempt.id;
+      const shuffledRaw = deterministicShuffle(detail.questions, `${seedBase}:q`);
+
+      const mappedQuestions: DemoQuestion[] = shuffledRaw.map((q, idx) => {
+        const shuffledOpts = deterministicShuffle(q.options, `${seedBase}:${q.questionId}`);
+        return {
+          id: q.questionId,
+          number: idx + 1,
+          section: q.section.name,
+          marks: q.marks,
+          prompt: q.prompt,
+          codeSnippet: q.codeSnippet ?? undefined,
+          options: shuffledOpts.map((o, oIdx) => ({
+            id: o.id,
+            label: OPTION_LETTERS[oIdx] ?? String(oIdx + 1),
+            text: o.label,
+          })),
+        };
+      });
 
       const initAnswers: Record<string, string | null> = {};
       const initMarked: Record<string, boolean> = {};
@@ -311,21 +338,49 @@ export function ExamPage() {
       const ctrlOrMeta = e.ctrlKey || e.metaKey;
       if (
         e.key === 'F12' ||
+        e.key === 'PrintScreen' ||
         (ctrlOrMeta && ['c', 'v', 'x', 'u', 's', 'p'].includes(key)) ||
         (ctrlOrMeta && e.shiftKey && ['i', 'j', 'c'].includes(key))
       ) {
         e.preventDefault();
         logViolation('RESTRICTED_SHORTCUT', `Restricted shortcut (${e.key}) blocked.`);
+        return;
       }
       if ((ctrlOrMeta && key === 'r') || e.key === 'F5') {
         e.preventDefault();
         logViolation('RELOAD_ATTEMPT', 'Page reload shortcut attempted during examination.', true);
+        return;
+      }
+      // Option keyboard shortcuts: 1-4 or A-D
+      if (!ctrlOrMeta && !e.altKey) {
+        const optionIdxMap: Record<string, number> = {
+          '1': 0,
+          '2': 1,
+          '3': 2,
+          '4': 3,
+          a: 0,
+          b: 1,
+          c: 2,
+          d: 3,
+        };
+        if (key in optionIdxMap && questions[currentIdx]) {
+          const targetOpt = questions[currentIdx].options[optionIdxMap[key]];
+          if (targetOpt) {
+            setAnswers((prev) => ({ ...prev, [questions[currentIdx].id]: targetOpt.id }));
+          }
+        }
       }
     };
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
       logViolation('NAVIGATION_ATTEMPT', 'Attempted to leave or reload the examination page.');
       e.preventDefault();
       e.returnValue = '';
+    };
+    // Back-navigation lock
+    window.history.pushState(null, '', window.location.href);
+    const onPopState = () => {
+      window.history.pushState(null, '', window.location.href);
+      logViolation('NAVIGATION_ATTEMPT', 'Browser back navigation is disabled during the exam.', true);
     };
 
     document.addEventListener('fullscreenchange', onFullscreenChange);
@@ -337,6 +392,7 @@ export function ExamPage() {
     document.addEventListener('contextmenu', onContextMenu);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('beforeunload', onBeforeUnload);
+    window.addEventListener('popstate', onPopState);
 
     return () => {
       document.removeEventListener('fullscreenchange', onFullscreenChange);
@@ -348,8 +404,9 @@ export function ExamPage() {
       document.removeEventListener('contextmenu', onContextMenu);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('beforeunload', onBeforeUnload);
+      window.removeEventListener('popstate', onPopState);
     };
-  }, [logViolation]);
+  }, [logViolation, questions, currentIdx]);
 
   const getPaletteState = useCallback(
     (questionId: string): QuestionPaletteState => {
@@ -545,7 +602,18 @@ export function ExamPage() {
         });
       }}
       timerNode={
-        <CountdownTimer remainingSeconds={remainingSeconds} totalSeconds={totalSeconds} />
+        <div className="flex items-center gap-2">
+          <span
+            className={`px-2.5 py-1 rounded-xl border text-[11px] font-mono font-extrabold tabular-nums ${
+              fullscreenExits + otherViolations >= 2
+                ? 'bg-red-50 border-[#EA4335] text-[#EA4335]'
+                : 'bg-[#F8F9FA] border-slate-200 text-slate-700'
+            }`}
+          >
+            {Math.min(3, fullscreenExits + otherViolations)} / 3 Warnings
+          </span>
+          <CountdownTimer remainingSeconds={remainingSeconds} totalSeconds={totalSeconds} />
+        </div>
       }
       footerNode={
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -594,6 +662,20 @@ export function ExamPage() {
         </div>
       }
     >
+      {/* Forensic Anti-Screenshot Watermark */}
+      <ForensicWatermark email={participant.email} teamId={participant.teamId} />
+
+      {/* Exam Progress Bar */}
+      <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+        <div
+          className="h-full transition-all duration-300"
+          style={{
+            width: `${Math.round(((currentIdx + 1) / Math.max(1, questions.length)) * 100)}%`,
+            background: 'linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853)',
+          }}
+        />
+      </div>
+
       {/* Mobile Palette Toggle */}
       <div className="lg:hidden flex items-center justify-between gap-2">
         <button
@@ -617,7 +699,11 @@ export function ExamPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div
+        className={`grid grid-cols-1 lg:grid-cols-12 gap-6 items-start transition duration-200 ${
+          !isFullscreen ? 'blur-md pointer-events-none select-none' : ''
+        }`}
+      >
         <div className="lg:col-span-8 space-y-4">
           <QuestionCard
             question={currentQuestion}
