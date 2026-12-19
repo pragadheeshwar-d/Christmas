@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-google-blue: #4285f4;
+  --color-google-red: #ea4335;
+  --color-google-yellow: #fbbc05;
+  --color-google-green: #34a853;
+  --color-charcoal: #202124;
+  --color-christmas-red: #ea4335;
+  --color-evergreen: #34a853;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: #202124;
+    background: linear-gradient(155deg, #ffffff 0%, #f8f9fa 45%, #e0f2fe 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.exam-no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+.frost-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.btn-spring {
+  transition:
+    transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+.btn-spring:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+.btn-spring:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@keyframes slideInHorizontal {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-slide-x {
+  animation: slideInHorizontal 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes urgentPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.45);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 10px rgba(234, 67, 53, 0);
+  }
+}
+.pulse-urgent {
+  animation: urgentPulse 0.9s infinite;
+}
+
+.your-team-glow {
+  background: linear-gradient(
+    90deg,
+    rgba(66, 133, 244, 0.08),
+    rgba(234, 67, 53, 0.06),
+    rgba(251, 188, 5, 0.08),
+    rgba(52, 168, 83, 0.08)
+  );
+  border: 2px solid #4285f4;
+  box-shadow: 0 6px 24px -6px rgba(66, 133, 244, 0.25);
+}

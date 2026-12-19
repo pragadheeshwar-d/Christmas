@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDGoC x Christmas • TechXmas 2026 — Round 1 Quiz Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti for Celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            google: {
+              blue: '#4285F4',
+              red: '#EA4335',
+              yellow: '#FBBC05',
+              green: '#34A853',
+            },
+            charcoal: '#202124',
+            surface: '#F8F9FA',
+            frost: '#E0F2FE',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #202124;
+      background: linear-gradient(155deg, #FFFFFF 0%, #F8F9FA 45%, #E0F2FE 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .quiz-locked {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    .frost-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    @keyframes slideInHorizontal {
+      from {
+        opacity: 0;
+        transform: translateX(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .animate-slide-x {
+      animation: slideInHorizontal 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .btn-spring {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-spring:hover {
+      transform: translateY(-1.5px);
+    }
+    .btn-spring:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes urgentPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.45); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(234, 67, 53, 0); }
+    }
+    .pulse-urgent {
+      animation: urgentPulse 0.9s infinite;
+    }
+
+    .your-team-glow {
+      background: linear-gradient(90deg, rgba(66,133,244,0.08), rgba(234,67,53,0.06), rgba(251,188,5,0.08), rgba(52,168,83,0.08));
+      border: 2px solid #4285F4;
+      box-shadow: 0 6px 24px -6px rgba(66, 133, 244, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col">
+
+  <!-- Full-Page Continuous Snowfall Canvas -->
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Bold Google 4-Color Top Accent Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1.5 z-50 flex">
+    <div class="flex-1 bg-[#4285F4]"></div>
+    <div class="flex-1 bg-[#EA4335]"></div>
+    <div class="flex-1 bg-[#FBBC05]"></div>
+    <div class="flex-1 bg-[#34A853]"></div>
+  </div>
+
+  <!-- Top Sticky Navbar -->
+  <header class="sticky top-1.5 z-40 px-4 sm:px-6 lg:px-8 pt-3">
+    <nav class="max-w-5xl mx-auto frost-card border border-sky-100 rounded-2xl shadow-sm px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-transparent border border-slate-200/80 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 128 128" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="GDG Logo">
+            <path d="M53.5 41.5L27.5 56.5C23.5 58.8 23.5 64.5 27.5 66.8L53.5 81.8" stroke="#EA4335" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M27.5 64L53.5 81.8" stroke="#4285F4" stroke-width="11" stroke-linecap="round" />
+            <path d="M74.5 41.5L100.5 56.5C104.5 58.8 104.5 64.5 100.5 66.8L74.5 81.8" stroke="#34A853" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M100.5 64L74.5 81.8" stroke="#FBBC05" stroke-width="11" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-sm sm:text-base font-extrabold tracking-tight text-[#202124]">
+              GDGoC <span class="text-[#EA4335]">x Christmas</span>
+            </span>
+            <span class="hidden sm:inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-sky-800 border border-sky-200">
+              TechXmas 2026
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium">Round 1 Online Quiz Portal</p>
+        </div>
+      </div>
+
+      <div id="navLoggedInControls" class="hidden flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button type="button" data-nav="lobby" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+          Lobby
+        </button>
+        <button type="button" data-nav="team" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+          Team Status
+        </button>
+        <button type="button" data-nav="leaderboard" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+          Leaderboard
+        </button>
+        <button type="button" id="navLogoutBtn" class="ml-1 px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#EA4335] border border-red-200 text-xs font-bold transition cursor-pointer">
+          Logout
+        </button>
+      </div>
+
+      <div id="navQuizLockBadge" class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-200 text-[#EA4335] text-xs font-bold">
+        <span class="w-2 h-2 rounded-full bg-[#EA4335] animate-ping"></span>
+        <span>Quiz In Progress • Locked</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- VIEW 1: STUDENT LOGIN SCREEN -->
+    <section id="viewLogin" class="animate-slide-x max-w-lg mx-auto">
+      <div class="frost-card border border-sky-100 rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-[#EA4335] via-[#D92626] to-[#B91C1C] px-6 py-7 text-white relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10"></div>
+          <div class="absolute right-8 bottom-2 text-3xl opacity-25 select-none">❄️✨</div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider mb-2">
+            🎄 GDGoC KCE • Round 1 Access
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Student Quiz Login</h1>
+          <p class="text-red-100 text-xs sm:text-sm mt-1">
+            Each team member logs in individually. Your 3 scores average into your Team Rank.
+          </p>
+        </div>
+
+        <form id="loginForm" class="p-6 sm:p-7 space-y-4" novalidate>
+          <div>
+            <label for="loginEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Email Address <span class="text-[#EA4335]">*</span>
+            </label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="arjun@kce.ac.in"
+              autocomplete="email"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm font-medium text-[#202124] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4285F4]/35 focus:border-[#4285F4] transition"
+            />
+          </div>
+
+          <div>
+            <label for="loginTeamId" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Password (Your Team ID) <span class="text-[#EA4335]">*</span>
+            </label>
+            <input
+              type="text"
+              id="loginTeamId"
+              placeholder="CTQ-XMAS26"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white font-mono text-sm font-bold uppercase text-[#202124] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4285F4]/35 focus:border-[#4285F4] transition"
+            />
+            <p class="text-[11px] text-slate-500 mt-1">Use your registered Team ID (e.g., <span class="font-mono font-semibold text-slate-700">CTQ-XMAS26</span>) as your password.</p>
+          </div>
+
+          <div id="loginError" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-2.5 text-xs font-semibold text-[#EA4335]"></div>
+
+          <button
+            type="submit"
+            class="btn-spring w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#4285F4] to-[#2563EB] hover:from-[#2563EB] hover:to-[#1D4ED8] text-white font-bold text-sm shadow-md shadow-blue-500/25 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Enter Quiz Lobby</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+
+          <div class="pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                ⚡ Quick Fill — Demo Team: SnowCoders (CTQ-XMAS26)
+              </span>
+            </div>
+            <div id="demoQuickFillContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PRE-TEST LOBBY -->
+    <section id="viewLobby" class="hidden animate-slide-x space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 frost-card border border-sky-100 rounded-3xl shadow-md p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4285F4] bg-blue-50 px-3 py-1 rounded-full">
+                Participant Profile
+              </span>
+              <span id="lobbyPersonalStatusBadge" class="text-[11px] font-bold px-3 py-1 rounded-full">
+                Not Attempted
+              </span>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="lobbyMemberName" class="text-2xl font-extrabold text-[#202124]">Arjun K</h2>
+                <span id="lobbyMemberRole" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                  CAPTAIN
+                </span>
+              </div>
+              <p id="lobbyMemberEmail" class="text-xs sm:text-sm text-slate-500 mt-0.5">arjun@kce.ac.in</p>
+            </div>
+
+            <div class="rounded-2xl bg-[#F8F9FA] border border-slate-200/80 p-4 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-500 font-medium">Team Name</span>
+                <span id="lobbyTeamName" class="font-extrabold text-[#202124]">SnowCoders</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-500 font-medium">Team ID</span>
+                <span id="lobbyTeamId" class="font-mono font-bold text-[#4285F4] bg-blue-50 px-2 py-0.5 rounded-md">CTQ-XMAS26</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-500 font-medium">Team Progress</span>
+                <span id="lobbyTeamProgressText" class="font-bold text-slate-700">0 / 3 Completed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-2">
+            <button type="button" id="lobbyToTeamBtn" class="btn-spring py-2.5 px-3 rounded-xl bg-[#E0F2FE] hover:bg-sky-200/70 text-sky-900 font-bold text-xs border border-sky-200 cursor-pointer">
+              Team Status (<span id="lobbyTeamBtnCount">0/3</span>)
+            </button>
+            <button type="button" id="lobbyToLeaderboardBtn" class="btn-spring py-2.5 px-3 rounded-xl bg-[#F8F9FA] hover:bg-slate-200/70 text-slate-800 font-bold text-xs border border-slate-200 cursor-pointer">
+              🏆 Leaderboard
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 frost-card border border-sky-100 rounded-3xl shadow-md p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-lg font-extrabold text-[#202124]">Test Details &amp; Arena Room</h3>
+              <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#34A853] border border-emerald-200">
+                Room #GDG-2026
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-[#F8F9FA] border border-slate-200/80 p-3.5">
+                <p class="text-[11px] font-bold uppercase text-slate-400">Arena / Room</p>
+                <p class="text-sm font-bold text-[#202124] mt-0.5">North Pole Tech Arena</p>
+              </div>
+              <div class="rounded-2xl bg-[#F8F9FA] border border-slate-200/80 p-3.5">
+                <p class="text-[11px] font-bold uppercase text-slate-400">Format &amp; Timer</p>
+                <p class="text-sm font-bold text-[#202124] mt-0.5">5 Questions • <span class="text-[#EA4335]">30s / Q</span></p>
+              </div>
+            </div>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 bg-[#E0F2FE]/55 border border-sky-200/70 rounded-2xl p-4">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-[#4285F4] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span><strong>Strict 30-Second Timer:</strong> Each question auto-advances at 0s. Going back is disabled.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-[#34A853] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span><strong>Team Average Scoring:</strong> <span class="font-mono text-xs">(M1 + M2 + M3) ÷ 3</span>. Your team unlocks on the Leaderboard <strong>only after all 3 members finish</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-[#EA4335] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span><strong>Anti-AI Shield:</strong> Questions render on a protected canvas. Tab-switching, window blur, right-click, or copy/paste triggers a strike (<strong>3 strikes = auto-submit</strong>).</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            id="lobbyPrimaryActionBtn"
+            class="btn-spring w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#EA4335] to-[#D92626] hover:from-[#D92626] hover:to-[#B91C1C] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-red-500/25 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span id="lobbyPrimaryActionText">Start Quiz Now →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ANIMATED 30-SECOND-PER-QUESTION QUIZ SCREEN -->
+    <section id="viewQuiz" class="hidden animate-slide-x max-w-3xl mx-auto">
+      <div id="quizViolationBanner" class="hidden mb-4 rounded-2xl bg-red-50 border-2 border-[#EA4335] px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🚨</span>
+          <div>
+            <p class="text-xs font-extrabold text-[#EA4335] uppercase">Anti-AI Shield Alert</p>
+            <p id="quizViolationMsg" class="text-xs font-medium text-red-900">Focus loss or restricted shortcut detected.</p>
+          </div>
+        </div>
+        <span id="quizViolationCountBadge" class="shrink-0 px-3 py-1 rounded-full bg-[#EA4335] text-white font-mono text-xs font-bold">
+          Violations: 1 / 3
+        </span>
+      </div>
+
+      <div class="frost-card border border-sky-100 rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-[#F8F9FA] border-b border-slate-200/80 px-5 sm:px-7 py-4">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span id="quizQuestionBadge" class="px-3 py-1 rounded-full bg-[#4285F4] text-white text-xs font-extrabold">
+                Question 1 of 5
+              </span>
+              <span id="quizStrikesPill" class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#34A853] text-xs font-bold">
+                Violations: 0 / 3
+              </span>
+            </div>
+
+            <div id="circularTimerWrap" class="relative w-12 h-12 flex items-center justify-center rounded-full bg-white shadow-xs border border-slate-200">
+              <svg class="w-12 h-12 -rotate-90" viewBox="0 0 44 44">
+                <circle cx="22" cy="22" r="18" fill="none" stroke="#E2E8F0" stroke-width="4" />
+                <circle id="timerRingCircle" cx="22" cy="22" r="18" fill="none" stroke="#4285F4" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" style="transition: stroke-dashoffset 1s linear, stroke 0.3s ease;" />
+              </svg>
+              <span id="timerSecondsText" class="absolute font-mono text-xs font-extrabold text-[#202124]">30s</span>
+            </div>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+            <div id="timerLinearBar" class="h-full bg-gradient-to-r from-[#4285F4] via-[#34A853] to-[#FBBC05] transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <div id="quizSlideContainer" class="p-5 sm:p-7 space-y-5">
+          <div class="rounded-2xl bg-[#E0F2FE]/60 border border-sky-200 p-3 sm:p-4">
+            <div class="flex items-center justify-between mb-2 px-1">
+              <span id="quizCategoryLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800">
+                🔒 Protected Question Canvas
+              </span>
+              <span class="text-[11px] font-medium text-slate-500">20 pts • No Going Back</span>
+            </div>
+            <div id="questionCanvasWrap" class="w-full">
+              <canvas id="questionCanvas" class="w-full block rounded-xl"></canvas>
+            </div>
+          </div>
+
+          <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+            <span class="text-xs text-slate-500">Auto-advances when timer hits <strong class="font-mono text-slate-700">0s</strong></span>
+            <button
+              type="button"
+              id="quizNextBtn"
+              class="btn-spring px-6 py-3 rounded-xl bg-gradient-to-r from-[#EA4335] to-[#D92626] text-white font-bold text-sm shadow-md shadow-red-500/20 cursor-pointer"
+            >
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: INDIVIDUAL RESULT SCREEN -->
+    <section id="viewResult" class="hidden animate-slide-x max-w-2xl mx-auto">
+      <div class="frost-card border border-sky-100 rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-[#202124] via-slate-800 to-[#202124] px-6 py-7 text-white text-center relative">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold uppercase tracking-wider mb-2">
+            🎉 Quiz Attempt Recorded
+          </span>
+          <h2 id="resultMemberHeading" class="text-2xl sm:text-3xl font-extrabold">Great Job, Arjun K!</h2>
+          <p id="resultTeamSubtext" class="text-slate-300 text-xs sm:text-sm mt-1">Team SnowCoders • CTQ-XMAS26</p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="rounded-2xl bg-[#E0F2FE]/60 border border-sky-200 p-4 text-center">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-sky-800">Individual Score</p>
+              <p id="resScoreBig" class="text-3xl font-extrabold font-mono text-[#202124] mt-1">80 / 100</p>
+              <p id="resCorrectCount" class="text-xs font-semibold text-slate-600 mt-0.5">4 / 5 Correct</p>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[#34A853]">Accuracy</p>
+              <p id="resAccuracy" class="text-3xl font-extrabold font-mono text-[#202124] mt-1">80%</p>
+              <p id="resViolationsNote" class="text-xs font-semibold text-slate-600 mt-0.5">0 Violations</p>
+            </div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-center">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Time Taken</p>
+              <p id="resTimeTaken" class="text-3xl font-extrabold font-mono text-[#202124] mt-1">42.5s</p>
+              <p class="text-xs font-semibold text-slate-600 mt-0.5">Tie-breaker metric</p>
+            </div>
+          </div>
+
+          <div id="resTeamProgressBanner" class="rounded-2xl p-4 sm:p-5 border text-sm font-medium leading-relaxed"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" id="resToTeamBtn" class="btn-spring py-3.5 px-5 rounded-xl bg-[#4285F4] hover:bg-blue-600 text-white font-bold text-sm shadow-md shadow-blue-500/20 cursor-pointer">
+              Check Your Team Status
+            </button>
+            <button type="button" id="resToLeaderboardBtn" class="btn-spring py-3.5 px-5 rounded-xl bg-[#34A853] hover:bg-emerald-600 text-white font-bold text-sm shadow-md shadow-emerald-500/20 cursor-pointer">
+              🏆 View Leaderboard
+            </button>
+          </div>
+
+          <button type="button" id="resSwitchMemberBtn" class="btn-spring w-full py-3 px-4 rounded-xl bg-[#F8F9FA] hover:bg-slate-200/70 text-slate-700 border border-slate-200 font-bold text-xs cursor-pointer">
+            Switch Teammate / Log Out
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: YOUR TEAM STATUS DASHBOARD -->
+    <section id="viewTeam" class="hidden animate-slide-x space-y-6">
+      <div class="frost-card border border-sky-100 rounded-3xl shadow-xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4285F4]">Your Team Status</span>
+            <h2 id="teamDashName" class="text-2xl sm:text-3xl font-extrabold text-[#202124]">SnowCoders</h2>
+            <p class="text-xs font-mono font-bold text-slate-500 mt-0.5">Team ID: <span id="teamDashId" class="text-[#202124]">CTQ-XMAS26</span></p>
+          </div>
+          <div class="sm:text-right">
+            <span id="teamDashFraction" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#E0F2FE] text-sky-900 font-extrabold text-xs border border-sky-200">
+              0 / 3 Completed
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div id="teamStep1" class="h-2.5 rounded-full bg-slate-200 transition-colors duration-300"></div>
+          <div id="teamStep2" class="h-2.5 rounded-full bg-slate-200 transition-colors duration-300"></div>
+          <div id="teamStep3" class="h-2.5 rounded-full bg-slate-200 transition-colors duration-300"></div>
+        </div>
+
+        <div id="teamMembersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+        <div id="teamAverageBox" class="rounded-2xl border-2 p-5 sm:p-6 transition-all"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: LIVE LEADERBOARD -->
+    <section id="viewLeaderboard" class="hidden animate-slide-x space-y-5">
+      <div id="leaderboardPendingBanner" class="hidden frost-card rounded-2xl border-2 border-[#FBBC05] bg-amber-50/90 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-start gap-3">
+          <span class="text-xl">⏳</span>
+          <p id="leaderboardPendingText" class="text-xs sm:text-sm font-semibold text-amber-950">
+            Your team is currently 1/3 completed. Complete all 3 attempts to unlock your Team Average rank on this Leaderboard!
+          </p>
+        </div>
+        <button type="button" id="lbGoTeamBtn" class="shrink-0 btn-spring px-4 py-2 rounded-xl bg-[#FBBC05] hover:bg-amber-400 text-[#202124] font-extrabold text-xs cursor-pointer">
+          View Team Status →
+        </button>
+      </div>
+
+      <div class="frost-card border border-sky-100 rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-[#4285F4] via-[#2563EB] to-[#1D4ED8] px-6 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-white/15 px-3 py-0.5 rounded-full mb-1.5">
+              🏆 Live Standings • Team Average Only
+            </span>
+            <h2 class="text-2xl font-extrabold tracking-tight">TechXmas 2026 Leaderboard</h2>
+            <p class="text-blue-100 text-xs mt-0.5">Ranked by Team Average Score (3/3 completed), tie-broken by fastest average time.</p>
+          </div>
+          <div class="text-xs font-mono bg-white/15 px-3.5 py-2 rounded-xl border border-white/20">
+            Qualifying Teams: <strong id="lbTeamCount">4</strong>
+          </div>
+        </div>
+
+        <div id="leaderboardList" class="p-4 sm:p-6 space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 py-5 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200/70 pt-4">
+      <p>GDGoC KCE x Christmas • TechXmas 2026 Round 1 Portal • Support: <span class="font-semibold text-slate-700">gdgoc@kce.ac.in</span></p>
+      <div class="flex items-center gap-2">
+        <button type="button" id="resetDemoBtn" class="px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 text-slate-600 hover:text-[#EA4335] border border-slate-200 font-semibold transition cursor-pointer">
+          Reset Demo Data
+        </button>
+        <span id="resetConfirmWrap" class="hidden items-center gap-1.5">
+          <span class="text-[#EA4335] font-bold">Reset all scores?</span>
+          <button type="button" id="confirmResetYesBtn" class="px-2.5 py-1 rounded-md bg-[#EA4335] text-white font-bold cursor-pointer">Yes</button>
+          <button type="button" id="confirmResetNoBtn" class="px-2.5 py-1 rounded-md bg-slate-200 text-slate-700 font-bold cursor-pointer">Cancel</button>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'techxmas_2026_portal_v1';
+      const SECONDS_PER_QUESTION = 30;
+      const MAX_VIOLATIONS = 3;
+      const POINTS_PER_QUESTION = 20;
+
+      const QUESTION_BANK = [
+        {
+          id: 'q1',
+          category: 'APIs & HTTP Status',
+          question: "Santa's sleigh navigation API returns HTTP status 429 on Christmas Eve. What happened?",
+          options: [
+            'Too Many Requests (Rate Limited)',
+            'Sleigh Payload Too Large',
+            'Unauthorized Elf Token',
+            'North Pole Gateway Timeout'
+          ],
+          correctIndex: 0
+        },
+        {
+          id: 'q2',
+          category: 'Git & Version Control',
+          question: "In Git, which command safely creates and switches to a new branch named 'save-christmas'?",
+          options: [
+            'git branch save-christmas',
+            'git checkout -b save-christmas',
+            'git merge -n save-christmas',
+            'git init save-christmas'
+          ],
+          correctIndex: 1
+        },
+        {
+          id: 'q3',
+          category: 'Algorithms & Complexity',
+          question: "An elf sorts 1,024 gift boxes using Binary Search. What is the maximum number of comparisons needed in the worst case?",
+          options: ['8', '10', '12', '32'],
+          correctIndex: 1
+        },
+        {
+          id: 'q4',
+          category: 'Google Web Technologies',
+          question: "Which Google Cloud / Web technology lets a web app work offline even in a North Pole snowstorm?",
+          options: [
+            'WebSockets',
+            'Service Workers (PWA)',
+            'CORS Preflight',
+            'GraphQL Subscriptions'
+          ],
+          correctIndex: 1
+        },
+        {
+          id: 'q5',
+          category: 'JavaScript Output Tracing',
+          question: "What is the output of [1, 2, 3].map(x => x * 2).filter(x => x > 3) in JavaScript?",
+          options: ['[2, 4, 6]', '[4, 6]', '[6]', '[3, 6]'],
+          correctIndex: 1
+        }
+      ];
+
+      function createInitialDatabase() {
+        return {
+          teams: {
+            'CTQ-XMAS26': {
+              teamId: 'CTQ-XMAS26',
+              teamName: 'SnowCoders',
+              members: [
+                { name: 'Arjun K', role: 'CAPTAIN', email: 'arjun@kce.ac.in', completed: false, score: null, correctCount: null, timeTaken: null, violations: 0 },
+                { name: 'Priya S', role: 'TEAMMATE', email: 'priya@kce.ac.in', completed: false, score: null, correctCount: null, timeTaken: null, violations: 0 },
+                { name: 'Karthik R', role: 'TEAMMATE', email: 'karthik@kce.ac.in', completed: false, score: null, correctCount: null, timeTaken: null, violations: 0 }
+              ]
+            }
+          },
+          competingTeams: [
+            { teamId: 'CTQ-FB2026', teamName: 'FrostByte Trio', avgScore: 86.7, avgTime: 54.2 },
+            { teamId: 'CTQ-JD2026', teamName: 'Jingle Devs', avgScore: 73.3, avgTime: 62.8 },
+            { teamId: 'CTQ-SS2026', teamName: "Santa's Stack", avgScore: 66.7, avgTime: 58.5 },
+            { teamId: 'CTQ-NP2026', teamName: 'NorthPole.js', avgScore: 60.0, avgTime: 71.0 }
+          ]
+        };
+      }
+
+      let db = loadDatabase();
+      let session = { teamId: null, email: null, currentView: 'login' };
+      let quiz = {
+        active: false,
+        questions: [],
+        currentIndex: 0,
+        selectedOption: null,
+        correctCount: 0,
+        timeLeft: SECONDS_PER_QUESTION,
+        timerInterval: null,
+        startTimestamp: 0,
+        violations: 0,
+        lastViolationAt: 0
+      };
+
+      function loadDatabase() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.teams && parsed.competingTeams) return parsed;
+          }
+        } catch (_) {}
+        const fresh = createInitialDatabase();
+        saveDatabase(fresh);
+        return fresh;
+      }
+
+      function saveDatabase(data = db) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (_) {}
+      }
+
+      function getCurrentTeam() {
+        return session.teamId ? db.teams[session.teamId] : null;
+      }
+
+      function getCurrentMember() {
+        const team = getCurrentTeam();
+        if (!team || !session.email) return null;
+        return team.members.find(m => m.email.toLowerCase() === session.email.toLowerCase()) || null;
+      }
+
+      function getTeamStats(team) {
+        const completedMembers = team.members.filter(m => m.completed);
+        const completedCount = completedMembers.length;
+        const allDone = completedCount === 3;
+        let avgScore = null;
+        let avgTime = null;
+        if (allDone) {
+          const sumScore = completedMembers.reduce((acc, m) => acc + (m.score || 0), 0);
+          const sumTime = completedMembers.reduce((acc, m) => acc + (m.timeTaken || 0), 0);
+          avgScore = Number((sumScore / 3).toFixed(1));
+          avgTime = Number((sumTime / 3).toFixed(1));
+        }
+        return { completedCount, allDone, avgScore, avgTime };
+      }
+
+      function getSortedLeaderboard() {
+        const entries = db.competingTeams.map(t => ({ ...t, isUserTeam: false }));
+        Object.values(db.teams).forEach(team => {
+          const stats = getTeamStats(team);
+          if (stats.allDone) {
+            entries.push({
+              teamId: team.teamId,
+              teamName: team.teamName,
+              avgScore: stats.avgScore,
+              avgTime: stats.avgTime,
+              isUserTeam: team.teamId === session.teamId
+            });
+          }
+        });
+        entries.sort((a, b) => {
+          if (b.avgScore !== a.avgScore) return b.avgScore - a.avgScore;
+          return a.avgTime - b.avgTime;
+        });
+
+        let currentRank = 1;
+        return entries.map((entry, idx) => {
+          if (idx > 0 && entry.avgScore < entries[idx - 1].avgScore) {
+            currentRank = idx + 1;
+          }
+          return { ...entry, rank: currentRank };
+        });
+      }
+
+      const views = {
+        login: document.getElementById('viewLogin'),
+        lobby: document.getElementById('viewLobby'),
+        quiz: document.getElementById('viewQuiz'),
+        result: document.getElementById('viewResult'),
+        team: document.getElementById('viewTeam'),
+        leaderboard: document.getElementById('viewLeaderboard')
+      };
+
+      const el = {
+        navLoggedInControls: document.getElementById('navLoggedInControls'),
+        navQuizLockBadge: document.getElementById('navQuizLockBadge'),
+        navLogoutBtn: document.getElementById('navLogoutBtn'),
+        loginForm: document.getElementById('loginForm'),
+        loginEmail: document.getElementById('loginEmail'),
+        loginTeamId: document.getElementById('loginTeamId'),
+        loginError: document.getElementById('loginError'),
+        demoQuickFillContainer: document.getElementById('demoQuickFillContainer'),
+        lobbyPersonalStatusBadge: document.getElementById('lobbyPersonalStatusBadge'),
+        lobbyMemberName: document.getElementById('lobbyMemberName'),
+        lobbyMemberRole: document.getElementById('lobbyMemberRole'),
+        lobbyMemberEmail: document.getElementById('lobbyMemberEmail'),
+        lobbyTeamName: document.getElementById('lobbyTeamName'),
+        lobbyTeamId: document.getElementById('lobbyTeamId'),
+        lobbyTeamProgressText: document.getElementById('lobbyTeamProgressText'),
+        lobbyTeamBtnCount: document.getElementById('lobbyTeamBtnCount'),
+        lobbyToTeamBtn: document.getElementById('lobbyToTeamBtn'),
+        lobbyToLeaderboardBtn: document.getElementById('lobbyToLeaderboardBtn'),
+        lobbyPrimaryActionBtn: document.getElementById('lobbyPrimaryActionBtn'),
+        lobbyPrimaryActionText: document.getElementById('lobbyPrimaryActionText'),
+        quizViolationBanner: document.getElementById('quizViolationBanner'),
+        quizViolationMsg: document.getElementById('quizViolationMsg'),
+        quizViolationCountBadge: document.getElementById('quizViolationCountBadge'),
+        quizQuestionBadge: document.getElementById('quizQuestionBadge'),
+        quizStrikesPill: document.getElementById('quizStrikesPill'),
+        circularTimerWrap: document.getElementById('circularTimerWrap'),
+        timerRingCircle: document.getElementById('timerRingCircle'),
+        timerSecondsText: document.getElementById('timerSecondsText'),
+        timerLinearBar: document.getElementById('timerLinearBar'),
+        quizSlideContainer: document.getElementById('quizSlideContainer'),
+        quizCategoryLabel: document.getElementById('quizCategoryLabel'),
+        questionCanvasWrap: document.getElementById('questionCanvasWrap'),
+        questionCanvas: document.getElementById('questionCanvas'),
+        quizOptionsGrid: document.getElementById('quizOptionsGrid'),
+        quizNextBtn: document.getElementById('quizNextBtn'),
+        resultMemberHeading: document.getElementById('resultMemberHeading'),
+        resultTeamSubtext: document.getElementById('resultTeamSubtext'),
+        resScoreBig: document.getElementById('resScoreBig'),
+        resCorrectCount: document.getElementById('resCorrectCount'),
+        resAccuracy: document.getElementById('resAccuracy'),
+        resViolationsNote: document.getElementById('resViolationsNote'),
+        resTimeTaken: document.getElementById('resTimeTaken'),
+        resTeamProgressBanner: document.getElementById('resTeamProgressBanner'),
+        resToTeamBtn: document.getElementById('resToTeamBtn'),
+        resToLeaderboardBtn: document.getElementById('resToLeaderboardBtn'),
+        resSwitchMemberBtn: document.getElementById('resSwitchMemberBtn'),
+        teamDashName: document.getElementById('teamDashName'),
+        teamDashId: document.getElementById('teamDashId'),
+        teamDashFraction: document.getElementById('teamDashFraction'),
+        teamStep1: document.getElementById('teamStep1'),
+        teamStep2: document.getElementById('teamStep2'),
+        teamStep3: document.getElementById('teamStep3'),
+        teamMembersGrid: document.getElementById('teamMembersGrid'),
+        teamAverageBox: document.getElementById('teamAverageBox'),
+        leaderboardPendingBanner: document.getElementById('leaderboardPendingBanner'),
+        leaderboardPendingText: document.getElementById('leaderboardPendingText'),
+        lbGoTeamBtn: document.getElementById('lbGoTeamBtn'),
+        lbTeamCount: document.getElementById('lbTeamCount'),
+        leaderboardList: document.getElementById('leaderboardList'),
+        resetDemoBtn: document.getElementById('resetDemoBtn'),
+        resetConfirmWrap: document.getElementById('resetConfirmWrap'),
+        confirmResetYesBtn: document.getElementById('confirmResetYesBtn'),
+        confirmResetNoBtn: document.getElementById('confirmResetNoBtn')
+      };
+
+      function showView(viewName) {
+        session.currentView = viewName;
+        Object.keys(views).forEach(k => {
+          if (k === viewName) {
+            views[k].classList.remove('hidden');
+            views[k].classList.remove('animate-slide-x');
+            void views[k].offsetWidth;
+            views[k].classList.add('animate-slide-x');
+          } else {
+            views[k].classList.add('hidden');
+          }
+        });
+
+        if (viewName === 'login') {
+          el.navLoggedInControls.classList.add('hidden');
+          el.navQuizLockBadge.classList.add('hidden');
+          el.navQuizLockBadge.classList.remove('flex');
+          renderDemoQuickFill();
+        } else if (viewName === 'quiz') {
+          el.navLoggedInControls.classList.add('hidden');
+          el.navQuizLockBadge.classList.remove('hidden');
+          el.navQuizLockBadge.classList.add('flex');
+        } else {
+          el.navLoggedInControls.classList.remove('hidden');
+          el.navQuizLockBadge.classList.add('hidden');
+          el.navQuizLockBadge.classList.remove('flex');
+          updateActiveNavPill(viewName);
+        }
+
+        if (viewName === 'lobby') renderLobby();
+        if (viewName === 'result') renderResult();
+        if (viewName === 'team') renderTeamDashboard();
+        if (viewName === 'leaderboard') renderLeaderboard();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateActiveNavPill(activeView) {
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+          if (btn.dataset.nav === activeView) {
+            btn.className = 'nav-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-[#4285F4] text-white shadow-xs transition cursor-pointer';
+          } else {
+            btn.className = 'nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer';
+          }
+        });
+      }
+
+      function fireFestiveConfetti(big = false) {
+        if (typeof confetti !== 'function') return;
+        const colors = ['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#FFFFFF', '#38BDF8'];
+        confetti({
+          particleCount: big ? 110 : 65,
+          spread: big ? 85 : 65,
+          origin: { y: 0.6 },
+          colors
+        });
+      }
+
+      function renderDemoQuickFill() {
+        const demoTeam = db.teams['CTQ-XMAS26'];
+        if (!demoTeam) return;
+        el.demoQuickFillContainer.innerHTML = '';
+
+        demoTeam.members.forEach(m => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `btn-spring flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl border text-left text-xs font-bold cursor-pointer ${
+            m.completed
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-[#F8F9FA] hover:bg-[#E0F2FE] border-slate-200 text-slate-700'
+          }`;
+          btn.innerHTML = `<span class="truncate">${m.name}</span><span class="shrink-0">${m.completed ? '✅' : '→'}</span>`;
+          btn.addEventListener('click', () => {
+            el.loginEmail.value = m.email;
+            el.loginTeamId.value = demoTeam.teamId;
+            el.loginError.classList.add('hidden');
+          });
+          el.demoQuickFillContainer.appendChild(btn);
+        });
+      }
+
+      function performLogin(rawEmail, rawTeamId) {
+        const email = rawEmail.trim().toLowerCase();
+        const teamId = rawTeamId.trim().toUpperCase();
+
+        if (!email || !email.includes('@')) {
+          el.loginError.textContent = 'Please enter a valid college email address.';
+          el.loginError.classList.remove('hidden');
+          return;
+        }
+        if (!teamId || teamId.length < 4) {
+          el.loginError.textContent = 'Please enter a valid Team ID (at least 4 characters).';
+          el.loginError.classList.remove('hidden');
+          return;
+        }
+        el.loginError.classList.add('hidden');
+
+        if (!db.teams[teamId]) {
+          const nameFromEmail = email.split('@')[0].replace(/[._-]/g, ' ');
+          const prettyName = nameFromEmail.replace(/\b\w/g, c => c.toUpperCase());
+          db.teams[teamId] = {
+            teamId,
+            teamName: `Team ${teamId}`,
+            members: [
+              { name: prettyName, role: 'CAPTAIN', email, completed: false, score: null, correctCount: null, timeTaken: null, violations: 0 },
+              { name: 'Member 2 (Open Slot)', role: 'TEAMMATE', email: `member2@${teamId.toLowerCase()}.kce`, completed: false, score: null, correctCount: null, timeTaken: null, violations: 0 },
+              { name: 'Member 3 (Open Slot)', role: 'TEAMMATE', email: `member3@${teamId.toLowerCase()}.kce`, completed: false, score: null, correctCount: null, timeTaken: null, violations: 0 }
+            ]
+          };
+          saveDatabase();
+        } else {
+          const team = db.teams[teamId];
+          const existing = team.members.find(m => m.email.toLowerCase() === email);
+          if (!existing) {
+            const openSlot = team.members.find(m => m.name.includes('(Open Slot)') && !m.completed);
+            if (openSlot) {
+              const nameFromEmail = email.split('@')[0].replace(/[._-]/g, ' ');
+              openSlot.name = nameFromEmail.replace(/\b\w/g, c => c.toUpperCase());
+              openSlot.email = email;
+              saveDatabase();
+            } else {
+              el.loginError.textContent = `This email is not registered under Team ${teamId}. Use one of the 3 registered emails or a new Team ID.`;
+              el.loginError.classList.remove('hidden');
+              return;
+            }
+          }
+        }
+
+        session.teamId = teamId;
+        session.email = email;
+        showView('lobby');
+      }
+
+      function renderLobby() {
+        const team = getCurrentTeam();
+        const member = getCurrentMember();
+        if (!team || !member) return showView('login');
+
+        const stats = getTeamStats(team);
+
+        el.lobbyMemberName.textContent = member.name;
+        el.lobbyMemberRole.textContent = member.role;
+        el.lobbyMemberRole.className = member.role === 'CAPTAIN'
+          ? 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200'
+          : 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200';
+        el.lobbyMemberEmail.textContent = member.email;
+        el.lobbyTeamName.textContent = team.teamName;
+        el.lobbyTeamId.textContent = team.teamId;
+        el.lobbyTeamProgressText.textContent = `${stats.completedCount} / 3 Completed`;
+        el.lobbyTeamBtnCount.textContent = `${stats.completedCount}/3`;
+
+        if (member.completed) {
+          el.lobbyPersonalStatusBadge.textContent = `Completed (${member.score}/100)`;
+          el.lobbyPersonalStatusBadge.className = 'text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-[#34A853] border border-emerald-200';
+          el.lobbyPrimaryActionText.textContent = 'Already Completed — View Your Result →';
+          el.lobbyPrimaryActionBtn.className = 'btn-spring w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#34A853] to-emerald-600 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer';
+        } else {
+          el.lobbyPersonalStatusBadge.textContent = 'Not Attempted';
+          el.lobbyPersonalStatusBadge.className = 'text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+          el.lobbyPrimaryActionText.textContent = 'Start Quiz Now →';
+          el.lobbyPrimaryActionBtn.className = 'btn-spring w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#EA4335] to-[#D92626] hover:from-[#D92626] hover:to-[#B91C1C] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-red-500/25 flex items-center justify-center gap-2 cursor-pointer';
+        }
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const words = text.split(' ');
+        const lines = [];
+        let line = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function renderProtectedQuestionCanvas(qObj) {
+        const canvas = el.questionCanvas;
+        const containerW = el.questionCanvasWrap.clientWidth || 600;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const padX = containerW < 480 ? 16 : 24;
+        const padY = 22;
+        const maxW = containerW - padX * 2;
+        const ctx = canvas.getContext('2d');
+
+        const fontSize = containerW < 480 ? 15 : 18;
+        const lineH = Math.round(fontSize * 1.5);
+        ctx.font = `700 ${fontSize}px Inter, system-ui, sans-serif`;
+        const lines = wrapCanvasText(ctx, qObj.question, maxW);
+        const totalH = padY * 2 + lines.length * lineH;
+
+        canvas.width = Math.floor(containerW * dpr);
+        canvas.height = Math.floor(totalH * dpr);
+        canvas.style.width = containerW + 'px';
+        canvas.style.height = totalH + 'px';
+        ctx.scale(dpr, dpr);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, containerW, totalH);
+
+        ctx.fillStyle = 'rgba(66, 133, 244, 0.045)';
+        for (let x = 14; x < containerW; x += 26) {
+          for (let y = 14; y < totalH; y += 26) {
+            ctx.beginPath();
+            ctx.arc(x, y, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.font = `700 ${fontSize}px Inter, system-ui, sans-serif`;
+        ctx.fillStyle = '#202124';
+        ctx.textBaseline = 'top';
+        let y = padY;
+        lines.forEach(l => {
+          ctx.fillText(l, padX, y);
+          y += lineH;
+        });
+      }
+
+      function recordViolation(reason) {
+        if (!quiz.active) return;
+        const now = Date.now();
+        if (now - quiz.lastViolationAt < 650) return;
+        quiz.lastViolationAt = now;
+
+        quiz.violations += 1;
+        el.quizViolationBanner.classList.remove('hidden');
+        el.quizViolationMsg.textContent = reason;
+        el.quizViolationCountBadge.textContent = `Violations: ${quiz.violations} / ${MAX_VIOLATIONS}`;
+        el.quizStrikesPill.textContent = `Violations: ${quiz.violations} / ${MAX_VIOLATIONS}`;
+        el.quizStrikesPill.className = 'px-3 py-1 rounded-full bg-red-50 border border-red-300 text-[#EA4335] text-xs font-bold';
+
+        if (quiz.violations >= MAX_VIOLATIONS) {
+          finishQuizAttempt();
+        }
+      }
+
+      function onVisibilityChange() {
+        if (document.hidden && quiz.active) {
+          recordViolation('Tab switch detected! Stay on the quiz tab.');
+        }
+      }
+      function onWindowBlur() {
+        if (quiz.active) {
+          recordViolation('Window focus lost (possible browser AI sidebar or app switch).');
+        }
+      }
+      function onContextMenu(e) {
+        if (quiz.active) {
+          e.preventDefault();
+          recordViolation('Right-click is disabled during the quiz.');
+        }
+      }
+      function onKeyDown(e) {
+        if (!quiz.active) return;
+        const k = e.key.toLowerCase();
+        const ctrl = e.ctrlKey || e.metaKey;
+        if (k === 'f12' || (ctrl && ['c', 'v', 'x', 'u', 's', 'p'].includes(k)) || (ctrl && e.shiftKey && ['i', 'j', 'c'].includes(k))) {
+          e.preventDefault();
+          recordViolation('Copy, paste, or DevTools shortcuts are blocked.');
+        }
+      }
+
+      function enableAntiCheat() {
+        document.body.classList.add('quiz-locked');
+        document.addEventListener('visibilitychange', onVisibilityChange);
+        window.addEventListener('blur', onWindowBlur);
+        document.addEventListener('contextmenu', onContextMenu);
+        document.addEventListener('keydown', onKeyDown);
+      }
+
+      function disableAntiCheat() {
+        document.body.classList.remove('quiz-locked');
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        window.removeEventListener('blur', onWindowBlur);
+        document.removeEventListener('contextmenu', onContextMenu);
+        document.removeEventListener('keydown', onKeyDown);
+      }
+
+      function startQuizAttempt() {
+        const member = getCurrentMember();
+        if (!member || member.completed) {
+          showView('result');
+          return;
+        }
+
+        quiz.active = true;
+        quiz.questions = shuffleArray(QUESTION_BANK);
+        quiz.currentIndex = 0;
+        quiz.selectedOption = null;
+        quiz.correctCount = 0;
+        quiz.violations = 0;
+        quiz.lastViolationAt = 0;
+        quiz.startTimestamp = performance.now();
+
+        el.quizViolationBanner.classList.add('hidden');
+        el.quizStrikesPill.textContent = `Violations: 0 / ${MAX_VIOLATIONS}`;
+        el.quizStrikesPill.className = 'px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#34A853] text-xs font-bold';
+
+        enableAntiCheat();
+        showView('quiz');
+        loadQuizQuestion(0);
+      }
+
+      function loadQuizQuestion(index) {
+        clearInterval(quiz.timerInterval);
+        const qObj = quiz.questions[index];
+        quiz.selectedOption = null;
+        quiz.timeLeft = SECONDS_PER_QUESTION;
+
+        el.quizSlideContainer.classList.remove('animate-slide-x');
+        void el.quizSlideContainer.offsetWidth;
+        el.quizSlideContainer.classList.add('animate-slide-x');
+
+        el.quizQuestionBadge.textContent = `Question ${index + 1} of ${quiz.questions.length}`;
+        el.quizCategoryLabel.textContent = `🔒 ${qObj.category}`;
+        el.quizNextBtn.textContent = index === quiz.questions.length - 1 ? 'Submit Quiz ✓' : 'Next Question →';
+
+        renderProtectedQuestionCanvas(qObj);
+
+        const letters = ['A', 'B', 'C', 'D'];
+        el.quizOptionsGrid.innerHTML = '';
+        qObj.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt btn-spring flex items-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#4285F4] hover:bg-[#E0F2FE]/40 text-left cursor-pointer';
+          btn.innerHTML = `
+            <span class="opt-letter w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-mono text-sm font-bold flex items-center justify-center shrink-0 transition">
+              ${letters[optIdx]}
+            </span>
+            <span class="text-sm font-semibold text-[#202124]">${optText}</span>
+          `;
+          btn.addEventListener('click', () => selectQuizOption(optIdx));
+          el.quizOptionsGrid.appendChild(btn);
+        });
+
+        updateQuizTimerUI();
+        quiz.timerInterval = setInterval(() => {
+          quiz.timeLeft -= 1;
+          updateQuizTimerUI();
+          if (quiz.timeLeft <= 0) {
+            advanceQuizQuestion();
+          }
+        }, 1000);
+      }
+
+      function selectQuizOption(optIdx) {
+        quiz.selectedOption = optIdx;
+        el.quizOptionsGrid.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+          const letter = btn.querySelector('.opt-letter');
+          if (idx === optIdx) {
+            btn.className = 'quiz-opt btn-spring flex items-center gap-3 p-4 rounded-2xl border-2 border-[#4285F4] bg-[#E0F2FE]/60 text-left shadow-xs cursor-pointer';
+            letter.className = 'opt-letter w-8 h-8 rounded-xl bg-[#4285F4] text-white font-mono text-sm font-bold flex items-center justify-center shrink-0 transition';
+          } else {
+            btn.className = 'quiz-opt btn-spring flex items-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#4285F4] hover:bg-[#E0F2FE]/40 text-left cursor-pointer';
+            letter.className = 'opt-letter w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-mono text-sm font-bold flex items-center justify-center shrink-0 transition';
+          }
+        });
+      }
+
+      function updateQuizTimerUI() {
+        const clamped = Math.max(0, quiz.timeLeft);
+        const pct = (clamped / SECONDS_PER_QUESTION) * 100;
+        const circumference = 113.1;
+        const offset = circumference * (1 - clamped / SECONDS_PER_QUESTION);
+
+        el.timerSecondsText.textContent = `${clamped}s`;
+        el.timerLinearBar.style.width = `${pct}%`;
+        el.timerRingCircle.style.strokeDashoffset = offset;
+
+        if (clamped <= 5) {
+          el.timerRingCircle.style.stroke = '#EA4335';
+          el.timerSecondsText.className = 'absolute font-mono text-xs font-extrabold text-[#EA4335]';
+          el.circularTimerWrap.classList.add('pulse-urgent', 'border-[#EA4335]');
+          el.timerLinearBar.className = 'h-full bg-[#EA4335] transition-all duration-1000 ease-linear';
+        } else if (clamped <= 10) {
+          el.timerRingCircle.style.stroke = '#FBBC05';
+          el.timerSecondsText.className = 'absolute font-mono text-xs font-extrabold text-amber-700';
+          el.circularTimerWrap.classList.remove('pulse-urgent', 'border-[#EA4335]');
+          el.timerLinearBar.className = 'h-full bg-[#FBBC05] transition-all duration-1000 ease-linear';
+        } else {
+          el.timerRingCircle.style.stroke = '#4285F4';
+          el.timerSecondsText.className = 'absolute font-mono text-xs font-extrabold text-[#202124]';
+          el.circularTimerWrap.classList.remove('pulse-urgent', 'border-[#EA4335]');
+          el.timerLinearBar.className = 'h-full bg-gradient-to-r from-[#4285F4] via-[#34A853] to-[#FBBC05] transition-all duration-1000 ease-linear';
+        }
+      }
+
+      function advanceQuizQuestion() {
+        clearInterval(quiz.timerInterval);
+        const qObj = quiz.questions[quiz.currentIndex];
+        if (quiz.selectedOption === qObj.correctIndex) {
+          quiz.correctCount += 1;
+        }
+
+        if (quiz.currentIndex + 1 < quiz.questions.length) {
+          quiz.currentIndex += 1;
+          loadQuizQuestion(quiz.currentIndex);
+        } else {
+          finishQuizAttempt();
+        }
+      }
+
+      function finishQuizAttempt() {
+        clearInterval(quiz.timerInterval);
+        quiz.active = false;
+        disableAntiCheat();
+
+        const totalTime = Number(((performance.now() - quiz.startTimestamp) / 1000).toFixed(1));
+        const finalScore = quiz.correctCount * POINTS_PER_QUESTION;
+
+        const member = getCurrentMember();
+        const team = getCurrentTeam();
+        if (member) {
+          member.completed = true;
+          member.score = finalScore;
+          member.correctCount = quiz.correctCount;
+          member.timeTaken = totalTime;
+          member.violations = quiz.violations;
+          saveDatabase();
+        }
+
+        const stats = getTeamStats(team);
+        showView('result');
+        fireFestiveConfetti(stats.allDone);
+      }
+
+      function renderResult() {
+        const team = getCurrentTeam();
+        const member = getCurrentMember();
+        if (!team || !member) return showView('login');
+
+        const stats = getTeamStats(team);
+        const accuracy = Math.round(((member.correctCount || 0) / QUESTION_BANK.length) * 100);
+
+        el.resultMemberHeading.textContent = `Great Job, ${member.name}!`;
+        el.resultTeamSubtext.textContent = `Team ${team.teamName} • ${team.teamId}`;
+        el.resScoreBig.textContent = `${member.score ?? 0} / 100`;
+        el.resCorrectCount.textContent = `${member.correctCount ?? 0} / ${QUESTION_BANK.length} Correct`;
+        el.resAccuracy.textContent = `${accuracy}%`;
+        el.resViolationsNote.textContent = `${member.violations || 0} Violation${member.violations === 1 ? '' : 's'}`;
+        el.resTimeTaken.textContent = `${(member.timeTaken ?? 0).toFixed(1)}s`;
+
+        if (stats.allDone) {
+          el.resTeamProgressBanner.className = 'rounded-2xl p-4 sm:p-5 border-2 border-[#34A853] bg-emerald-50 text-emerald-950 text-sm font-semibold';
+          el.resTeamProgressBanner.innerHTML = `
+            🏆 <strong>All 3 Members Completed!</strong> Your Team Average Score
+            (<span class="font-mono font-extrabold text-[#34A853]">${stats.avgScore.toFixed(1)} / 100</span>)
+            is now <strong>LIVE on the Leaderboard!</strong>
+          `;
+        } else {
+          el.resTeamProgressBanner.className = 'rounded-2xl p-4 sm:p-5 border border-sky-200 bg-[#E0F2FE]/70 text-sky-950 text-sm font-medium';
+          el.resTeamProgressBanner.innerHTML = `
+            ⏳ <strong>${stats.completedCount} / 3 Teammates Completed.</strong>
+            Waiting for ${3 - stats.completedCount} more teammate(s) to finish before your Team Average unlocks on the Leaderboard.
+          `;
+        }
+      }
+
+      function renderTeamDashboard() {
+        const team = getCurrentTeam();
+        if (!team) return showView('login');
+
+        const stats = getTeamStats(team);
+        el.teamDashName.textContent = team.teamName;
+        el.teamDashId.textContent = team.teamId;
+        el.teamDashFraction.textContent = `${stats.completedCount} / 3 Completed`;
+
+        const steps = [el.teamStep1, el.teamStep2, el.teamStep3];
+        steps.forEach((stepEl, i) => {
+          stepEl.className = i < stats.completedCount
+            ? 'h-2.5 rounded-full bg-[#34A853] transition-colors duration-300'
+            : 'h-2.5 rounded-full bg-slate-200 transition-colors duration-300';
+        });
+
+        el.teamMembersGrid.innerHTML = '';
+        team.members.forEach((m, idx) => {
+          const isMe = m.email.toLowerCase() === session.email.toLowerCase();
+          const card = document.createElement('div');
+          card.className = `rounded-2xl border p-4 space-y-3 ${
+            m.completed
+              ? 'bg-emerald-50/50 border-emerald-200'
+              : 'bg-[#F8F9FA] border-slate-200'
+          }`;
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                Member ${idx + 1} • ${m.role}
+              </span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                m.completed
+                  ? 'bg-emerald-100 text-[#34A853]'
+                  : 'bg-amber-100 text-amber-800'
+              }">
+                ${m.completed ? 'SUBMITTED' : 'PENDING'}
+              </span>
+            </div>
+            <div>
+              <p class="text-base font-extrabold text-[#202124]">
+                ${m.name} ${isMe ? '<span class="text-xs font-bold text-[#4285F4]">(You)</span>' : ''}
+              </p>
+              <p class="text-xs text-slate-500 truncate">${m.email}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs">
+              <span class="text-slate-500 font-medium">Score</span>
+              <span class="font-mono font-extrabold text-[#202124]">
+                ${m.completed ? `${m.score} / 100` : '—'}
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-500 font-medium">Time / Strikes</span>
+              <span class="font-mono font-semibold text-slate-700">
+                ${m.completed ? `${m.timeTaken.toFixed(1)}s • ${m.violations}⚠️` : 'Pending'}
+              </span>
+            </div>
+          `;
+          el.teamMembersGrid.appendChild(card);
+        });
+
+        if (stats.allDone) {
+          const lb = getSortedLeaderboard();
+          const rankEntry = lb.find(e => e.teamId === team.teamId);
+          el.teamAverageBox.className = 'rounded-2xl border-2 border-[#34A853] bg-emerald-50/70 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+          el.teamAverageBox.innerHTML = `
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#34A853]">
+                Team Status: COMPLETED (3/3)
+              </span>
+              <h3 class="text-xl font-extrabold text-[#202124] mt-1">
+                Team Average: <span class="font-mono text-[#34A853]">${stats.avgScore.toFixed(1)} / 100</span>
+              </h3>
+              <p class="text-xs text-slate-600 mt-1">
+                Formula: (${team.members.map(m => m.score).join(' + ')}) ÷ 3 • Avg Time: ${stats.avgTime.toFixed(1)}s
+              </p>
+            </div>
+            <div class="sm:text-right">
+              <span class="text-xs font-bold text-slate-500 block">Live Rank</span>
+              <span class="text-3xl font-extrabold font-mono text-[#4285F4]">#${rankEntry ? rankEntry.rank : '—'}</span>
+            </div>
+          `;
+        } else {
+          el.teamAverageBox.className = 'rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-5 sm:p-6';
+          el.teamAverageBox.innerHTML = `
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">
+              Team Status: PENDING (${stats.completedCount}/3)
+            </span>
+            <h3 class="text-lg font-extrabold text-[#202124] mt-1">Team Average Locked</h3>
+            <p class="text-xs sm:text-sm text-amber-950 mt-1">
+              All three registered members must complete their individual quiz attempts before the Team Average is calculated. Missing members are never treated as zero.
+            </p>
+          `;
+        }
+      }
+
+      function renderLeaderboard() {
+        const team = getCurrentTeam();
+        const stats = team ? getTeamStats(team) : { completedCount: 0, allDone: false };
+
+        if (team && !stats.allDone) {
+          el.leaderboardPendingBanner.classList.remove('hidden');
+          el.leaderboardPendingText.textContent = `Your team (${team.teamName}) is currently ${stats.completedCount}/3 completed. Complete all 3 attempts to unlock your Team Average rank on this Leaderboard!`;
+        } else {
+          el.leaderboardPendingBanner.classList.add('hidden');
+        }
+
+        const rows = getSortedLeaderboard();
+        el.lbTeamCount.textContent = String(rows.length);
+        el.leaderboardList.innerHTML = '';
+
+        rows.forEach((entry) => {
+          const row = document.createElement('div');
+          row.className = `rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 transition ${
+            entry.isUserTeam
+              ? 'your-team-glow'
+              : 'bg-[#F8F9FA] border border-slate-200/80'
+          }`;
+
+          const medal = entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : `#${entry.rank}`;
+          row.innerHTML = `
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center font-mono font-extrabold text-sm shrink-0">
+                ${medal}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-extrabold text-sm sm:text-base text-[#202124] truncate">${entry.teamName}</span>
+                  ${entry.isUserTeam ? '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#4285F4] text-white">YOUR TEAM</span>' : ''}
+                </div>
+                <span class="text-xs font-mono text-slate-500">${entry.teamId} • Avg Time: ${entry.avgTime.toFixed(1)}s</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-lg sm:text-xl font-extrabold font-mono text-[#34A853]">${entry.avgScore.toFixed(1)}</span>
+              <span class="block text-[11px] font-semibold text-slate-500">Team Avg / 100</span>
+            </div>
+          `;
+          el.leaderboardList.appendChild(row);
+        });
+      }
+
+      function initSnowfall() {
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        const flakes = Array.from({ length: 48 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.4 + 1,
+          speed: Math.random() * 0.7 + 0.35,
+          drift: Math.random() * 0.5 - 0.25
+        }));
+
+        function tick() {
+          ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.55)';
+          flakes.forEach(f => {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+            f.y += f.speed;
+            f.x += f.drift;
+            if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
+            if (f.x > width) f.x = 0;
+            if (f.x < 0) f.x = width;
+          });
+          requestAnimationFrame(tick);
+        }
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        tick();
+      }
+
+      /* Event Listeners */
+      el.loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        performLogin(el.loginEmail.value, el.loginTeamId.value);
+      });
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quiz.active) return;
+          showView(btn.dataset.nav);
+        });
+      });
+
+      function handleLogout() {
+        if (quiz.active) return;
+        session.teamId = null;
+        session.email = null;
+        showView('login');
+      }
+
+      el.navLogoutBtn.addEventListener('click', handleLogout);
+      el.resSwitchMemberBtn.addEventListener('click', handleLogout);
+
+      el.lobbyToTeamBtn.addEventListener('click', () => showView('team'));
+      el.lobbyToLeaderboardBtn.addEventListener('click', () => showView('leaderboard'));
+      el.resToTeamBtn.addEventListener('click', () => showView('team'));
+      el.resToLeaderboardBtn.addEventListener('click', () => showView('leaderboard'));
+      el.lbGoTeamBtn.addEventListener('click', () => showView('team'));
+
+      el.lobbyPrimaryActionBtn.addEventListener('click', () => {
+        const member = getCurrentMember();
+        if (member && member.completed) {
+          showView('result');
+        } else {
+          startQuizAttempt();
+        }
+      });
+
+      el.quizNextBtn.addEventListener('click', advanceQuizQuestion);
+
+      el.resetDemoBtn.addEventListener('click', () => {
+        el.resetDemoBtn.classList.add('hidden');
+        el.resetConfirmWrap.classList.remove('hidden');
+        el.resetConfirmWrap.classList.add('inline-flex');
+      });
+
+      el.confirmResetNoBtn.addEventListener('click', () => {
+        el.resetConfirmWrap.classList.add('hidden');
+        el.resetConfirmWrap.classList.remove('inline-flex');
+        el.resetDemoBtn.classList.remove('hidden');
+      });
+
+      el.confirmResetYesBtn.addEventListener('click', () => {
+        db = createInitialDatabase();
+        saveDatabase(db);
+        session.teamId = null;
+        session.email = null;
+        el.resetConfirmWrap.classList.add('hidden');
+        el.resetConfirmWrap.classList.remove('inline-flex');
+        el.resetDemoBtn.classList.remove('hidden');
+        showView('login');
+      });
+
+      window.addEventListener('resize', () => {
+        if (quiz.active && quiz.questions[quiz.currentIndex]) {
+          renderProtectedQuestionCanvas(quiz.questions[quiz.currentIndex]);
+        }
+      });
+
+      initSnowfall();
+      showView('login');
+    })();
+  </script>
+</body>
+</html>
