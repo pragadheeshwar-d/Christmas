@@ -328,6 +328,50 @@ export function AdminDashboardPage() {
     enabled: active === 'quiz_results' && Boolean(activeExamId),
   });
 
+  type AdminParticipantRecord = {
+    attemptId: string;
+    memberId: string;
+    fullName: string;
+    email: string;
+    isCaptain: boolean;
+    teamName: string;
+    teamCode: string;
+    status: string;
+    submissionReason: string;
+    startedAt: string;
+    submittedAt: string | null;
+    totalTimeTakenSeconds: number;
+    strikesCount: number;
+    violations: Array<{
+      id: string;
+      type: string;
+      questionNumber: number | null;
+      timestamp: string;
+      details: string;
+    }>;
+    totalScore: number | null;
+    maxMarks: number | null;
+    accuracy: number | null;
+  };
+
+  const [selectedIntegrityParticipant, setSelectedIntegrityParticipant] =
+    useState<AdminParticipantRecord | null>(null);
+
+  const quizParticipantResultsQuery = useQuery({
+    queryKey: ['admin', 'exams', activeExamId, 'results', 'participants'],
+    queryFn: () =>
+      apiFetch<{ participants?: AdminParticipantRecord[] }>(
+        `/api/admin/exams/${activeExamId}/results/participants`
+      ),
+    enabled: active === 'quiz_results' && Boolean(activeExamId),
+  });
+
+  const formatDurationShort = (sec: number) => {
+    const mins = Math.floor(sec / 60);
+    const rem = sec % 60;
+    return `${mins}m ${String(rem).padStart(2, '0')}s`;
+  };
+
   const evaluateMutation = useMutation({
     mutationFn: () =>
       apiFetch<{ evaluatedCount: number; autoExpiredCount: number }>(`/api/admin/exams/${activeExamId}/evaluate`, {
@@ -1695,8 +1739,188 @@ export function AdminDashboardPage() {
                       </tbody>
                     </table>
                   </div>
+
+                  {/* Participant Completion Time & Integrity Logs */}
+                  <div className="pt-4 space-y-3">
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900">
+                        Participant Completion Time &amp; Integrity Logs
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Total time taken across 30 questions, strike count, and recorded violations.
+                      </p>
+                    </div>
+                    <div className="overflow-x-auto border border-[#DADCE0] rounded-2xl bg-white">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-[#F8F9FA] text-[#5F6368] font-semibold border-b border-[#DADCE0]">
+                          <tr>
+                            <th className="px-4 py-3">Participant</th>
+                            <th className="px-4 py-3">Team</th>
+                            <th className="px-4 py-3">Score</th>
+                            <th className="px-4 py-3">Total Time Taken</th>
+                            <th className="px-4 py-3">Strikes &amp; Status</th>
+                            <th className="px-4 py-3 text-right">Integrity Log</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {(quizParticipantResultsQuery.data?.participants ?? []).map((p) => {
+                            const strikeBadge =
+                              p.strikesCount === 0
+                                ? {
+                                    label: '0 Strikes • Clean',
+                                    cls: 'bg-emerald-50 text-[#34A853] border-emerald-200',
+                                  }
+                                : p.strikesCount < 3
+                                  ? {
+                                      label: `${p.strikesCount} ${p.strikesCount === 1 ? 'Strike' : 'Strikes'}`,
+                                      cls: 'bg-amber-50 text-amber-800 border-amber-200',
+                                    }
+                                  : {
+                                      label: `${p.strikesCount} Strikes • Flagged`,
+                                      cls: 'bg-red-50 text-[#EA4335] border-red-200',
+                                    };
+                            return (
+                              <tr key={p.attemptId} className="hover:bg-[#F8F9FA]">
+                                <td className="px-4 py-3">
+                                  <div className="font-semibold text-[#202124]">{p.fullName}</div>
+                                  <div className="text-[11px] text-[#5F6368]">{p.email}</div>
+                                </td>
+                                <td className="px-4 py-3">
+                                  <div className="font-semibold text-[#202124]">{p.teamName}</div>
+                                  <div className="text-[11px] font-mono text-[#5F6368]">{p.teamCode}</div>
+                                </td>
+                                <td className="px-4 py-3 font-semibold text-[#202124]">
+                                  {p.totalScore !== null ? `${p.totalScore}/${p.maxMarks ?? 30}` : p.status}
+                                </td>
+                                <td className="px-4 py-3">
+                                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-blue-50 text-[#1A73E8] border border-blue-200 font-mono font-semibold tabular-nums">
+                                    {formatDurationShort(p.totalTimeTakenSeconds)}
+                                  </span>
+                                </td>
+                                <td className="px-4 py-3">
+                                  <span
+                                    className={`inline-flex items-center px-2.5 py-1 rounded-full border text-[11px] font-semibold ${strikeBadge.cls}`}
+                                  >
+                                    {strikeBadge.label}
+                                  </span>
+                                </td>
+                                <td className="px-4 py-3 text-right">
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedIntegrityParticipant(p)}
+                                    className="px-3 py-1.5 rounded-xl border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] text-[#1A73E8] font-semibold text-[11px] cursor-pointer"
+                                  >
+                                    View Integrity Log
+                                  </button>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                          {(quizParticipantResultsQuery.data?.participants ?? []).length === 0 && (
+                            <tr>
+                              <td colSpan={6} className="px-4 py-6 text-center text-[#5F6368]">
+                                No participant attempts recorded yet.
+                              </td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
                 </>
               )}
+            </div>
+          )}
+
+          {selectedIntegrityParticipant && (
+            <div
+              className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4"
+              role="dialog"
+              aria-modal="true"
+            >
+              <div className="bg-white border border-[#DADCE0] rounded-2xl shadow-xl max-w-xl w-full overflow-hidden">
+                <div className="h-1 w-full bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC05] to-[#34A853]" />
+                <div className="px-6 py-4 border-b border-[#DADCE0] flex items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-bold text-[#202124]">
+                      Integrity &amp; Timing Log — {selectedIntegrityParticipant.fullName}
+                    </h3>
+                    <p className="text-xs text-[#5F6368]">
+                      {selectedIntegrityParticipant.teamName} ({selectedIntegrityParticipant.teamCode}) &bull;{' '}
+                      {selectedIntegrityParticipant.email}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIntegrityParticipant(null)}
+                    className="px-3 py-1.5 rounded-xl border border-[#DADCE0] text-xs font-semibold text-[#5F6368] hover:bg-[#F8F9FA] cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+
+                <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto text-xs">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="p-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
+                      <div className="text-[10px] font-semibold uppercase text-[#5F6368]">Start Time</div>
+                      <div className="font-semibold text-[#202124] mt-1">
+                        {new Date(selectedIntegrityParticipant.startedAt).toLocaleTimeString()}
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
+                      <div className="text-[10px] font-semibold uppercase text-[#5F6368]">End Time</div>
+                      <div className="font-semibold text-[#202124] mt-1">
+                        {selectedIntegrityParticipant.submittedAt
+                          ? new Date(selectedIntegrityParticipant.submittedAt).toLocaleTimeString()
+                          : 'In Progress'}
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
+                      <div className="text-[10px] font-semibold uppercase text-[#5F6368]">Total Duration</div>
+                      <div className="font-mono font-bold text-[#1A73E8] mt-1">
+                        {formatDurationShort(selectedIntegrityParticipant.totalTimeTakenSeconds)}
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]">
+                      <div className="text-[10px] font-semibold uppercase text-[#5F6368]">Reason</div>
+                      <div className="font-semibold text-[#202124] mt-1 truncate">
+                        {selectedIntegrityParticipant.submissionReason}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="font-bold text-[#202124]">
+                      Recorded Violations ({selectedIntegrityParticipant.violations.length})
+                    </div>
+                    {selectedIntegrityParticipant.violations.length === 0 ? (
+                      <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-[#34A853] font-semibold">
+                        No violations recorded. Clean attempt.
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        {selectedIntegrityParticipant.violations.map((v) => (
+                          <div
+                            key={v.id}
+                            className="p-3 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] flex items-start justify-between gap-3"
+                          >
+                            <div className="space-y-0.5">
+                              <div className="font-mono font-bold text-[#EA4335]">
+                                {v.type}
+                                {v.questionNumber ? ` • Q${v.questionNumber}` : ''}
+                              </div>
+                              {v.details && <div className="text-[#5F6368]">{v.details}</div>}
+                            </div>
+                            <span className="text-[11px] font-mono text-[#5F6368] shrink-0">
+                              {new Date(v.timestamp).toLocaleTimeString()}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 

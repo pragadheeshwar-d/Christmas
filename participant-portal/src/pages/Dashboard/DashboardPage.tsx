@@ -208,34 +208,34 @@ export function DashboardPage() {
                   <p className="text-xs text-slate-600 font-medium">12:00 AM &ndash; 11:59 PM</p>
                 </div>
 
-                <div className="rounded-2xl bg-[#FAF8F5] border border-[#202124]/20 p-4 space-y-1">
+                <div className="rounded-2xl bg-[#F8F9FA] border border-[#DADCE0] p-4 space-y-1">
                   <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#EA4335]">
                     <Clock className="w-3.5 h-3.5 shrink-0" />
                     <span>Format</span>
                   </div>
                   <p className="text-sm font-extrabold text-[#202124]">
-                    {quiz.totalQuestions} Questions &bull; {quiz.durationMinutes} Mins
+                    30 Questions &bull; 30s Each
                   </p>
-                  <p className="text-xs text-slate-600 font-medium">Team-Average Score</p>
+                  <p className="text-xs text-[#5F6368] font-medium">Auto-Sliding &bull; Team Average</p>
                 </div>
 
-                <div className="rounded-2xl bg-[#D6EEF8]/65 border border-[#202124]/20 p-4 space-y-1">
+                <div className="rounded-2xl bg-[#F8F9FA] border border-[#DADCE0] p-4 space-y-1">
                   <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#34A853]">
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                     <span>Integrity</span>
                   </div>
-                  <p className="text-sm font-extrabold text-[#202124]">Proctored Canvas</p>
-                  <p className="text-xs text-slate-600 font-medium">Anti-AI Shield Active</p>
+                  <p className="text-sm font-extrabold text-[#202124]">Fullscreen Mode</p>
+                  <p className="text-xs text-[#5F6368] font-medium">Fair-Play Monitoring</p>
                 </div>
               </div>
 
-              <ul className="space-y-3 text-xs sm:text-sm text-slate-700 bg-[#FAF8F5] border border-[#202124]/15 rounded-2xl p-4 sm:p-5">
+              <ul className="space-y-3 text-xs sm:text-sm text-[#5F6368] bg-[#F8F9FA] border border-[#DADCE0] rounded-2xl p-4 sm:p-5">
                 <li className="flex items-start gap-2.5">
                   <span className="w-5 h-5 rounded-full bg-[#4285F4] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                     1
                   </span>
                   <span>
-                    <strong>Team Average Scoring:</strong> Your final squad score is{' '}
+                    <strong className="text-[#202124]">Team Average Scoring:</strong> Your final squad score is{' '}
                     <span className="font-mono text-xs">(M1 + M2 + M3) &divide; 3</span> once all 3 members submit.
                   </span>
                 </li>
@@ -244,21 +244,21 @@ export function DashboardPage() {
                     2
                   </span>
                   <span>
-                    <strong>Strict Anti-AI &amp; Anti-Tab Shield:</strong> Opening Ask Gemini, Gemini Live, another tab, split-screen, or exiting fullscreen immediately blurs &amp; locks the exam (3 strikes auto-submit).
+                    <strong className="text-[#202124]">30-Second Auto-Advance:</strong> Each of the 30 shuffled questions has a 30-second timer. Stay in fullscreen without switching tabs (3 warnings auto-submit).
                   </span>
                 </li>
               </ul>
 
               {mainAction.isStart && (
-                <label className="flex items-start gap-3 p-4 rounded-2xl bg-[#D6EEF8]/45 border border-[#202124]/25 cursor-pointer text-xs sm:text-sm text-[#202124] font-medium">
+                <label className="flex items-start gap-3 p-4 rounded-2xl bg-[#F8F9FA] border border-[#DADCE0] cursor-pointer text-xs sm:text-sm text-[#202124] font-medium">
                   <input
                     type="checkbox"
                     checked={ackChecked}
                     onChange={(e) => setAckChecked(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 rounded accent-[#D93829] shrink-0 cursor-pointer"
+                    className="mt-0.5 w-4 h-4 rounded accent-[#1A73E8] shrink-0 cursor-pointer"
                   />
                   <span>
-                    I agree to fullscreen mode, anti-AI screen monitoring, and 3-strike plagiarism rules.
+                    I agree to fullscreen mode, 30-second per-question timing, and fair-play quiz rules.
                   </span>
                 </label>
               )}

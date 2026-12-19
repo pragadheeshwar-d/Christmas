@@ -14,13 +14,32 @@ export const saveAnswerSchema = z.object({
 });
 
 export const submitAttemptSchema = z.object({
-  reason: z.enum(['MANUAL', 'AUTO_SUBMITTED']).optional().default('MANUAL'),
+  reason: z
+    .enum(['MANUAL', 'AUTO_SUBMITTED', 'COMPLETED', 'TIME_EXPIRED', 'AUTO_SUBMITTED_3_STRIKES'])
+    .optional()
+    .default('MANUAL'),
+  startedAt: z.string().optional(),
+  submittedAt: z.string().optional(),
+  totalTimeTakenSeconds: z.number().int().min(0).optional(),
+  strikesCount: z.number().int().min(0).max(20).optional(),
+  violations: z
+    .array(
+      z.object({
+        type: z.string(),
+        questionNumber: z.number().int().optional(),
+        timestamp: z.string().optional(),
+        details: z.string().optional(),
+      })
+    )
+    .optional(),
 });
 
 export const ANTI_CHEAT_EVENT_TYPES = [
   'FULLSCREEN_EXIT',
   'TAB_SWITCH',
   'WINDOW_BLUR',
+  'AI_ASSISTANT_OR_RESIZE',
+  'AUTOMATION_DETECTED',
   'COPY_ATTEMPT',
   'CUT_ATTEMPT',
   'PASTE_ATTEMPT',

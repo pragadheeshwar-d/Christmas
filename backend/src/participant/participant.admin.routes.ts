@@ -77,15 +77,99 @@ participantAdminRouter.get('/:examId/results', async (req, res, next) => {
 participantAdminRouter.get('/:examId/results/participants', async (req, res, next) => {
   try {
     const examId = String(req.params.examId);
-    const results = await prisma.participantResult.findMany({
-      where: { examId },
-      include: {
-        member: { select: { fullName: true, email: true, isCaptain: true } },
-        team: { select: { name: true, teamCode: true } },
-      },
-      orderBy: [{ totalScore: 'desc' }, { evaluatedAt: 'asc' }],
+    const [results, attempts] = await Promise.all([
+      prisma.participantResult.findMany({
+        where: { examId },
+        include: {
+          member: { select: { fullName: true, email: true, isCaptain: true } },
+          team: { select: { name: true, teamCode: true } },
+        },
+        orderBy: [{ totalScore: 'desc' }, { evaluatedAt: 'asc' }],
+      }),
+      prisma.participantAttempt.findMany({
+        where: { examId },
+        include: {
+          member: { select: { id: true, fullName: true, email: true, isCaptain: true } },
+          team: { select: { id: true, name: true, teamCode: true } },
+          result: {
+            select: {
+              totalScore: true,
+              maxMarks: true,
+              accuracy: true,
+              correctCount: true,
+              incorrectCount: true,
+            },
+          },
+          antiCheatEvents: {
+            orderBy: { createdAt: 'asc' },
+            select: {
+              id: true,
+              eventType: true,
+              metadata: true,
+              createdAt: true,
+            },
+          },
+        },
+        orderBy: [{ submittedAt: 'desc' }, { startedAt: 'desc' }],
+      }),
+    ]);
+
+    const STRIKE_TYPES = new Set([
+      'FULLSCREEN_EXIT',
+      'TAB_SWITCH',
+      'WINDOW_BLUR',
+      'AI_ASSISTANT_OR_RESIZE',
+      'AUTOMATION_DETECTED',
+      'RESTRICTED_SHORTCUT',
+      'RELOAD_ATTEMPT',
+      'NAVIGATION_ATTEMPT',
+    ]);
+
+    const participants = attempts.map((att) => {
+      const endMs = att.submittedAt ? att.submittedAt.getTime() : Date.now();
+      const totalTimeTakenSeconds = Math.max(0, Math.round((endMs - att.startedAt.getTime()) / 1000));
+      const violations = att.antiCheatEvents.map((ev) => {
+        const meta = (ev.metadata && typeof ev.metadata === 'object' ? ev.metadata : {}) as Record<
+          string,
+          unknown
+        >;
+        return {
+          id: ev.id,
+          type: ev.eventType,
+          questionNumber:
+            typeof meta.questionNumber === 'number'
+              ? meta.questionNumber
+              : typeof meta.questionIndex === 'number'
+                ? meta.questionIndex
+                : null,
+          timestamp: ev.createdAt.toISOString(),
+          details: typeof meta.detail === 'string' ? meta.detail : typeof meta.details === 'string' ? meta.details : '',
+        };
+      });
+      const strikesCount = att.antiCheatEvents.filter((ev) => STRIKE_TYPES.has(ev.eventType)).length;
+
+      return {
+        attemptId: att.id,
+        memberId: att.memberId,
+        fullName: att.member.fullName,
+        email: att.member.email,
+        isCaptain: att.member.isCaptain,
+        teamName: att.team.name,
+        teamCode: att.team.teamCode,
+        status: att.status,
+        submissionReason: att.submissionReason ?? 'COMPLETED',
+        startedAt: att.startedAt.toISOString(),
+        submittedAt: att.submittedAt ? att.submittedAt.toISOString() : null,
+        totalTimeTakenSeconds,
+        strikesCount,
+        violations,
+        totalScore: att.result?.totalScore ?? null,
+        maxMarks: att.result?.maxMarks ?? null,
+        accuracy: att.result?.accuracy ?? null,
+      };
     });
-    res.json({ results });
+
+    res.json({ results, participants });
   } catch (err) {
     next(err);
   }

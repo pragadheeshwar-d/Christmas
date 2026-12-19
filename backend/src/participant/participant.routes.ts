@@ -218,7 +218,7 @@ participantRouter.post('/attempts/:attemptId/submit', requireParticipantPortalAu
     const data = await submitParticipantAttempt(
       req.participant!,
       String(req.params.attemptId),
-      body.reason
+      body
     );
     res.json(data);
   } catch (err) {

@@ -1,29 +1,22 @@
-import { useMemo } from 'react';
-
 export function ForensicWatermark({
-  email,
-  teamId,
+  userName,
+  teamName,
 }: {
-  email: string;
-  teamId: string;
+  userName: string;
+  teamName: string;
 }) {
-  const stamp = useMemo(() => {
-    const d = new Date();
-    return d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-  }, []);
-
-  const label = `${email} • ${teamId} • ${stamp}`;
+  const label = `${userName}  •  ${teamName}`;
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none select-none fixed inset-0 z-10 overflow-hidden opacity-[0.055]"
+      className="pointer-events-none select-none fixed inset-0 z-0 overflow-hidden opacity-[0.045]"
     >
-      <div className="w-[160%] h-[160%] -translate-x-[20%] -translate-y-[20%] -rotate-24 grid grid-cols-3 gap-12 content-around justify-items-center">
+      <div className="w-[160%] h-[160%] -translate-x-[20%] -translate-y-[20%] -rotate-24 grid grid-cols-3 gap-14 content-around justify-items-center">
         {Array.from({ length: 18 }).map((_, i) => (
           <span
             key={i}
-            className="font-mono text-xs sm:text-sm font-bold tracking-widest text-[#202124] whitespace-nowrap"
+            className="font-sans text-xs sm:text-sm font-semibold tracking-wider text-[#202124] whitespace-nowrap"
           >
             {label}
           </span>

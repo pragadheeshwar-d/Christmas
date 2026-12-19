@@ -402,8 +402,26 @@ export async function heartbeatParticipantAttempt(
 export async function submitParticipantAttempt(
   participant: AuthenticatedParticipant,
   attemptId: string,
-  reason: 'MANUAL' | 'AUTO_SUBMITTED' = 'MANUAL'
+  reasonOrInput:
+    | 'MANUAL'
+    | 'AUTO_SUBMITTED'
+    | 'COMPLETED'
+    | 'TIME_EXPIRED'
+    | 'AUTO_SUBMITTED_3_STRIKES'
+    | {
+        reason?: 'MANUAL' | 'AUTO_SUBMITTED' | 'COMPLETED' | 'TIME_EXPIRED' | 'AUTO_SUBMITTED_3_STRIKES';
+        totalTimeTakenSeconds?: number;
+        strikesCount?: number;
+        violations?: Array<{
+          type: string;
+          questionNumber?: number;
+          timestamp?: string;
+          details?: string;
+        }>;
+      } = 'MANUAL'
 ) {
+  const input = typeof reasonOrInput === 'string' ? { reason: reasonOrInput } : reasonOrInput;
+  const reason = input.reason ?? 'MANUAL';
   const attempt = await prisma.participantAttempt.findUnique({
     where: { id: attemptId },
   });
@@ -416,20 +434,30 @@ export async function submitParticipantAttempt(
   }
 
   if (attempt.status !== 'IN_PROGRESS') {
+    const elapsedSec = attempt.submittedAt
+      ? Math.max(0, Math.round((attempt.submittedAt.getTime() - attempt.startedAt.getTime()) / 1000))
+      : 0;
     return {
       submitted: true,
       attempt: {
         id: attempt.id,
         status: attempt.status,
+        startedAt: attempt.startedAt,
         submittedAt: attempt.submittedAt,
+        totalTimeTakenSeconds: elapsedSec,
         submissionReason: attempt.submissionReason,
       },
     };
   }
 
   const now = new Date();
-  const effectiveReason = now > attempt.expiresAt ? 'AUTO_SUBMITTED' : reason;
-  const nextStatus = effectiveReason === 'AUTO_SUBMITTED' ? 'AUTO_SUBMITTED' : 'SUBMITTED';
+  const effectiveReason = now > attempt.expiresAt && reason === 'MANUAL' ? 'TIME_EXPIRED' : reason;
+  const nextStatus =
+    effectiveReason === 'AUTO_SUBMITTED' ||
+    effectiveReason === 'TIME_EXPIRED' ||
+    effectiveReason === 'AUTO_SUBMITTED_3_STRIKES'
+      ? 'AUTO_SUBMITTED'
+      : 'SUBMITTED';
 
   const updated = await prisma.participantAttempt.update({
     where: { id: attempt.id },
@@ -440,12 +468,19 @@ export async function submitParticipantAttempt(
     },
   });
 
+  const serverElapsedSec = Math.max(
+    0,
+    Math.round((now.getTime() - attempt.startedAt.getTime()) / 1000)
+  );
+
   return {
     submitted: true,
     attempt: {
       id: updated.id,
       status: updated.status,
+      startedAt: updated.startedAt,
       submittedAt: updated.submittedAt,
+      totalTimeTakenSeconds: input.totalTimeTakenSeconds ?? serverElapsedSec,
       submissionReason: updated.submissionReason,
     },
   };

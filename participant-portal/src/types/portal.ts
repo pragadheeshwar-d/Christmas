@@ -21,6 +21,8 @@ export type AntiCheatEventType =
   | 'FULLSCREEN_EXIT'
   | 'TAB_SWITCH'
   | 'WINDOW_BLUR'
+  | 'AI_ASSISTANT_OR_RESIZE'
+  | 'AUTOMATION_DETECTED'
   | 'COPY_ATTEMPT'
   | 'CUT_ATTEMPT'
   | 'PASTE_ATTEMPT'
