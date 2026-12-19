@@ -86,7 +86,7 @@ export function QuizCountdownSection() {
   return (
     <section
       id="quiz"
-      className="relative min-h-screen w-full flex flex-col justify-between bg-[#FFFFFF] border-t border-b border-slate-200 overflow-hidden scroll-mt-16"
+      className="relative min-h-[calc(100vh-7rem)] w-full flex flex-col justify-between bg-[#FFFFFF] border-t border-b border-slate-200 overflow-hidden scroll-mt-16"
     >
       {/* Bold Flat Google 4-Color Top Accent Bar */}
       <GoogleColorBar className="h-2 shrink-0" />
@@ -114,28 +114,28 @@ export function QuizCountdownSection() {
       </div>
 
       {/* Main Centered Content */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8 sm:space-y-10">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 space-y-6 sm:space-y-10">
         {/* Header Lockup */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.35 }}
-          className="text-center space-y-4"
+          className="text-center space-y-4 w-full"
         >
-          <div className="inline-flex flex-wrap items-center justify-center gap-3">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F8F9FA] border border-slate-200 shadow-xs">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#F8F9FA] border border-slate-200 shadow-xs max-w-full">
               <img
                 src="/gdg-logo.svg"
                 alt="GDGoC KCE Logo"
-                className="w-6 h-6 rounded-full object-contain"
+                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-contain shrink-0"
               />
-              <span className="font-display font-bold text-xs sm:text-sm text-[#202124]">
+              <span className="font-display font-bold text-xs sm:text-sm text-[#202124] truncate">
                 GDGoC × Christmas &bull; TechXmas 2026
               </span>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#4285F4] text-white font-mono-code text-xs font-bold tracking-wider uppercase shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#4285F4] text-white font-mono-code text-[11px] sm:text-xs font-bold tracking-wider uppercase shadow-xs shrink-0">
               ROUND 1 &bull; ONLINE QUIZ
             </span>
           </div>
@@ -143,10 +143,10 @@ export function QuizCountdownSection() {
           {/* Live Phase Heading + Status Pill */}
           {state.phase === 'upcoming' && (
             <div className="space-y-3">
-              <h2 className="font-display text-4xl sm:text-6xl font-black tracking-tight text-[#202124]">
+              <h2 className="font-display text-3xl sm:text-6xl font-black tracking-tight text-[#202124]">
                 Quiz Starts In
               </h2>
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F8F9FA] border border-slate-200 text-xs sm:text-sm font-semibold text-[#5F6368]">
+              <div className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-[#F8F9FA] border border-slate-200 text-xs sm:text-sm font-semibold text-[#5F6368] max-w-full">
                 <Clock className="w-4 h-4 text-[#4285F4] shrink-0" />
                 <span>Portal unlocks automatically on Dec 20 at 12:00 AM</span>
               </div>
@@ -156,13 +156,13 @@ export function QuizCountdownSection() {
           {state.phase === 'live' && (
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E6F4EA] border border-[#34A853] text-[#137333] font-mono-code text-xs sm:text-sm font-extrabold tracking-wider uppercase">
-                <span className="relative flex h-2.5 w-2.5">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34A853] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#34A853]" />
                 </span>
-                QUIZ IS LIVE NOW
+                <span>QUIZ IS LIVE NOW</span>
               </div>
-              <h2 className="font-display text-4xl sm:text-6xl font-black tracking-tight text-[#202124]">
+              <h2 className="font-display text-3xl sm:text-6xl font-black tracking-tight text-[#202124]">
                 Round 1 Closes In
               </h2>
             </div>
@@ -171,8 +171,8 @@ export function QuizCountdownSection() {
           {state.phase === 'completed' && (
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F8F9FA] border border-slate-300 text-[#202124] font-mono-code text-xs sm:text-sm font-extrabold tracking-wider uppercase">
-                <CheckCircle2 className="w-4 h-4 text-[#34A853]" />
-                ROUND 1 COMPLETED
+                <CheckCircle2 className="w-4 h-4 text-[#34A853] shrink-0" />
+                <span>ROUND 1 COMPLETED</span>
               </div>
               <h2 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-[#202124]">
                 Thank You for Participating!
@@ -187,7 +187,7 @@ export function QuizCountdownSection() {
 
         {/* Giant Centerpiece Timer (Shown for Upcoming & Live) */}
         {state.phase !== 'completed' && (
-          <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+          <div className="w-full grid grid-cols-4 gap-2 sm:gap-5">
             {QUIZ_UNITS.map((unit) => {
               const rawVal = state.mounted ? state[unit.key] : 0;
               const formatted = pad(rawVal);
@@ -195,11 +195,11 @@ export function QuizCountdownSection() {
               return (
                 <div
                   key={unit.key}
-                  className={`rounded-3xl border border-slate-200 shadow-[0_12px_32px_-12px_rgba(32,33,36,0.12)] overflow-hidden text-center ${unit.tint}`}
-                  style={{ borderTopWidth: '6px', borderTopColor: unit.color }}
+                  className={`rounded-2xl sm:rounded-3xl border border-slate-200 shadow-[0_12px_32px_-12px_rgba(32,33,36,0.12)] overflow-hidden text-center ${unit.tint}`}
+                  style={{ borderTopWidth: '5px', borderTopColor: unit.color }}
                 >
-                  <div className="py-6 sm:py-9 px-3">
-                    <div className="relative h-14 sm:h-20 flex items-center justify-center overflow-hidden">
+                  <div className="py-4 sm:py-8 px-1.5 sm:px-3">
+                    <div className="relative h-9 sm:h-16 lg:h-20 flex items-center justify-center overflow-hidden">
                       <AnimatePresence mode="popLayout" initial={false}>
                         <motion.span
                           key={formatted}
@@ -207,14 +207,14 @@ export function QuizCountdownSection() {
                           animate={{ y: 0, opacity: 1 }}
                           exit={{ y: 20, opacity: 0 }}
                           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                          className="font-mono-code text-5xl sm:text-6xl lg:text-7xl font-black text-[#202124] tabular-nums leading-none"
+                          className="font-mono-code text-2xl sm:text-5xl lg:text-7xl font-black text-[#202124] tabular-nums leading-none"
                         >
                           {formatted}
                         </motion.span>
                       </AnimatePresence>
                     </div>
                     <div
-                      className="mt-3 text-xs sm:text-sm font-extrabold tracking-[0.2em]"
+                      className="mt-2 sm:mt-3 text-[10px] sm:text-sm font-extrabold tracking-[0.12em] sm:tracking-[0.2em]"
                       style={{ color: unit.color === '#FBBC05' ? '#B06000' : unit.color }}
                     >
                       {unit.label}
@@ -227,8 +227,8 @@ export function QuizCountdownSection() {
         )}
 
         {/* Prominent "Starts At" Pill + Optional Live CTA */}
-        <div className="flex flex-col items-center gap-4">
-          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E8F0FE] border border-[#4285F4]/30 text-[#1967D2] font-mono-code text-xs sm:text-sm font-bold text-center">
+        <div className="flex flex-col items-center gap-4 w-full">
+          <div className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#E8F0FE] border border-[#4285F4]/30 text-[#1967D2] font-mono-code text-[11px] sm:text-sm font-bold text-center max-w-full">
             <Calendar className="w-4 h-4 shrink-0" />
             <span>Starts At: Sunday, Dec 20, 2026 &bull; 12:00 AM IST</span>
           </div>
@@ -236,10 +236,10 @@ export function QuizCountdownSection() {
           {state.phase === 'live' && (
             <Link
               to="/instructions"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#34A853] hover:bg-[#1E8E3E] text-white font-display font-extrabold text-base shadow-lg transition"
+              className="inline-flex items-center justify-center gap-2 px-8 min-h-[48px] rounded-full bg-[#34A853] hover:bg-[#1E8E3E] text-white font-display font-extrabold text-sm sm:text-base shadow-lg transition"
             >
               <span>Start Round 1 Quiz</span>
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-5 h-5 shrink-0" />
             </Link>
           )}
         </div>

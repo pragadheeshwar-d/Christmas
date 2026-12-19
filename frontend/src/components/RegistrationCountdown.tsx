@@ -63,7 +63,7 @@ export function RegistrationCountdown({ countdown }: { countdown: CountdownState
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden rounded-full bg-white/95 backdrop-blur-md border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2"
+      className="relative overflow-hidden rounded-2xl sm:rounded-full bg-white/95 backdrop-blur-md border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] px-3 sm:px-3.5 py-2 flex flex-wrap items-center justify-between gap-2"
     >
       {/* Subtle Animated Glass Shimmer Sweep */}
       <motion.div
@@ -81,7 +81,7 @@ export function RegistrationCountdown({ countdown }: { countdown: CountdownState
           <span>REGISTRATIONS CLOSED</span>
         </span>
       ) : (
-        <div className="relative z-10 inline-flex items-center gap-2 text-[11px] font-bold text-[#1E1E1E]">
+        <div className="relative z-10 inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-[#1E1E1E]">
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EA4335] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EA4335]" />
@@ -98,7 +98,7 @@ export function RegistrationCountdown({ countdown }: { countdown: CountdownState
           return (
             <div key={unit.key} className="inline-flex items-center gap-1">
               <div
-                className="px-1.5 py-0.5 rounded-md bg-[#F8FAFC] border border-slate-200 font-mono-code text-[11px] font-extrabold text-[#1E1E1E] tabular-nums inline-flex items-center justify-center overflow-hidden min-w-[34px]"
+                className="px-1.5 py-0.5 rounded-md bg-[#F8FAFC] border border-slate-200 font-mono-code text-[10px] sm:text-[11px] font-extrabold text-[#1E1E1E] tabular-nums inline-flex items-center justify-center overflow-hidden min-w-[30px] sm:min-w-[34px]"
                 style={{ borderBottomWidth: '2px', borderBottomColor: unit.color }}
               >
                 <AnimatePresence mode="popLayout" initial={false}>

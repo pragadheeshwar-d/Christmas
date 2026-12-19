@@ -54,7 +54,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--gdg-off-white)] text-[#1E1E1E] relative overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[var(--gdg-off-white)] text-[#1E1E1E] relative overflow-x-hidden">
       {/* Lightweight Batched Snowfall */}
       <SnowfallCanvas enabled={true} density={56} />
 
@@ -66,7 +66,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       >
         <GoogleColorBar />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <a
             href="#top"
             onClick={(e) => {
@@ -127,9 +127,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="flex md:hidden items-center gap-1.5 shrink-0">
             <Link
               to="/quiz"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border-[1.5px] border-[#1E1E1E] bg-[#E8F0FE] text-[#1E1E1E] font-bold text-[11px] shadow-[0_2px_0_#1E1E1E]"
+              className="inline-flex items-center gap-1 px-2.5 min-h-[38px] rounded-full border-[1.5px] border-[#1E1E1E] bg-[#E8F0FE] text-[#1E1E1E] font-bold text-[11px] shadow-[0_2px_0_#1E1E1E]"
             >
-              <GdgQuizChristmasIcon className="w-4 h-4" />
+              <GdgQuizChristmasIcon className="w-4 h-4 shrink-0" />
               <span>Quiz</span>
             </Link>
 
@@ -139,7 +139,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 e.preventDefault();
                 scrollToSection('#register');
               }}
-              className="gdg-btn-primary inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-bold text-[11px]"
+              className="gdg-btn-primary inline-flex items-center gap-1 px-3 min-h-[38px] rounded-full font-bold text-[11px]"
             >
               <span>Register</span>
             </a>
@@ -148,9 +148,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={openMobileMenu}
               aria-label="Open navigation menu"
-              className="inline-flex items-center justify-center w-8 h-8 rounded-xl border-[1.5px] border-[#1E1E1E] bg-white text-[#1E1E1E] hover:bg-[#F0F0F0] cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border-[1.5px] border-[#1E1E1E] bg-white text-[#1E1E1E] hover:bg-[#F0F0F0] cursor-pointer shrink-0"
             >
-              <Menu className="w-4 h-4" />
+              <Menu className="w-4 h-4 shrink-0" />
             </button>
           </div>
         </div>

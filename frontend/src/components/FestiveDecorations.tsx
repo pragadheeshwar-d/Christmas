@@ -9,7 +9,7 @@ export function GdgQuizChristmasIcon({ className = '' }: { className?: string })
       aria-hidden="true"
     >
       {/* GDG 4-Color Circular Badge */}
-      <svg viewBox="0 0 32 32" className="w-6 h-6">
+      <svg viewBox="0 0 32 32" className="w-full h-full block">
         <circle cx="16" cy="18" r="11" fill="#FFFFFF" stroke="#1E1E1E" strokeWidth="1.8" />
         <path d="M13 14.5L9.5 18L13 21.5" stroke="#EA4335" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
         <path d="M9.5 18L13 21.5" stroke="#4285F4" strokeWidth="2.4" strokeLinecap="round" fill="none" />
