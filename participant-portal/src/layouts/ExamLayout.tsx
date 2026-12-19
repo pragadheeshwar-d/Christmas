@@ -24,7 +24,7 @@ export function ExamLayout({
   footerNode,
 }: ExamLayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-[#202124] exam-no-select overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#202124] exam-no-select overflow-x-hidden">
       <GoogleColorBar />
       <FairyLightGarland />
 
@@ -67,8 +67,16 @@ export function ExamLayout({
         {children}
       </main>
 
-      <footer className="sticky bottom-0 z-20 bg-white/95 backdrop-blur-md border-t border-sky-100">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3">{footerNode}</div>
+      <footer className="sticky bottom-0 z-20 bg-white/95 backdrop-blur-md border-t border-[#DADCE0]">
+        <div className="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 space-y-1.5">
+          {footerNode}
+          <div className="text-center text-[11px] text-[#5F6368] pt-1 border-t border-[#DADCE0]/50">
+            GDGoC KCE &times; Christmas &bull; TechXmas 2026 &nbsp;|&nbsp; Support:{' '}
+            <a href="mailto:gdgoc@kce.ac.in" className="font-semibold text-[#1A73E8] hover:underline">
+              gdgoc@kce.ac.in
+            </a>
+          </div>
+        </div>
       </footer>
     </div>
   );

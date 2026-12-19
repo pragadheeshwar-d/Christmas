@@ -22,6 +22,15 @@ export const submitAttemptSchema = z.object({
   submittedAt: z.string().optional(),
   totalTimeTakenSeconds: z.number().int().min(0).optional(),
   strikesCount: z.number().int().min(0).max(20).optional(),
+  questionTimes: z
+    .array(
+      z.object({
+        questionNumber: z.number().int().min(1),
+        questionId: z.string(),
+        timeTakenSeconds: z.number().int().min(0),
+      })
+    )
+    .optional(),
   violations: z
     .array(
       z.object({

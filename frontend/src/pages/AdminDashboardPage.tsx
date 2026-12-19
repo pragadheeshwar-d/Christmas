@@ -341,7 +341,15 @@ export function AdminDashboardPage() {
     startedAt: string;
     submittedAt: string | null;
     totalTimeTakenSeconds: number;
+    teamTotalTimeSeconds?: number;
+    teamAverageTimeSeconds?: number;
     strikesCount: number;
+    fairPlayStatus?: string;
+    questionTimes?: Array<{
+      questionNumber: number;
+      questionId: string;
+      timeTakenSeconds: number;
+    }>;
     violations: Array<{
       id: string;
       type: string;
@@ -1757,9 +1765,10 @@ export function AdminDashboardPage() {
                             <th className="px-4 py-3">Participant</th>
                             <th className="px-4 py-3">Team</th>
                             <th className="px-4 py-3">Score</th>
-                            <th className="px-4 py-3">Total Time Taken</th>
-                            <th className="px-4 py-3">Strikes &amp; Status</th>
-                            <th className="px-4 py-3 text-right">Integrity Log</th>
+                            <th className="px-4 py-3">Individual Time</th>
+                            <th className="px-4 py-3">Team Total Time</th>
+                            <th className="px-4 py-3">Fair-Play Strikes</th>
+                            <th className="px-4 py-3 text-right">Details</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
@@ -1767,16 +1776,16 @@ export function AdminDashboardPage() {
                             const strikeBadge =
                               p.strikesCount === 0
                                 ? {
-                                    label: '0 Strikes • Clean',
+                                    label: '0/3 Clean',
                                     cls: 'bg-emerald-50 text-[#34A853] border-emerald-200',
                                   }
                                 : p.strikesCount < 3
                                   ? {
-                                      label: `${p.strikesCount} ${p.strikesCount === 1 ? 'Strike' : 'Strikes'}`,
+                                      label: `${p.strikesCount}/3 Warned`,
                                       cls: 'bg-amber-50 text-amber-800 border-amber-200',
                                     }
                                   : {
-                                      label: `${p.strikesCount} Strikes • Flagged`,
+                                      label: `${Math.min(3, p.strikesCount)}/3 Flagged`,
                                       cls: 'bg-red-50 text-[#EA4335] border-red-200',
                                     };
                             return (
@@ -1798,6 +1807,11 @@ export function AdminDashboardPage() {
                                   </span>
                                 </td>
                                 <td className="px-4 py-3">
+                                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] font-mono font-semibold tabular-nums">
+                                    {formatDurationShort(p.teamTotalTimeSeconds ?? p.totalTimeTakenSeconds)}
+                                  </span>
+                                </td>
+                                <td className="px-4 py-3">
                                   <span
                                     className={`inline-flex items-center px-2.5 py-1 rounded-full border text-[11px] font-semibold ${strikeBadge.cls}`}
                                   >
@@ -1810,7 +1824,7 @@ export function AdminDashboardPage() {
                                     onClick={() => setSelectedIntegrityParticipant(p)}
                                     className="px-3 py-1.5 rounded-xl border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] text-[#1A73E8] font-semibold text-[11px] cursor-pointer"
                                   >
-                                    View Integrity Log
+                                    Time &amp; Integrity Details
                                   </button>
                                 </td>
                               </tr>
@@ -1818,7 +1832,7 @@ export function AdminDashboardPage() {
                           })}
                           {(quizParticipantResultsQuery.data?.participants ?? []).length === 0 && (
                             <tr>
-                              <td colSpan={6} className="px-4 py-6 text-center text-[#5F6368]">
+                              <td colSpan={7} className="px-4 py-6 text-center text-[#5F6368]">
                                 No participant attempts recorded yet.
                               </td>
                             </tr>
@@ -1888,6 +1902,28 @@ export function AdminDashboardPage() {
                       </div>
                     </div>
                   </div>
+
+                  {selectedIntegrityParticipant.questionTimes &&
+                    selectedIntegrityParticipant.questionTimes.length > 0 && (
+                      <div className="space-y-2">
+                        <div className="font-bold text-[#202124]">
+                          Per-Question Solve Times ({selectedIntegrityParticipant.questionTimes.length} Questions)
+                        </div>
+                        <div className="grid grid-cols-5 sm:grid-cols-6 gap-2">
+                          {selectedIntegrityParticipant.questionTimes.map((qt) => (
+                            <div
+                              key={`${qt.questionNumber}-${qt.questionId}`}
+                              className="p-2 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] text-center"
+                            >
+                              <div className="text-[10px] font-bold text-[#5F6368]">Q{qt.questionNumber}</div>
+                              <div className="text-xs font-mono font-bold text-[#1A73E8]">
+                                {qt.timeTakenSeconds}s
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
 
                   <div className="space-y-2">
                     <div className="font-bold text-[#202124]">

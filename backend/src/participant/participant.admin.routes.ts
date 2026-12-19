@@ -125,10 +125,36 @@ participantAdminRouter.get('/:examId/results/participants', async (req, res, nex
       'NAVIGATION_ATTEMPT',
     ]);
 
-    const participants = attempts.map((att) => {
+    const teamTimeMap = new Map<string, { totalSec: number; count: number }>();
+
+    const participantsRaw = attempts.map((att) => {
+      const timingEvent = att.antiCheatEvents.find((ev) => ev.eventType === 'QUESTION_TIMING_SUMMARY');
+      const timingMeta = (
+        timingEvent?.metadata && typeof timingEvent.metadata === 'object' ? timingEvent.metadata : {}
+      ) as Record<string, unknown>;
+      const questionTimes = Array.isArray(timingMeta.questionTimes)
+        ? (timingMeta.questionTimes as Array<{
+            questionNumber: number;
+            questionId: string;
+            timeTakenSeconds: number;
+          }>)
+        : [];
       const endMs = att.submittedAt ? att.submittedAt.getTime() : Date.now();
-      const totalTimeTakenSeconds = Math.max(0, Math.round((endMs - att.startedAt.getTime()) / 1000));
-      const violations = att.antiCheatEvents.map((ev) => {
+      const totalTimeTakenSeconds =
+        typeof timingMeta.individualTotalTimeSeconds === 'number'
+          ? timingMeta.individualTotalTimeSeconds
+          : Math.max(0, Math.round((endMs - att.startedAt.getTime()) / 1000));
+
+      const prevTeam = teamTimeMap.get(att.teamId) ?? { totalSec: 0, count: 0 };
+      teamTimeMap.set(att.teamId, {
+        totalSec: prevTeam.totalSec + totalTimeTakenSeconds,
+        count: prevTeam.count + 1,
+      });
+
+      const violationEvents = att.antiCheatEvents.filter(
+        (ev) => ev.eventType !== 'QUESTION_TIMING_SUMMARY'
+      );
+      const violations = violationEvents.map((ev) => {
         const meta = (ev.metadata && typeof ev.metadata === 'object' ? ev.metadata : {}) as Record<
           string,
           unknown
@@ -143,14 +169,26 @@ participantAdminRouter.get('/:examId/results/participants', async (req, res, nex
                 ? meta.questionIndex
                 : null,
           timestamp: ev.createdAt.toISOString(),
-          details: typeof meta.detail === 'string' ? meta.detail : typeof meta.details === 'string' ? meta.details : '',
+          details:
+            typeof meta.detail === 'string'
+              ? meta.detail
+              : typeof meta.details === 'string'
+                ? meta.details
+                : '',
         };
       });
-      const strikesCount = att.antiCheatEvents.filter((ev) => STRIKE_TYPES.has(ev.eventType)).length;
+      const strikesCount = violationEvents.filter((ev) => STRIKE_TYPES.has(ev.eventType)).length;
+      const fairPlayStatus =
+        strikesCount >= 3 || att.submissionReason === 'AUTO_SUBMITTED_3_STRIKES'
+          ? 'Auto-Submitted'
+          : strikesCount > 0
+            ? 'Warned'
+            : 'Clean';
 
       return {
         attemptId: att.id,
         memberId: att.memberId,
+        teamId: att.teamId,
         fullName: att.member.fullName,
         email: att.member.email,
         isCaptain: att.member.isCaptain,
@@ -161,11 +199,23 @@ participantAdminRouter.get('/:examId/results/participants', async (req, res, nex
         startedAt: att.startedAt.toISOString(),
         submittedAt: att.submittedAt ? att.submittedAt.toISOString() : null,
         totalTimeTakenSeconds,
+        individualTotalTimeSeconds: totalTimeTakenSeconds,
         strikesCount,
+        fairPlayStatus,
+        questionTimes,
         violations,
         totalScore: att.result?.totalScore ?? null,
         maxMarks: att.result?.maxMarks ?? null,
         accuracy: att.result?.accuracy ?? null,
+      };
+    });
+
+    const participants = participantsRaw.map((p) => {
+      const tt = teamTimeMap.get(p.teamId) ?? { totalSec: p.totalTimeTakenSeconds, count: 1 };
+      return {
+        ...p,
+        teamTotalTimeSeconds: tt.totalSec,
+        teamAverageTimeSeconds: Math.round(tt.totalSec / Math.max(1, tt.count)),
       };
     });
 

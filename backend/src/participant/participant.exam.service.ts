@@ -412,6 +412,11 @@ export async function submitParticipantAttempt(
         reason?: 'MANUAL' | 'AUTO_SUBMITTED' | 'COMPLETED' | 'TIME_EXPIRED' | 'AUTO_SUBMITTED_3_STRIKES';
         totalTimeTakenSeconds?: number;
         strikesCount?: number;
+        questionTimes?: Array<{
+          questionNumber: number;
+          questionId: string;
+          timeTakenSeconds: number;
+        }>;
         violations?: Array<{
           type: string;
           questionNumber?: number;
@@ -472,6 +477,23 @@ export async function submitParticipantAttempt(
     0,
     Math.round((now.getTime() - attempt.startedAt.getTime()) / 1000)
   );
+  const effectiveElapsedSec = input.totalTimeTakenSeconds ?? serverElapsedSec;
+
+  if (input.questionTimes && input.questionTimes.length > 0) {
+    await prisma.antiCheatEvent.create({
+      data: {
+        attemptId: attempt.id,
+        memberId: participant.memberId,
+        teamId: participant.teamId,
+        examId: attempt.examId,
+        eventType: 'QUESTION_TIMING_SUMMARY',
+        metadata: {
+          questionTimes: input.questionTimes,
+          individualTotalTimeSeconds: effectiveElapsedSec,
+        } as object,
+      },
+    });
+  }
 
   return {
     submitted: true,
@@ -480,7 +502,7 @@ export async function submitParticipantAttempt(
       status: updated.status,
       startedAt: updated.startedAt,
       submittedAt: updated.submittedAt,
-      totalTimeTakenSeconds: input.totalTimeTakenSeconds ?? serverElapsedSec,
+      totalTimeTakenSeconds: effectiveElapsedSec,
       submissionReason: updated.submissionReason,
     },
   };

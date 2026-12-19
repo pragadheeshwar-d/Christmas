@@ -106,6 +106,10 @@ export function ExamPage() {
 
   const strikeCountRef = useRef(0);
   const violationsRef = useRef<ViolationRecord[]>([]);
+  const questionTimesRef = useRef<
+    Array<{ questionNumber: number; questionId: string; timeTakenSeconds: number }>
+  >([]);
+  const questionStartMsRef = useRef<number>(Date.now());
   const examStartedAtRef = useRef<string>(new Date().toISOString());
   const initialWidthRef = useRef(typeof window !== 'undefined' ? window.innerWidth : 1280);
   const lastViolationAtRef = useRef(0);
@@ -172,6 +176,7 @@ export function ExamPage() {
       }
 
       examStartedAtRef.current = new Date().toISOString();
+      questionStartMsRef.current = Date.now();
       setAttemptId(detail.attempt.id);
       setExamTitle(detail.attempt.examTitle);
       setQuestions(mappedQuestions);
@@ -194,10 +199,30 @@ export function ExamPage() {
     }
   }, [quizState, loadAttemptFromServer, isAutomationBlocked, recordAntiCheatEvent]);
 
+  const recordCurrentQuestionTime = useCallback(
+    (q: DemoQuestion | undefined) => {
+      if (!q) return;
+      const elapsed = Math.min(
+        QUESTION_DURATION_SECONDS,
+        Math.max(1, Math.round((Date.now() - questionStartMsRef.current) / 1000))
+      );
+      const existingIdx = questionTimesRef.current.findIndex((item) => item.questionId === q.id);
+      const entry = { questionNumber: q.number, questionId: q.id, timeTakenSeconds: elapsed };
+      if (existingIdx >= 0) {
+        questionTimesRef.current[existingIdx] = entry;
+      } else {
+        questionTimesRef.current.push(entry);
+      }
+      questionStartMsRef.current = Date.now();
+    },
+    []
+  );
+
   const handleFinalize = useCallback(
     async (reason: 'COMPLETED' | 'TIME_EXPIRED' | 'AUTO_SUBMITTED_3_STRIKES') => {
       if (submittingRef.current) return;
       submittingRef.current = true;
+      recordCurrentQuestionTime(questions[currentIdx]);
       const submittedAt = new Date().toISOString();
       const totalTimeTakenSeconds = Math.max(
         0,
@@ -214,6 +239,7 @@ export function ExamPage() {
               submittedAt,
               totalTimeTakenSeconds,
               strikesCount: strikeCountRef.current,
+              questionTimes: questionTimesRef.current,
               violations: violationsRef.current,
             }),
           });
@@ -263,6 +289,7 @@ export function ExamPage() {
         if (prev <= 1) {
           const activeQ = questions[currentIdx];
           if (activeQ) {
+            recordCurrentQuestionTime(activeQ);
             void persistAnswer(activeQ.id, {
               selectedOptionId: answers[activeQ.id] ?? null,
               visited: true,
@@ -645,6 +672,7 @@ export function ExamPage() {
   };
 
   const handleNextQuestion = () => {
+    recordCurrentQuestionTime(currentQuestion);
     if (currentIdx < questions.length - 1) {
       setCurrentIdx((idx) => idx + 1);
       setQuestionSecondsLeft(QUESTION_DURATION_SECONDS);
@@ -732,8 +760,12 @@ export function ExamPage() {
         </div>
       }
     >
-      {/* Clean User Name + Team Name Diagonal Stripes */}
-      <ForensicWatermark userName={participant.fullName} teamName={participant.teamName} />
+      {/* Clean User Name + Team Name + Email Diagonal Stripes */}
+      <ForensicWatermark
+        userName={participant.fullName}
+        teamName={participant.teamName}
+        email={participant.email}
+      />
 
       {/* 4-Color Google Progress Bar */}
       <div className="max-w-2xl mx-auto w-full h-1.5 rounded-full bg-[#E8EAED] overflow-hidden">

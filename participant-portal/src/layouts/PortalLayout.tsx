@@ -128,15 +128,12 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         {mobileNavOpen && (
-          <div className="md:hidden max-w-5xl mx-auto mt-2 frost-card border border-sky-100 rounded-2xl shadow-md px-4 py-3 flex flex-col gap-1.5">
+          <div className="md:hidden max-w-5xl mx-auto mt-2 bg-white border border-[#DADCE0] rounded-2xl shadow-md px-4 py-3 flex flex-col gap-1.5">
             <NavLink to="/dashboard" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
               Lobby
             </NavLink>
             <NavLink to="/results/team" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
               Team Status
-            </NavLink>
-            <NavLink to="/results/individual" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
-              Individual Result
             </NavLink>
             <NavLink to="/leaderboard" onClick={() => setMobileNavOpen(false)} className={navLinkCls}>
               Leaderboard
@@ -146,15 +143,16 @@ export function PortalLayout({ children }: { children: React.ReactNode }) {
         <FairyLightGarland />
       </header>
 
-      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8 animate-slide-x">
+      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4 animate-slide-x">
         {isOffline && <NetworkDisconnectedBanner onRetry={() => setIsOffline(false)} />}
         {isSessionExpired ? <SessionExpiredState onRelogin={handleLogout} /> : children}
       </main>
 
-      <footer className="relative z-10 py-4 px-4 text-center text-xs text-slate-500">
-        <div className="max-w-5xl mx-auto border-t border-slate-200/70 pt-3">
-          GDGoC KCE x Christmas &bull; TechXmas 2026 Round 1 Portal &bull; Standalone Participant Portal
-        </div>
+      <footer className="relative z-10 py-3 px-4 text-center text-xs text-[#5F6368] border-t border-[#DADCE0] bg-white/90">
+        GDGoC KCE &times; Christmas &bull; TechXmas 2026 &nbsp;|&nbsp; Support:{' '}
+        <a href="mailto:gdgoc@kce.ac.in" className="font-semibold text-[#1A73E8] hover:underline">
+          gdgoc@kce.ac.in
+        </a>
       </footer>
     </div>
   );
