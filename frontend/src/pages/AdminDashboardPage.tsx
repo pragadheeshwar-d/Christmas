@@ -42,6 +42,8 @@ type SectionId =
   | 'registration_settings'
   | 'announcements'
   | 'organizers'
+  | 'quiz_builder'
+  | 'quiz_results'
   | 'logs';
 
 const SIDEBAR_GROUPS: Array<{
@@ -53,6 +55,8 @@ const SIDEBAR_GROUPS: Array<{
     items: [
       { id: 'overview', title: 'Overview', icon: LayoutDashboard },
       { id: 'teams', title: 'Participants & Teams', icon: Users },
+      { id: 'quiz_builder', title: 'Quiz Management', icon: BookOpen },
+      { id: 'quiz_results', title: 'Quiz Results', icon: Sparkles },
     ],
   },
   {
@@ -74,6 +78,19 @@ export function AdminDashboardPage() {
   const [active, setActive] = useState<SectionId>('overview');
   const [statusMsg, setStatusMsg] = useState<string>('');
   const [teamSearch, setTeamSearch] = useState('');
+  const [selectedExamId, setSelectedExamId] = useState<string>('');
+  const [qSectionId, setQSectionId] = useState<string>('');
+  const [qPrompt, setQPrompt] = useState<string>('');
+  const [qMarks, setQMarks] = useState<number>(1);
+  const [qOptions, setQOptions] = useState<string[]>(['', '', '', '']);
+  const [qCorrectIdx, setQCorrectIdx] = useState<number>(0);
+  const [newExamTitle, setNewExamTitle] = useState<string>('');
+  const [newExamDesc, setNewExamDesc] = useState<string>('');
+  const [newExamDuration, setNewExamDuration] = useState<number>(40);
+  const [newExamMarks, setNewExamMarks] = useState<number>(40);
+  const [newExamNegMarking, setNewExamNegMarking] = useState<boolean>(false);
+  const [quizSearch, setQuizSearch] = useState<string>('');
+  const [previewExamId, setPreviewExamId] = useState<string>('');
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
@@ -162,6 +179,177 @@ export function AdminDashboardPage() {
     queryKey: ['cms', 'admin', 'organizers'],
     queryFn: () => apiFetch<{ organizers: any[] }>('/api/cms/admin/organizers'),
     enabled: active === 'organizers',
+  });
+
+  const adminQuestionsQuery = useQuery({
+    queryKey: ['admin', 'questions'],
+    queryFn: () =>
+      apiFetch<{
+        questions: Array<{
+          id: string;
+          prompt: string;
+          marks: number;
+          isActive: boolean;
+          section: { id: string; name: string; slug: string };
+          options: Array<{ id: string; label: string; isCorrect: boolean }>;
+        }>;
+        sections: Array<{ id: string; name: string; slug: string }>;
+      }>('/api/admin/questions'),
+    enabled: active === 'quiz_builder',
+  });
+
+  const createQuestionMutation = useMutation({
+    mutationFn: () =>
+      apiFetch('/api/admin/questions', {
+        method: 'POST',
+        body: JSON.stringify({
+          sectionId: qSectionId || adminQuestionsQuery.data?.sections?.[0]?.id || '',
+          prompt: qPrompt.trim(),
+          marks: Number(qMarks) || 1,
+          isActive: true,
+          options: qOptions
+            .map((label, idx) => ({ label: label.trim(), isCorrect: idx === qCorrectIdx }))
+            .filter((o) => o.label.length > 0),
+        }),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'questions'] });
+      setQPrompt('');
+      setQOptions(['', '', '', '']);
+      setQCorrectIdx(0);
+      setStatusMsg('Question created successfully.');
+    },
+    onError: (err) => setStatusMsg(`Error: ${err instanceof Error ? err.message : 'Failed to create question'}`),
+  });
+
+  const deleteQuestionMutation = useMutation({
+    mutationFn: (id: string) => apiFetch(`/api/admin/questions/${id}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'questions'] });
+      setStatusMsg('Question removed.');
+    },
+    onError: (err) => setStatusMsg(`Error: ${err instanceof Error ? err.message : 'Failed to delete question'}`),
+  });
+
+  const createExamMutation = useMutation({
+    mutationFn: () =>
+      apiFetch<{ exam: { id: string; title: string } }>('/api/admin/exams', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: newExamTitle.trim(),
+          description: newExamDesc.trim() || 'Christmas Tech Quest Quiz',
+          durationMinutes: Number(newExamDuration) || 40,
+          totalMarks: Number(newExamMarks) || 40,
+          negativeMarkingEnabled: newExamNegMarking,
+        }),
+      }),
+    onSuccess: (res) => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'exams'] });
+      setSelectedExamId(res.exam.id);
+      setNewExamTitle('');
+      setNewExamDesc('');
+      setStatusMsg(`Draft quiz "${res.exam.title}" created.`);
+    },
+    onError: (err) => setStatusMsg(`Error: ${err instanceof Error ? err.message : 'Failed to create quiz'}`),
+  });
+
+  const examActionMutation = useMutation({
+    mutationFn: ({ id, action }: { id: string; action: 'publish' | 'unpublish' | 'archive' }) =>
+      apiFetch(`/api/admin/exams/${id}/${action}`, { method: 'POST' }),
+    onSuccess: (_, vars) => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'exams'] });
+      setStatusMsg(`Quiz ${vars.action}ed successfully.`);
+    },
+    onError: (err) => setStatusMsg(`Error: ${err instanceof Error ? err.message : 'Action failed'}`),
+  });
+
+  const examPreviewQuery = useQuery({
+    queryKey: ['admin', 'exams', previewExamId, 'preview'],
+    queryFn: () =>
+      apiFetch<{
+        isAdminPreview: boolean;
+        exam: { title: string; description: string; durationMinutes: number; totalMarks: number };
+        questions: Array<{ id: string; prompt: string; marks: number; options: Array<{ id: string; label: string; isCorrect: boolean }> }>;
+      }>(`/api/admin/exams/${previewExamId}/preview`),
+    enabled: Boolean(previewExamId),
+  });
+
+  const adminExamsQuery = useQuery({
+    queryKey: ['admin', 'exams'],
+    queryFn: () =>
+      apiFetch<{
+        exams: Array<{
+          id: string;
+          title: string;
+          status: string;
+          publicationStatus?: string;
+          durationMinutes?: number;
+          totalMarks?: number;
+          questionCount?: number;
+          attemptCount?: number;
+        }>;
+      }>('/api/admin/exams'),
+    enabled: active === 'quiz_results' || active === 'quiz_builder',
+  });
+
+  const activeExamId = selectedExamId || adminExamsQuery.data?.exams?.[0]?.id || '';
+
+  const quizResultsQuery = useQuery({
+    queryKey: ['admin', 'exams', activeExamId, 'results'],
+    queryFn: () =>
+      apiFetch<{
+        exam: { id: string; title: string; resultsPublished: boolean };
+        summary?: {
+          submittedAttempts: number;
+          evaluatedAttempts: number;
+          completedTeamResults: number;
+          pendingTeamResults: number;
+        };
+      }>(`/api/admin/exams/${activeExamId}/results`),
+    enabled: active === 'quiz_results' && Boolean(activeExamId),
+  });
+
+  const quizTeamResultsQuery = useQuery({
+    queryKey: ['admin', 'exams', activeExamId, 'results', 'teams'],
+    queryFn: () =>
+      apiFetch<{
+        teams?: Array<{
+          id: string;
+          rank: number | null;
+          submittedMembersCount: number;
+          member1Score: number | null;
+          member2Score: number | null;
+          member3Score: number | null;
+          averageScore: number | null;
+          status: string;
+          team?: { teamCode: string; name: string };
+        }>;
+      }>(`/api/admin/exams/${activeExamId}/results/teams`),
+    enabled: active === 'quiz_results' && Boolean(activeExamId),
+  });
+
+  const evaluateMutation = useMutation({
+    mutationFn: () =>
+      apiFetch<{ evaluatedCount: number; autoExpiredCount: number }>(`/api/admin/exams/${activeExamId}/evaluate`, {
+        method: 'POST',
+      }),
+    onSuccess: (res) => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'exams', activeExamId, 'results'] });
+      setStatusMsg(`Evaluated ${res.evaluatedCount} attempts (auto-expired: ${res.autoExpiredCount}).`);
+    },
+    onError: (err) => setStatusMsg(`Error: ${err instanceof Error ? err.message : 'Evaluation failed'}`),
+  });
+
+  const publishResultsMutation = useMutation({
+    mutationFn: (publish: boolean) =>
+      apiFetch(`/api/admin/exams/${activeExamId}/${publish ? 'publish-results' : 'unpublish-results'}`, {
+        method: 'POST',
+      }),
+    onSuccess: (_, publish) => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'exams', activeExamId, 'results'] });
+      setStatusMsg(publish ? 'Results published to participants.' : 'Results unpublished.');
+    },
+    onError: (err) => setStatusMsg(`Error: ${err instanceof Error ? err.message : 'Action failed'}`),
   });
 
   const teamStatusMutation = useMutation({
@@ -1037,6 +1225,478 @@ export function AdminDashboardPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {active === 'quiz_builder' && (
+            <div className="space-y-5">
+              {/* Summary cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                  <div className="text-[11px] font-semibold text-slate-500">TOTAL QUIZZES</div>
+                  <div className="text-2xl font-bold text-slate-900 mt-1">
+                    {adminExamsQuery.data?.exams.length ?? 0}
+                  </div>
+                </div>
+                <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                  <div className="text-[11px] font-semibold text-slate-500">DRAFT</div>
+                  <div className="text-2xl font-bold text-amber-600 mt-1">
+                    {adminExamsQuery.data?.exams.filter((e) => e.status === 'DRAFT').length ?? 0}
+                  </div>
+                </div>
+                <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                  <div className="text-[11px] font-semibold text-slate-500">PUBLISHED</div>
+                  <div className="text-2xl font-bold text-emerald-600 mt-1">
+                    {adminExamsQuery.data?.exams.filter((e) => e.status === 'LIVE' || e.status === 'SCHEDULED').length ?? 0}
+                  </div>
+                </div>
+                <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                  <div className="text-[11px] font-semibold text-slate-500">ARCHIVED</div>
+                  <div className="text-2xl font-bold text-slate-500 mt-1">
+                    {adminExamsQuery.data?.exams.filter((e) => e.status === 'CLOSED').length ?? 0}
+                  </div>
+                </div>
+              </div>
+
+              {/* Create New Quiz (Draft) */}
+              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4 shadow-sm">
+                <div>
+                  <h2 className="text-lg font-bold text-slate-900">Create New Quiz (Draft)</h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Quizzes start in DRAFT status until you add questions and publish.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    value={newExamTitle}
+                    onChange={(e) => setNewExamTitle(e.target.value)}
+                    placeholder="Quiz Title (e.g. Round 2 Tech Quiz)"
+                    className={inputClass}
+                  />
+                  <input
+                    type="text"
+                    value={newExamDesc}
+                    onChange={(e) => setNewExamDesc(e.target.value)}
+                    placeholder="Short Description"
+                    className={inputClass}
+                  />
+                  <input
+                    type="number"
+                    min={1}
+                    max={300}
+                    value={newExamDuration}
+                    onChange={(e) => setNewExamDuration(Number(e.target.value))}
+                    placeholder="Duration (minutes)"
+                    className={inputClass}
+                  />
+                  <input
+                    type="number"
+                    min={1}
+                    max={1000}
+                    value={newExamMarks}
+                    onChange={(e) => setNewExamMarks(Number(e.target.value))}
+                    placeholder="Total Marks"
+                    className={inputClass}
+                  />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <input
+                      type="checkbox"
+                      checked={newExamNegMarking}
+                      onChange={(e) => setNewExamNegMarking(e.target.checked)}
+                    />
+                    <span>Enable Negative Marking</span>
+                  </label>
+                  <button
+                    onClick={() => createExamMutation.mutate()}
+                    disabled={createExamMutation.isPending || newExamTitle.trim().length < 3}
+                    className={primaryBtnClass}
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>{createExamMutation.isPending ? 'Creating...' : 'Save Draft Quiz'}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Quiz Listing Table */}
+              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="text-sm font-bold text-slate-900">All Quizzes</h3>
+                  <input
+                    type="text"
+                    value={quizSearch}
+                    onChange={(e) => setQuizSearch(e.target.value)}
+                    placeholder="Search quizzes..."
+                    className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"
+                  />
+                </div>
+                <div className="overflow-x-auto border border-slate-200/80 rounded-xl">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200/80">
+                      <tr>
+                        <th className="px-3.5 py-2.5">Title</th>
+                        <th className="px-3.5 py-2.5">Questions</th>
+                        <th className="px-3.5 py-2.5">Duration</th>
+                        <th className="px-3.5 py-2.5">Status</th>
+                        <th className="px-3.5 py-2.5">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {(adminExamsQuery.data?.exams ?? [])
+                        .filter((e) => e.title.toLowerCase().includes(quizSearch.toLowerCase()))
+                        .map((ex) => (
+                          <tr key={ex.id} className="hover:bg-slate-50/70">
+                            <td className="px-3.5 py-2.5 font-semibold text-slate-900">{ex.title}</td>
+                            <td className="px-3.5 py-2.5">{ex.questionCount ?? 0}</td>
+                            <td className="px-3.5 py-2.5">{ex.durationMinutes ?? 40} min</td>
+                            <td className="px-3.5 py-2.5">
+                              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+                                {ex.status}
+                              </span>
+                            </td>
+                            <td className="px-3.5 py-2.5">
+                              <div className="flex flex-wrap gap-1.5">
+                                <button
+                                  onClick={() => setPreviewExamId(ex.id)}
+                                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold"
+                                >
+                                  Preview
+                                </button>
+                                {ex.status === 'DRAFT' && (
+                                  <button
+                                    onClick={() => examActionMutation.mutate({ id: ex.id, action: 'publish' })}
+                                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
+                                  >
+                                    Publish
+                                  </button>
+                                )}
+                                {(ex.status === 'LIVE' || ex.status === 'SCHEDULED') && (
+                                  <button
+                                    onClick={() => examActionMutation.mutate({ id: ex.id, action: 'unpublish' })}
+                                    className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-semibold"
+                                  >
+                                    Unpublish
+                                  </button>
+                                )}
+                                {ex.status !== 'CLOSED' && (
+                                  <button
+                                    onClick={() => examActionMutation.mutate({ id: ex.id, action: 'archive' })}
+                                    className="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-semibold"
+                                  >
+                                    Archive
+                                  </button>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {previewExamId && examPreviewQuery.data && (
+                <div className="bg-blue-50/60 rounded-2xl border border-blue-200 p-6 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                        Admin Preview (no attempt recorded)
+                      </span>
+                      <h3 className="text-base font-bold text-slate-900">
+                        {examPreviewQuery.data.exam.title}
+                      </h3>
+                    </div>
+                    <button
+                      onClick={() => setPreviewExamId('')}
+                      className={secondaryBtnClass}
+                    >
+                      Close Preview
+                    </button>
+                  </div>
+                  <div className="space-y-2">
+                    {examPreviewQuery.data.questions.map((q, idx) => (
+                      <div key={q.id} className="p-3.5 rounded-xl bg-white border border-blue-100">
+                        <div className="text-xs font-bold text-slate-900">
+                          Q{idx + 1}. {q.prompt} ({q.marks} mark)
+                        </div>
+                        <div className="flex flex-wrap gap-1.5 mt-2">
+                          {q.options.map((o) => (
+                            <span
+                              key={o.id}
+                              className={`text-xs px-2 py-0.5 rounded-lg border ${
+                                o.isCorrect
+                                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 font-semibold'
+                                  : 'bg-slate-50 border-slate-200 text-slate-600'
+                              }`}
+                            >
+                              {o.label}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4 shadow-sm">
+                <div>
+                  <h2 className="text-lg font-bold text-slate-900">Create Quiz Question</h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Add a multiple-choice question to the active exam.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="sm:col-span-2">
+                    <label className="text-xs font-semibold text-slate-700">Section</label>
+                    <select
+                      value={qSectionId || adminQuestionsQuery.data?.sections?.[0]?.id || ''}
+                      onChange={(e) => setQSectionId(e.target.value)}
+                      className={inputClass}
+                    >
+                      {adminQuestionsQuery.data?.sections.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-slate-700">Marks</label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={10}
+                      value={qMarks}
+                      onChange={(e) => setQMarks(Number(e.target.value))}
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-slate-700">Question Prompt</label>
+                  <textarea
+                    rows={3}
+                    value={qPrompt}
+                    onChange={(e) => setQPrompt(e.target.value)}
+                    placeholder="Enter the question text (minimum 5 characters)..."
+                    className={inputClass}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-semibold text-slate-700">
+                    Options (select the correct answer)
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {qOptions.map((opt, idx) => (
+                      <div key={idx} className="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          name="correctOption"
+                          checked={qCorrectIdx === idx}
+                          onChange={() => setQCorrectIdx(idx)}
+                          className="accent-blue-600"
+                        />
+                        <input
+                          type="text"
+                          value={opt}
+                          onChange={(e) => {
+                            const next = [...qOptions];
+                            next[idx] = e.target.value;
+                            setQOptions(next);
+                          }}
+                          placeholder={`Option ${String.fromCharCode(65 + idx)}`}
+                          className={inputClass}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => createQuestionMutation.mutate()}
+                  disabled={createQuestionMutation.isPending || qPrompt.trim().length < 5}
+                  className={primaryBtnClass}
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>{createQuestionMutation.isPending ? 'Saving...' : 'Add Question'}</span>
+                </button>
+              </div>
+
+              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-3 shadow-sm">
+                <h3 className="text-sm font-bold text-slate-900">
+                  Existing Questions ({adminQuestionsQuery.data?.questions.length ?? 0})
+                </h3>
+                <div className="space-y-2.5">
+                  {adminQuestionsQuery.data?.questions.map((q) => (
+                    <div
+                      key={q.id}
+                      className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start justify-between gap-3"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-2 text-[11px] font-semibold">
+                          <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                            {q.section.name}
+                          </span>
+                          <span className="text-slate-500">{q.marks} mark(s)</span>
+                          {!q.isActive && (
+                            <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                              Inactive
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm font-semibold text-slate-900">{q.prompt}</p>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {q.options.map((o) => (
+                            <span
+                              key={o.id}
+                              className={`text-xs px-2.5 py-0.5 rounded-lg border ${
+                                o.isCorrect
+                                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 font-semibold'
+                                  : 'bg-white border-slate-200 text-slate-600'
+                              }`}
+                            >
+                              {o.label}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <button
+                        onClick={() => deleteQuestionMutation.mutate(q.id)}
+                        disabled={deleteQuestionMutation.isPending}
+                        className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
+                        title="Delete / deactivate question"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {active === 'quiz_results' && (
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-5 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-bold text-slate-900">Participant Quiz Results</h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Evaluate submitted attempts and publish team rankings.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    value={activeExamId}
+                    onChange={(e) => setSelectedExamId(e.target.value)}
+                    className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800"
+                  >
+                    {adminExamsQuery.data?.exams.map((ex) => (
+                      <option key={ex.id} value={ex.id}>
+                        {ex.title} ({ex.status})
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    onClick={() => evaluateMutation.mutate()}
+                    disabled={!activeExamId || evaluateMutation.isPending}
+                    className={primaryBtnClass}
+                  >
+                    <Activity className="w-3.5 h-3.5" />
+                    <span>{evaluateMutation.isPending ? 'Evaluating...' : 'Evaluate Attempts'}</span>
+                  </button>
+                  {quizResultsQuery.data?.exam.resultsPublished ? (
+                    <button
+                      onClick={() => publishResultsMutation.mutate(false)}
+                      disabled={publishResultsMutation.isPending}
+                      className={secondaryBtnClass}
+                    >
+                      <span>Unpublish Results</span>
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => publishResultsMutation.mutate(true)}
+                      disabled={!activeExamId || publishResultsMutation.isPending}
+                      className={primaryBtnClass}
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Publish Results</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {quizResultsQuery.data && (
+                <>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                      <div className="text-[11px] font-semibold text-slate-500">SUBMITTED ATTEMPTS</div>
+                      <div className="text-xl font-bold text-slate-900 mt-1">
+                        {quizResultsQuery.data.summary?.submittedAttempts ?? 0}
+                      </div>
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                      <div className="text-[11px] font-semibold text-slate-500">EVALUATED</div>
+                      <div className="text-xl font-bold text-slate-900 mt-1">
+                        {quizResultsQuery.data.summary?.evaluatedAttempts ?? 0}
+                      </div>
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                      <div className="text-[11px] font-semibold text-slate-500">COMPLETED TEAMS</div>
+                      <div className="text-xl font-bold text-emerald-700 mt-1">
+                        {quizResultsQuery.data.summary?.completedTeamResults ?? 0}
+                      </div>
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                      <div className="text-[11px] font-semibold text-slate-500">PUBLICATION</div>
+                      <div className="text-sm font-bold text-slate-900 mt-1.5">
+                        {quizResultsQuery.data.exam?.resultsPublished ? 'PUBLISHED' : 'DRAFT'}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto border border-slate-200/80 rounded-xl">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200/80">
+                        <tr>
+                          <th className="px-3.5 py-2.5">Rank</th>
+                          <th className="px-3.5 py-2.5">Team</th>
+                          <th className="px-3.5 py-2.5">Members</th>
+                          <th className="px-3.5 py-2.5">Scores (M1/M2/M3)</th>
+                          <th className="px-3.5 py-2.5">Average</th>
+                          <th className="px-3.5 py-2.5">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {(quizTeamResultsQuery.data?.teams ?? []).map((tr) => (
+                          <tr key={tr.id} className="hover:bg-slate-50/70">
+                            <td className="px-3.5 py-2.5 font-bold text-slate-900">{tr.rank ?? '—'}</td>
+                            <td className="px-3.5 py-2.5">
+                              <div className="font-semibold text-slate-900">{tr.team?.name ?? '—'}</div>
+                              <div className="text-[11px] text-slate-500">{tr.team?.teamCode ?? '—'}</div>
+                            </td>
+                            <td className="px-3.5 py-2.5">{tr.submittedMembersCount}/3</td>
+                            <td className="px-3.5 py-2.5 font-semibold">
+                              {tr.member1Score ?? '—'} / {tr.member2Score ?? '—'} / {tr.member3Score ?? '—'}
+                            </td>
+                            <td className="px-3.5 py-2.5">{tr.averageScore ?? '—'}</td>
+                            <td className="px-3.5 py-2.5">
+                              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+                                {tr.status}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
             </div>
           )}
 
