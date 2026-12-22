@@ -1,14 +1,70 @@
+import { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Clock, Info, Mail } from 'lucide-react';
 import { GoogleColorBar } from './FestiveDecorations';
 
-const LEADERBOARD_URL = 'https://gdg-christmas-quiz-gold.vercel.app/leaderboard';
+const LEADERBOARD_URL = 'https://gdg-christmas.vercel.app/leaderboard';
+const ROUND2_START_MS = new Date('2026-12-23T16:30:00+05:30').getTime();
+const ROUND2_END_MS = new Date('2026-12-23T18:30:00+05:30').getTime();
+
+function getRound2State() {
+  const now = Date.now();
+  const isLive = now >= ROUND2_START_MS && now <= ROUND2_END_MS;
+  const diff = Math.max(0, ROUND2_START_MS - now);
+  return {
+    isLive,
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hrs: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    mins: Math.floor((diff / (1000 * 60)) % 60),
+    secs: Math.floor((diff / 1000) % 60),
+  };
+}
 
 export function Round1StandingsCard() {
+  const [r2, setR2] = useState(getRound2State);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setR2(getRound2State()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <div className="bg-[#FFFFFF] border border-[#DADCE0] rounded-2xl shadow-xl overflow-hidden">
       <GoogleColorBar />
 
       <div className="p-6 sm:p-7 space-y-5">
+        {/* Live Round 2 Countdown Module at Very Top */}
+        <div className="rounded-xl bg-[#F8F9FA] border border-[#DADCE0] p-3.5 space-y-2.5">
+          <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 text-[#EA4335]">
+              <span className="w-2 h-2 rounded-full bg-[#EA4335] animate-pulse shrink-0" />
+              <span>ROUND 2 STARTS IN</span>
+            </span>
+            <span className="text-[#5F6368] font-semibold">Wed, 23 Dec &bull; 4:30 PM</span>
+          </div>
+
+          {r2.isLive ? (
+            <div className="py-2 px-3 rounded-lg bg-[#E6F4EA] border border-emerald-200 text-center text-xs font-extrabold text-[#137333]">
+              ROUND 2 LIVE NOW &bull; 4:30 PM &ndash; 6:30 PM
+            </div>
+          ) : (
+            <div className="grid grid-cols-4 gap-2 text-center">
+              {[
+                { label: 'DAYS', val: r2.days },
+                { label: 'HRS', val: r2.hrs },
+                { label: 'MIN', val: r2.mins },
+                { label: 'SEC', val: r2.secs },
+              ].map((u) => (
+                <div key={u.label} className="py-1.5 px-2 rounded-lg bg-white border border-[#DADCE0]">
+                  <div className="text-base sm:text-lg font-extrabold font-mono text-[#202124] tabular-nums leading-tight">
+                    {String(u.val).padStart(2, '0')}
+                  </div>
+                  <div className="text-[9px] font-bold text-[#5F6368]">{u.label}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         {/* Card Header */}
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] text-[#137333] text-[11px] font-extrabold uppercase tracking-wider">
