@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import {
+  ArrowRight,
   Award,
   Calendar,
   Gift,
@@ -139,9 +140,19 @@ export function LandingPage() {
                 </span>
               </div>
 
-              {/* Clean Festive Tree */}
-              <div className="pt-2 flex justify-center lg:justify-start">
+              {/* Clean Festive Tree + Leaderboard CTA */}
+              <div className="pt-2 flex flex-col sm:flex-row items-center lg:items-start gap-4">
                 <AnimatedChristmasTree size="hero" />
+                <a
+                  href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1E1E1E] border-[1.5px] border-[#1E1E1E] shadow-[0_3px_0_#1E1E1E] font-bold text-sm hover:-translate-y-0.5 transition-all"
+                >
+                  <Trophy className="w-4 h-4 text-[#FBBC05]" />
+                  <span>View Leaderboard</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
             </motion.div>
 

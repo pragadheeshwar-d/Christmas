@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Mail, Menu, X } from 'lucide-react';
-import { QUIZ_PORTAL_URL } from '../components/QuizPortalCard';
+import { ArrowRight, Mail, Menu, Trophy, X } from 'lucide-react';
 import {
-  GdgQuizChristmasIcon,
   GdgocLogo,
   GoogleColorBar,
   SnowWaveDivider,
@@ -94,41 +92,28 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </a>
             ))}
 
-            {/* Highlighted Separate Quiz Portal Pill with Animated GDG Christmas-Cap Icon */}
             <a
-              href={QUIZ_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-[1.5px] border-[#1E1E1E] font-bold text-sm transition-all shadow-[0_2px_0_#1E1E1E] hover:-translate-y-0.5 bg-[#E8F0FE] hover:bg-[#C3ECF6] text-[#1E1E1E]"
-            >
-              <GdgQuizChristmasIcon />
-              <span>Quiz</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-[#EA4335] text-white text-[10px] font-extrabold uppercase tracking-wider leading-none">
-                R1
-              </span>
-            </a>
-
-            <a
-              href={QUIZ_PORTAL_URL}
+              href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
               target="_blank"
               rel="noopener noreferrer"
               className="gdg-btn-primary inline-flex items-center gap-1.5 px-5 py-2 rounded-full font-bold text-sm cursor-pointer"
             >
-              <span>Quiz Portal</span>
+              <Trophy className="w-4 h-4 text-[#FBBC05]" />
+              <span>Leaderboard</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </nav>
 
-          {/* Mobile Quiz Portal + Menu */}
+          {/* Mobile Leaderboard + Menu */}
           <div className="flex md:hidden items-center gap-1.5 shrink-0">
             <a
-              href={QUIZ_PORTAL_URL}
+              href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
               target="_blank"
               rel="noopener noreferrer"
               className="gdg-btn-primary inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-full font-bold text-xs"
             >
-              <GdgQuizChristmasIcon className="w-4 h-4 shrink-0" />
-              <span>Quiz Portal</span>
+              <Trophy className="w-3.5 h-3.5 text-[#FBBC05] shrink-0" />
+              <span>Leaderboard</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </a>
 
@@ -170,19 +155,17 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
         <nav className="p-4 space-y-2">
           <a
-            href={QUIZ_PORTAL_URL}
+            href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMobileMenu}
             className="flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#E8F0FE] border-[1.5px] border-[#1E1E1E] text-[#1E1E1E]"
           >
             <span className="inline-flex items-center gap-2">
-              <GdgQuizChristmasIcon />
-              <span>Quiz Portal</span>
+              <Trophy className="w-4 h-4 text-[#FBBC05]" />
+              <span>Leaderboard</span>
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-[#EA4335] text-white text-[10px] font-extrabold uppercase">
-              Round 1
-            </span>
+            <ArrowRight className="w-4 h-4" />
           </a>
 
           {ANCHOR_LINKS.map((item) => (
