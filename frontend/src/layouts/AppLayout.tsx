@@ -12,10 +12,12 @@ import { Round2FullscreenModal } from '../components/Round2FullscreenModal';
 
 const ANCHOR_LINKS = [
   { label: 'About', href: '#about' },
+  { label: 'Round 2 Challenge', href: '#round2-portal' },
+  { label: 'Submit Entry', href: '#round2-upload' },
   { label: 'Highlights', href: '#features' },
 ];
 
-const ROUND2_START_MS = new Date('2026-12-23T16:45:00+05:30').getTime();
+const ROUND2_START_MS = new Date('2026-12-25T00:00:00+05:30').getTime();
 
 function computeRound2Remaining() {
   const diff = Math.max(0, ROUND2_START_MS - Date.now());

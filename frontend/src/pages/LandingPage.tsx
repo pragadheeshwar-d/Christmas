@@ -22,6 +22,7 @@ import {
 } from '../components/FestiveDecorations';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 import { Round1StandingsCard } from '../components/Round1StandingsCard';
+import { Round2PortalSection } from '../components/Round2PortalSection';
 
 const FEATURES = [
   {
@@ -125,21 +126,30 @@ export function LandingPage() {
                 Help Santa and Save Christmas
               </p>
 
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8F0FE] text-[#1967D2] border border-[#4285F4]/30 text-xs font-extrabold uppercase tracking-wider">
+                ROUND 2 MOVED ONLINE &bull; FRI, DEC 25 (12:00 AM &ndash; 11:59 PM IST)
+              </div>
+
               <p className="text-sm sm:text-base text-rose-50 font-medium max-w-lg mx-auto lg:mx-0 leading-relaxed">
-                by <strong className="text-white">GDGoC KCE</strong> &bull; Assemble your 3-member
-                squad for the online qualifying quest and on-campus finale.
+                Top 20 shortlisted squads advance to the 24-hour online finale: AI Image Generation using Nano Banana. Collaborate with your squad and submit your best creation on the portal.
               </p>
 
-              {/* Mono Event Date Pill (Round 1 Alone) */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#137333] border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] text-xs font-extrabold uppercase tracking-wider">
-                  ROUND 1 COMPLETED &bull; TOP 20 QUALIFIED
-                </span>
                 <a
-                  href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
+                  href="#round2-portal"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('round2-portal')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-sm shadow-sm transition-colors"
+                >
+                  <span>Submit Round 2 Entry &darr;</span>
+                </a>
+                <a
+                  href="https://gdg-christmas.vercel.app/leaderboard"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#1E1E1E] border-[1.5px] border-[#1E1E1E] shadow-[0_3px_0_#1E1E1E] font-bold text-sm hover:-translate-y-0.5 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#202124] border border-[#DADCE0] font-bold text-sm hover:bg-[#F8F9FA] transition-colors"
                 >
                   <span>View Leaderboard</span>
                   <ArrowRight className="w-4 h-4" />
@@ -229,7 +239,12 @@ export function LandingPage() {
       </section>
 
       {/* ============================================================
-          SECTION 2: EVENT HIGHLIGHTS (#features) — Pastel Blue (#C3ECF6) Band
+          SECTION 2: ROUND 2 ONLINE FINALE & SUBMISSION PORTAL
+         ============================================================ */}
+      <Round2PortalSection />
+
+      {/* ============================================================
+          SECTION 3: EVENT HIGHLIGHTS (#features) — Pastel Blue (#C3ECF6) Band
          ============================================================ */}
       <section
         id="features"

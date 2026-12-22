@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, Clock, Info, Mail } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react';
 import { GoogleColorBar } from './FestiveDecorations';
 
 const LEADERBOARD_URL = 'https://gdg-christmas.vercel.app/leaderboard';
-const ROUND2_START_MS = new Date('2026-12-23T16:45:00+05:30').getTime();
-const ROUND2_END_MS = new Date('2026-12-23T18:30:00+05:30').getTime();
+export const WHATSAPP_CHANNEL_URL = '#whatsapp-channel';
+const ROUND2_START_MS = new Date('2026-12-25T00:00:00+05:30').getTime();
+const ROUND2_END_MS = new Date('2026-12-25T23:59:59+05:30').getTime();
 
 function getRound2State() {
   const now = Date.now();
   const isLive = now >= ROUND2_START_MS && now <= ROUND2_END_MS;
-  const diff = Math.max(0, ROUND2_START_MS - now);
+  const target = isLive ? ROUND2_END_MS : ROUND2_START_MS;
+  const diff = Math.max(0, target - now);
   return {
     isLive,
     days: Math.floor(diff / (1000 * 60 * 60 * 24)),
@@ -36,17 +38,12 @@ export function Round1StandingsCard() {
           <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider">
             <span className="inline-flex items-center gap-1.5 text-[#EA4335]">
               <span className="w-2 h-2 rounded-full bg-[#EA4335] animate-pulse shrink-0" />
-              <span>ROUND 2 STARTS IN</span>
+              <span>{r2.isLive ? 'ROUND 2 LIVE NOW • ENDS 11:59 PM IST' : 'ROUND 2 STARTS IN'}</span>
             </span>
-            <span className="text-[#5F6368] font-semibold">WED, 23 DEC &bull; 4:45 PM</span>
+            <span className="text-[#5F6368] font-semibold">FRI, 25 DEC &bull; 12:00 AM</span>
           </div>
 
-          {r2.isLive ? (
-            <div className="py-2.5 px-3 rounded-xl bg-[#E6F4EA] border border-emerald-200 text-center text-xs sm:text-sm font-extrabold text-[#137333]">
-              ROUND 2 LIVE NOW &bull; 4:45 PM &ndash; 6:30 PM
-            </div>
-          ) : (
-            <div className="grid grid-cols-4 gap-2 text-center">
+          <div className="grid grid-cols-4 gap-2 text-center">
               {[
                 { label: 'DAYS', val: r2.days },
                 { label: 'HRS', val: r2.hrs },
@@ -63,8 +60,7 @@ export function Round1StandingsCard() {
                   <div className="text-[10px] font-bold text-[#5F6368] mt-0.5">{u.label}</div>
                 </div>
               ))}
-            </div>
-          )}
+          </div>
         </div>
       </div>
 
@@ -108,26 +104,18 @@ export function Round1StandingsCard() {
                 ROUND 2 DATE
               </div>
               <div className="text-xs sm:text-sm font-extrabold text-[#202124] mt-1">
-                Wed, 23 Dec
+                Fri, 25 Dec
               </div>
             </div>
 
             <div className="rounded-xl bg-[#F8F9FA] border border-[#DADCE0] border-t-4 border-t-[#34A853] p-3 text-center">
               <div className="text-[10px] font-bold uppercase tracking-wider text-[#5F6368]">
-                TIME WINDOW
+                ONLINE WINDOW
               </div>
               <div className="text-xs sm:text-sm font-extrabold text-[#202124] mt-1">
-                4:45 &ndash; 6:30 PM
+                12:00 AM &ndash; 11:59 PM
               </div>
             </div>
-          </div>
-
-          {/* Info Callout */}
-          <div className="rounded-xl bg-[#E8F0FE] border border-[#4285F4]/25 p-3.5 flex items-start gap-2.5 text-xs text-[#1967D2] leading-relaxed">
-            <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#1A73E8]" />
-            <span>
-              Shortlisted teams advance to the on-campus Round 2 finale. Check your registered email inbox for reporting instructions.
-            </span>
           </div>
 
           {/* Action Buttons */}
@@ -142,25 +130,15 @@ export function Round1StandingsCard() {
               <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
 
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('open-round2-countdown'))}
-              className="w-full h-11 px-4 rounded-xl bg-white hover:bg-[#F8F9FA] border border-[#DADCE0] text-[#202124] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            <a
+              href={WHATSAPP_CHANNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full h-11 px-4 rounded-xl bg-white hover:bg-[#F8F9FA] border border-[#DADCE0] text-[#202124] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2"
             >
-              <Clock className="w-4 h-4 text-[#EA4335] shrink-0" />
-              <span>Track Round 2 Countdown (23 Dec, 4:45 PM)</span>
-            </button>
-          </div>
-
-          {/* Card Footer */}
-          <div className="pt-2 border-t border-[#E8EAED] flex items-center justify-center gap-1.5 text-xs text-[#5F6368]">
-            <Mail className="w-3.5 h-3.5 shrink-0" />
-            <span>
-              Support:{' '}
-              <a href="mailto:gdgoc@kce.ac.in" className="font-semibold text-[#1A73E8] hover:underline">
-                gdgoc@kce.ac.in
-              </a>
-            </span>
+              <MessageCircle className="w-4 h-4 text-[#34A853] shrink-0" />
+              <span>Join Official WhatsApp Channel</span>
+            </a>
           </div>
         </div>
       </div>

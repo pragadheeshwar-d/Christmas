@@ -278,16 +278,16 @@ export function Round2FullscreenModal({
             <div className="p-6 sm:p-8 text-center space-y-6">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E8F0FE] text-[#1A73E8] text-xs sm:text-sm font-extrabold uppercase tracking-wider">
                 <Sparkles className="w-4 h-4" />
-                <span>WED, DEC 23, 2026 &bull; 4:45 PM &ndash; 6:30 PM IST</span>
+                <span>FRI, DEC 25, 2026 &bull; 12:00 AM &ndash; 11:59 PM IST</span>
               </div>
 
               {previewLive ? (
                 <div className="p-8 rounded-2xl bg-[#E6F4EA] border border-emerald-300 space-y-2">
                   <span className="inline-flex items-center gap-2 text-xl sm:text-2xl font-extrabold text-[#137333]">
                     <span className="w-3 h-3 rounded-full bg-[#34A853] animate-ping" />
-                    4:45 PM &ndash; 6:30 PM LIVE NOW
+                    12:00 AM &ndash; 11:59 PM LIVE NOW
                   </span>
-                  <p className="text-sm text-[#5F6368]">On-Campus Finale in Progress at KCE</p>
+                  <p className="text-sm text-[#5F6368]">24-Hour Online Finale in Progress</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-4 gap-3 sm:gap-4">
@@ -317,7 +317,7 @@ export function Round2FullscreenModal({
                 onClick={onTogglePreviewLive}
                 className="px-5 py-2.5 rounded-xl bg-[#F8F9FA] hover:bg-slate-100 border border-[#DADCE0] text-xs sm:text-sm font-semibold text-[#1A73E8] cursor-pointer"
               >
-                {previewLive ? 'Show Countdown Timer' : 'Preview "4:45 PM – 6:30 PM LIVE NOW"'}
+                {previewLive ? 'Show Countdown Timer' : 'Preview "12:00 AM – 11:59 PM LIVE NOW"'}
               </button>
             </div>
           </div>
