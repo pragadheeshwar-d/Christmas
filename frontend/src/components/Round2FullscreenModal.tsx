@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { Clock, Sparkles, X } from 'lucide-react';
-import { AnimatedChristmasTree } from './AnimatedChristmasTree';
 import { FairyLightGarland, GoogleColorBar } from './FestiveDecorations';
 
 interface Round2FullscreenModalProps {
@@ -11,72 +10,196 @@ interface Round2FullscreenModalProps {
   onTogglePreviewLive: () => void;
 }
 
-function DancingSanta() {
+const SPARKLES = [
+  { x: '8%', y: '18%', color: '#4285F4', delay: 0 },
+  { x: '18%', y: '72%', color: '#EA4335', delay: 0.4 },
+  { x: '26%', y: '28%', color: '#FBBC05', delay: 0.8 },
+  { x: '74%', y: '22%', color: '#34A853', delay: 0.2 },
+  { x: '84%', y: '68%', color: '#4285F4', delay: 0.6 },
+  { x: '91%', y: '34%', color: '#EA4335', delay: 1.0 },
+  { x: '50%', y: '14%', color: '#FBBC05', delay: 0.5 },
+  { x: '42%', y: '86%', color: '#34A853', delay: 0.9 },
+];
+
+function LushGreenTree({ compact = false }: { compact?: boolean }) {
   return (
     <motion.div
-      animate={{
-        y: [0, -12, 0, -8, 0],
-        rotate: [-4, 4, -4, 5, -4],
-      }}
-      transition={{
-        duration: 1.4,
-        repeat: Infinity,
-        ease: 'easeInOut',
-      }}
+      animate={{ rotate: [-1.2, 1.2, -1.2] }}
+      transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
       className="select-none pointer-events-none"
       aria-hidden="true"
     >
       <svg
-        viewBox="0 0 140 160"
-        className="w-28 h-32 sm:w-36 sm:h-40 drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]"
+        viewBox="0 0 220 280"
+        className={compact ? 'w-32 h-40' : 'w-56 h-72 xl:w-64 xl:h-80 drop-shadow-md'}
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Hat */}
-        <path d="M40 46 C45 16, 95 16, 102 46 Z" fill="#EA4335" stroke="#1E1E1E" strokeWidth="3" />
-        <circle cx="105" cy="36" r="8" fill="#FFFFFF" stroke="#1E1E1E" strokeWidth="2.5" />
-        <rect x="36" y="42" width="68" height="12" rx="6" fill="#FFFFFF" stroke="#1E1E1E" strokeWidth="2.5" />
+        <defs>
+          <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FBBC05" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#FBBC05" stopOpacity="0" />
+          </radialGradient>
+        </defs>
 
-        {/* Face */}
-        <circle cx="70" cy="68" r="20" fill="#FFD6B0" stroke="#1E1E1E" strokeWidth="2.5" />
-        <circle cx="62" cy="64" r="2.6" fill="#1E1E1E" />
-        <circle cx="78" cy="64" r="2.6" fill="#1E1E1E" />
-        <circle cx="70" cy="70" r="3.5" fill="#EA4335" />
+        {/* Soft Snow Base */}
+        <ellipse cx="110" cy="252" rx="86" ry="16" fill="#E8F0FE" />
 
-        {/* Beard */}
-        <path
-          d="M48 72 C48 98, 92 98, 92 72 C85 80, 55 80, 48 72 Z"
-          fill="#FFFFFF"
-          stroke="#1E1E1E"
-          strokeWidth="2.5"
+        {/* Trunk */}
+        <rect x="96" y="216" width="28" height="34" rx="4" fill="#6D4C41" />
+
+        {/* Layered Pine Foliage */}
+        <path d="M110 74 L30 222 L190 222 Z" fill="#1E7E34" />
+        <path d="M110 54 L44 176 L176 176 Z" fill="#2E9E44" />
+        <path d="M110 34 L62 128 L158 128 Z" fill="#34A853" />
+
+        {/* Snow-Dusted Branch Tips */}
+        <path d="M110 34 L94 64 Q110 70 126 64 Z" fill="#FFFFFF" opacity="0.9" />
+        <path d="M62 128 Q82 135 100 126 L120 126 Q138 135 158 128 L152 119 Q110 128 68 119 Z" fill="#FFFFFF" opacity="0.82" />
+        <path d="M44 176 Q72 184 102 174 L118 174 Q148 184 176 176 L170 166 Q110 176 50 166 Z" fill="#FFFFFF" opacity="0.82" />
+
+        {/* Glowing Top Star */}
+        <motion.circle
+          cx="110"
+          cy="26"
+          r="24"
+          fill="url(#starGlow)"
+          animate={{ scale: [0.9, 1.15, 0.9], opacity: [0.7, 1, 0.7] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        />
+        <polygon
+          points="110,8 115,20 128,20 118,28 122,40 110,32 98,40 102,28 92,20 105,20"
+          fill="#FBBC05"
+          stroke="#F59E0B"
+          strokeWidth="1.5"
         />
 
-        {/* Body */}
-        <rect x="42" y="88" width="56" height="44" rx="18" fill="#EA4335" stroke="#1E1E1E" strokeWidth="3" />
-        {/* Belt */}
-        <rect x="42" y="108" width="56" height="8" fill="#1E1E1E" />
-        <rect x="63" y="106" width="14" height="12" rx="2" fill="#FBBC05" stroke="#1E1E1E" strokeWidth="2" />
+        {/* Twinkling Google Ornaments */}
+        {[
+          { cx: 110, cy: 92, c: '#EA4335', d: 0 },
+          { cx: 88, cy: 110, c: '#4285F4', d: 0.4 },
+          { cx: 132, cy: 110, c: '#FBBC05', d: 0.8 },
+          { cx: 74, cy: 152, c: '#FBBC05', d: 0.2 },
+          { cx: 110, cy: 146, c: '#4285F4', d: 0.6 },
+          { cx: 146, cy: 154, c: '#EA4335', d: 1.0 },
+          { cx: 58, cy: 198, c: '#34A853', d: 0.3 },
+          { cx: 92, cy: 196, c: '#EA4335', d: 0.7 },
+          { cx: 128, cy: 196, c: '#4285F4', d: 0.1 },
+          { cx: 162, cy: 200, c: '#FBBC05', d: 0.5 },
+        ].map((orn, idx) => (
+          <motion.circle
+            key={idx}
+            cx={orn.cx}
+            cy={orn.cy}
+            r="6"
+            fill={orn.c}
+            stroke="#FFFFFF"
+            strokeWidth="1.5"
+            animate={{ opacity: [0.65, 1, 0.65], scale: [0.95, 1.15, 0.95] }}
+            transition={{ duration: 1.6, delay: orn.d, repeat: Infinity }}
+          />
+        ))}
 
-        {/* Dancing Arms */}
-        <motion.path
-          d="M42 96 L20 76"
-          stroke="#EA4335"
-          strokeWidth="11"
-          strokeLinecap="round"
-          animate={{ d: ['M42 96 L20 76', 'M42 96 L18 106', 'M42 96 L20 76'] }}
-          transition={{ duration: 0.7, repeat: Infinity }}
-        />
-        <motion.path
-          d="M98 96 L120 76"
-          stroke="#EA4335"
-          strokeWidth="11"
-          strokeLinecap="round"
-          animate={{ d: ['M98 96 L120 106', 'M98 96 L120 74', 'M98 96 L120 106'] }}
-          transition={{ duration: 0.7, repeat: Infinity }}
-        />
+        {/* Wrapped Google Gift Boxes at Base */}
+        <rect x="44" y="226" width="28" height="24" rx="4" fill="#4285F4" />
+        <rect x="55" y="226" width="6" height="24" fill="#FBBC05" />
+        <rect x="148" y="224" width="30" height="26" rx="4" fill="#EA4335" />
+        <rect x="160" y="224" width="6" height="26" fill="#FFFFFF" />
+      </svg>
+    </motion.div>
+  );
+}
+
+function RealisticWavingSanta({ compact = false }: { compact?: boolean }) {
+  return (
+    <motion.div
+      animate={{ y: [0, -5, 0] }}
+      transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+      className="select-none pointer-events-none"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 220 280"
+        className={compact ? 'w-32 h-40' : 'w-56 h-72 xl:w-64 xl:h-80 drop-shadow-md'}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#EF4444" />
+            <stop offset="60%" stopColor="#D92626" />
+            <stop offset="100%" stopColor="#991B1B" />
+          </linearGradient>
+          <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#FFE0C2" />
+            <stop offset="100%" stopColor="#F5BFA0" />
+          </linearGradient>
+          <linearGradient id="beardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#E2E8F0" />
+          </linearGradient>
+        </defs>
+
+        {/* Ground Shadow */}
+        <ellipse cx="110" cy="256" rx="70" ry="12" fill="#E8EAED" />
 
         {/* Boots */}
-        <ellipse cx="56" cy="140" rx="10" ry="6" fill="#1E1E1E" />
-        <ellipse cx="84" cy="140" rx="10" ry="6" fill="#1E1E1E" />
+        <rect x="74" y="232" width="26" height="22" rx="8" fill="#1F2937" />
+        <rect x="120" y="232" width="26" height="22" rx="8" fill="#1F2937" />
+
+        {/* Velvet Coat Body */}
+        <path
+          d="M56 138 C56 112, 164 112, 164 138 L170 228 C170 238, 50 238, 50 228 Z"
+          fill="url(#coatGrad)"
+        />
+        {/* Plush White Fur Hem & Center Trim */}
+        <rect x="48" y="220" width="124" height="16" rx="8" fill="#FFFFFF" />
+        <rect x="103" y="132" width="14" height="90" rx="6" fill="#FFFFFF" />
+
+        {/* Black Leather Belt & Gold Buckle */}
+        <rect x="53" y="176" width="114" height="14" fill="#1E1E1E" />
+        <rect x="97" y="173" width="26" height="20" rx="4" fill="#FBBC05" stroke="#B45309" strokeWidth="2" />
+        <rect x="103" y="178" width="14" height="10" rx="2" fill="#1E1E1E" />
+
+        {/* Left Relaxed Arm */}
+        <path d="M58 142 C42 156, 38 178, 46 194" stroke="#B91C1C" strokeWidth="20" strokeLinecap="round" fill="none" />
+        <circle cx="46" cy="196" r="10" fill="#FFFFFF" />
+
+        {/* Right Waving Arm */}
+        <motion.g
+          animate={{ rotate: [-10, 14, -10] }}
+          transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ transformOrigin: '162px 142px' }}
+        >
+          <path d="M162 142 C180 124, 190 98, 184 78" stroke="url(#coatGrad)" strokeWidth="20" strokeLinecap="round" fill="none" />
+          <circle cx="184" cy="76" r="11" fill="#FFFFFF" />
+          <circle cx="184" cy="68" r="9" fill="#FFE0C2" />
+        </motion.g>
+
+        {/* Face with Rosy Cheeks */}
+        <circle cx="110" cy="96" r="32" fill="url(#skinGrad)" />
+        <ellipse cx="90" cy="102" rx="7" ry="4.5" fill="#F87171" opacity="0.45" />
+        <ellipse cx="130" cy="102" rx="7" ry="4.5" fill="#F87171" opacity="0.45" />
+
+        {/* Expressive Eyes & Warm Nose */}
+        <circle cx="97" cy="90" r="3.5" fill="#1E1E1E" />
+        <circle cx="98" cy="89" r="1.2" fill="#FFFFFF" />
+        <circle cx="123" cy="90" r="3.5" fill="#1E1E1E" />
+        <circle cx="124" cy="89" r="1.2" fill="#FFFFFF" />
+        <ellipse cx="110" cy="98" rx="6" ry="4.5" fill="#EF4444" />
+
+        {/* Fluffy Layered White Beard & Mustache */}
+        <path
+          d="M76 102 C74 148, 146 148, 144 102 C132 114, 88 114, 76 102 Z"
+          fill="url(#beardGrad)"
+        />
+        <path
+          d="M84 104 Q98 116 110 104 Q122 116 136 104 Q124 120 110 112 Q96 120 84 104 Z"
+          fill="#FFFFFF"
+        />
+
+        {/* Santa Hat with Fluffy Fur Trim & Pom-Pom */}
+        <path d="M74 74 C80 28, 146 28, 154 74 Z" fill="url(#coatGrad)" />
+        <rect x="70" y="68" width="80" height="16" rx="8" fill="#FFFFFF" />
+        <circle cx="158" cy="54" r="11" fill="#FFFFFF" />
       </svg>
     </motion.div>
   );
@@ -93,12 +216,25 @@ export function Round2FullscreenModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#D93829] text-white flex flex-col justify-between overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[radial-gradient(circle_at_top,_#FFFFFF_0%,_#F8F9FA_100%)] text-[#202124] flex flex-col justify-between overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Round 2 Finale Countdown"
     >
-      <div className="sticky top-0 z-20 bg-white border-b-[1.5px] border-[#1E1E1E]">
+      {/* Subtle Google-Colored Sparkles */}
+      <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        {SPARKLES.map((sp, i) => (
+          <motion.span
+            key={i}
+            style={{ left: sp.x, top: sp.y, backgroundColor: sp.color }}
+            className="absolute w-2.5 h-2.5 rounded-full opacity-40"
+            animate={{ y: [0, -14, 0], opacity: [0.25, 0.7, 0.25] }}
+            transition={{ duration: 3.4, delay: sp.delay, repeat: Infinity }}
+          />
+        ))}
+      </div>
+
+      <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-[#E8EAED]">
         <GoogleColorBar />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <span className="inline-flex items-center gap-2 text-sm sm:text-base font-extrabold text-[#202124]">
@@ -109,7 +245,7 @@ export function Round2FullscreenModal({
             type="button"
             onClick={onClose}
             aria-label="Close Round 2 fullscreen countdown"
-            className="w-9 h-9 rounded-full bg-[#F8F9FA] hover:bg-slate-200 border-[1.5px] border-[#1E1E1E] flex items-center justify-center text-[#1E1E1E] cursor-pointer"
+            className="w-9 h-9 rounded-full bg-[#F8F9FA] hover:bg-slate-200 border border-[#DADCE0] flex items-center justify-center text-[#202124] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -117,21 +253,21 @@ export function Round2FullscreenModal({
         <FairyLightGarland />
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center px-4 py-6 max-w-7xl mx-auto w-full gap-6">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-6 max-w-7xl mx-auto w-full gap-6">
         {/* Mobile: Tree + Santa compactly flanking above the centered timer */}
         <div className="flex lg:hidden items-end justify-center gap-6">
-          <AnimatedChristmasTree size="hero" />
-          <DancingSanta />
+          <LushGreenTree compact />
+          <RealisticWavingSanta compact />
         </div>
 
         {/* Desktop: 3-Column Horizontal Framing (Left Tree | Center Large Timer | Right Santa) */}
         <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10">
           <div className="hidden lg:flex items-center justify-center shrink-0">
-            <AnimatedChristmasTree size="hero" />
+            <LushGreenTree />
           </div>
 
           {/* Center Large Countdown Card */}
-          <div className="w-full max-w-2xl bg-white text-[#202124] border-[1.5px] border-[#1E1E1E] shadow-[0_6px_0_#1E1E1E] rounded-3xl overflow-hidden">
+          <div className="w-full max-w-2xl bg-white text-[#202124] border border-[#DADCE0] shadow-xl rounded-3xl overflow-hidden">
             <GoogleColorBar />
             <div className="p-6 sm:p-8 text-center space-y-6">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E8F0FE] text-[#1A73E8] text-xs sm:text-sm font-extrabold uppercase tracking-wider">
@@ -181,7 +317,7 @@ export function Round2FullscreenModal({
           </div>
 
           <div className="hidden lg:flex items-center justify-center shrink-0">
-            <DancingSanta />
+            <RealisticWavingSanta />
           </div>
         </div>
       </div>
