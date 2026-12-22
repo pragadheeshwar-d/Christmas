@@ -89,7 +89,7 @@ export function LandingPage() {
       {/* ============================================================
           ABOVE-THE-FOLD: FESTIVE RED HERO + GDG FRAMED REGISTRATION CARD
          ============================================================ */}
-      <section className="relative bg-[#FFFFFF] text-[#202124] pb-16 sm:pb-20 overflow-hidden border-b border-[#E8EAED]">
+      <section className="relative bg-[#FFFFFF] text-[#202124] pb-10 overflow-hidden border-b border-[#E8EAED]">
         <FairyLightGarland />
 
         {/* Subtle Warm Gold Glow */}
@@ -102,8 +102,8 @@ export function LandingPage() {
           }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 xl:gap-12 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 md:pt-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 xl:gap-12 items-start">
             {/* LEFT COLUMN: TechXmas 2026 Hero Showcase */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -217,10 +217,9 @@ export function LandingPage() {
                 </p>
 
                 <p className="text-[#434343] text-sm sm:text-base leading-relaxed">
-                  Assemble a squad of three from your college—one Captain and two Teammates—compete
-                  in the Online Qualifier on <strong className="text-[#1E1E1E]">Sunday, Dec 20</strong>,
-                  and earn your spot in the Round 2 On-Campus Grand Finale on{' '}
-                  <strong className="text-[#1E1E1E]">Wednesday, Dec 23</strong>.
+                  Top 20 shortlisted squads—one Captain and two Teammates—compete in the{' '}
+                  <strong className="text-[#1E1E1E]">Round 2 Online Grand Finale</strong> on{' '}
+                  <strong className="text-[#1E1E1E]">Friday, 25 Dec 2026 (12:00 AM &ndash; 11:59 PM IST)</strong>.
                 </p>
               </div>
 

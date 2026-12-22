@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Info, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { GoogleColorBar } from './FestiveDecorations';
 import { ROUND2_END_MS, ROUND2_START_MS } from '../utils/round2PortalState';
 
@@ -108,14 +108,6 @@ export function Round1StandingsCard() {
                 12:00 AM &ndash; 11:59 PM
               </div>
             </div>
-          </div>
-
-          {/* Info Callout */}
-          <div className="rounded-xl bg-[#E8F0FE] border border-[#4285F4]/25 p-3.5 flex items-start gap-2.5 text-xs text-[#1967D2] leading-relaxed">
-            <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#1A73E8]" />
-            <span>
-              Round 2 winners will be officially published on this TechXmas 2026 portal.
-            </span>
           </div>
 
           {/* Primary Button to Separate Round 2 View */}
