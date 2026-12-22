@@ -112,7 +112,7 @@ function LushGreenTree({ compact = false }: { compact?: boolean }) {
 function RealisticWavingSanta({ compact = false }: { compact?: boolean }) {
   return (
     <motion.div
-      animate={{ y: [0, -5, 0] }}
+      animate={{ y: [0, -6, 0] }}
       transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
       className="select-none pointer-events-none"
       aria-hidden="true"
@@ -122,84 +122,90 @@ function RealisticWavingSanta({ compact = false }: { compact?: boolean }) {
         className={compact ? 'w-32 h-40' : 'w-56 h-72 xl:w-64 xl:h-80 drop-shadow-md'}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <defs>
-          <linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#EF4444" />
-            <stop offset="60%" stopColor="#D92626" />
-            <stop offset="100%" stopColor="#991B1B" />
-          </linearGradient>
-          <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFE0C2" />
-            <stop offset="100%" stopColor="#F5BFA0" />
-          </linearGradient>
-          <linearGradient id="beardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#E2E8F0" />
-          </linearGradient>
-        </defs>
-
         {/* Ground Shadow */}
-        <ellipse cx="110" cy="256" rx="70" ry="12" fill="#E8EAED" />
+        <ellipse cx="110" cy="258" rx="68" ry="11" fill="#E8EAED" />
 
-        {/* Boots */}
-        <rect x="74" y="232" width="26" height="22" rx="8" fill="#1F2937" />
-        <rect x="120" y="232" width="26" height="22" rx="8" fill="#1F2937" />
+        {/* Red Pants */}
+        <rect x="74" y="210" width="26" height="28" rx="6" fill="#D93025" />
+        <rect x="120" y="210" width="26" height="28" rx="6" fill="#D93025" />
 
-        {/* Velvet Coat Body */}
-        <path
-          d="M56 138 C56 112, 164 112, 164 138 L170 228 C170 238, 50 238, 50 228 Z"
-          fill="url(#coatGrad)"
-        />
-        {/* Plush White Fur Hem & Center Trim */}
-        <rect x="48" y="220" width="124" height="16" rx="8" fill="#FFFFFF" />
-        <rect x="103" y="132" width="14" height="90" rx="6" fill="#FFFFFF" />
-
-        {/* Black Leather Belt & Gold Buckle */}
-        <rect x="53" y="176" width="114" height="14" fill="#1E1E1E" />
-        <rect x="97" y="173" width="26" height="20" rx="4" fill="#FBBC05" stroke="#B45309" strokeWidth="2" />
-        <rect x="103" y="178" width="14" height="10" rx="2" fill="#1E1E1E" />
+        {/* Black Boots */}
+        <rect x="70" y="234" width="32" height="20" rx="8" fill="#202124" />
+        <rect x="118" y="234" width="32" height="20" rx="8" fill="#202124" />
 
         {/* Left Relaxed Arm */}
-        <path d="M58 142 C42 156, 38 178, 46 194" stroke="#B91C1C" strokeWidth="20" strokeLinecap="round" fill="none" />
-        <circle cx="46" cy="196" r="10" fill="#FFFFFF" />
+        <path
+          d="M62 142 C44 156, 40 178, 48 194"
+          stroke="#D93025"
+          strokeWidth="20"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <circle cx="48" cy="196" r="10" fill="#FFFFFF" stroke="#DADCE0" strokeWidth="1.5" />
+        <circle cx="48" cy="204" r="8" fill="#FAD2B8" />
 
         {/* Right Waving Arm */}
         <motion.g
           animate={{ rotate: [-10, 14, -10] }}
           transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '162px 142px' }}
+          style={{ transformOrigin: '158px 142px' }}
         >
-          <path d="M162 142 C180 124, 190 98, 184 78" stroke="url(#coatGrad)" strokeWidth="20" strokeLinecap="round" fill="none" />
-          <circle cx="184" cy="76" r="11" fill="#FFFFFF" />
-          <circle cx="184" cy="68" r="9" fill="#FFE0C2" />
+          <path
+            d="M158 142 C178 124, 188 98, 182 78"
+            stroke="#D93025"
+            strokeWidth="20"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <circle cx="182" cy="76" r="10" fill="#FFFFFF" stroke="#DADCE0" strokeWidth="1.5" />
+          <circle cx="182" cy="66" r="9" fill="#FAD2B8" />
         </motion.g>
 
-        {/* Face with Rosy Cheeks */}
-        <circle cx="110" cy="96" r="32" fill="url(#skinGrad)" />
-        <ellipse cx="90" cy="102" rx="7" ry="4.5" fill="#F87171" opacity="0.45" />
-        <ellipse cx="130" cy="102" rx="7" ry="4.5" fill="#F87171" opacity="0.45" />
+        {/* Full Red Coat & Suit */}
+        <path
+          d="M56 138 C56 112, 164 112, 164 138 L170 222 C170 232, 50 232, 50 222 Z"
+          fill="#D93025"
+        />
+        {/* Plush White Fur Hem & Center Trim */}
+        <rect x="48" y="214" width="124" height="16" rx="8" fill="#FFFFFF" stroke="#E8EAED" strokeWidth="1.5" />
+        <rect x="103" y="132" width="14" height="84" rx="6" fill="#FFFFFF" stroke="#E8EAED" strokeWidth="1.2" />
 
-        {/* Expressive Eyes & Warm Nose */}
-        <circle cx="97" cy="90" r="3.5" fill="#1E1E1E" />
+        {/* Black Leather Belt & Gold Buckle */}
+        <rect x="53" y="174" width="114" height="14" fill="#202124" />
+        <rect x="97" y="171" width="26" height="20" rx="4" fill="#FBBC05" stroke="#B45309" strokeWidth="2" />
+        <rect x="103" y="176" width="14" height="10" rx="2" fill="#202124" />
+
+        {/* Warm Peach Face with Rosy Cheeks */}
+        <circle cx="110" cy="96" r="32" fill="#FAD2B8" />
+        <ellipse cx="90" cy="102" rx="7" ry="4.5" fill="#F28B82" opacity="0.7" />
+        <ellipse cx="130" cy="102" rx="7" ry="4.5" fill="#F28B82" opacity="0.7" />
+
+        {/* Dark Eyes & Red Nose */}
+        <circle cx="97" cy="90" r="3.5" fill="#202124" />
         <circle cx="98" cy="89" r="1.2" fill="#FFFFFF" />
-        <circle cx="123" cy="90" r="3.5" fill="#1E1E1E" />
+        <circle cx="123" cy="90" r="3.5" fill="#202124" />
         <circle cx="124" cy="89" r="1.2" fill="#FFFFFF" />
-        <ellipse cx="110" cy="98" rx="6" ry="4.5" fill="#EF4444" />
+        <ellipse cx="110" cy="98" rx="6" ry="4.5" fill="#EA4335" />
 
         {/* Fluffy Layered White Beard & Mustache */}
         <path
           d="M76 102 C74 148, 146 148, 144 102 C132 114, 88 114, 76 102 Z"
-          fill="url(#beardGrad)"
+          fill="#FFFFFF"
+          stroke="#E8EAED"
+          strokeWidth="2"
         />
         <path
           d="M84 104 Q98 116 110 104 Q122 116 136 104 Q124 120 110 112 Q96 120 84 104 Z"
           fill="#FFFFFF"
+          stroke="#E8EAED"
+          strokeWidth="1.5"
         />
 
-        {/* Santa Hat with Fluffy Fur Trim & Pom-Pom */}
-        <path d="M74 74 C80 28, 146 28, 154 74 Z" fill="url(#coatGrad)" />
-        <rect x="70" y="68" width="80" height="16" rx="8" fill="#FFFFFF" />
-        <circle cx="158" cy="54" r="11" fill="#FFFFFF" />
+        {/* Conical Red Santa Hat, White Fur Brim & Pom-Pom */}
+        <path d="M74 74 C82 26, 146 28, 156 72 Z" fill="#D93025" />
+        <path d="M84 72 C92 38, 134 38, 144 72 Z" fill="#EA4335" opacity="0.55" />
+        <rect x="70" y="68" width="80" height="16" rx="8" fill="#FFFFFF" stroke="#DADCE0" strokeWidth="1.5" />
+        <circle cx="158" cy="54" r="11" fill="#FFFFFF" stroke="#DADCE0" strokeWidth="1.5" />
       </svg>
     </motion.div>
   );
@@ -272,14 +278,14 @@ export function Round2FullscreenModal({
             <div className="p-6 sm:p-8 text-center space-y-6">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E8F0FE] text-[#1A73E8] text-xs sm:text-sm font-extrabold uppercase tracking-wider">
                 <Sparkles className="w-4 h-4" />
-                <span>WED, DEC 23, 2026 &bull; 4:30 PM &ndash; 6:30 PM IST</span>
+                <span>WED, DEC 23, 2026 &bull; 4:45 PM &ndash; 6:30 PM IST</span>
               </div>
 
               {previewLive ? (
                 <div className="p-8 rounded-2xl bg-[#E6F4EA] border border-emerald-300 space-y-2">
                   <span className="inline-flex items-center gap-2 text-xl sm:text-2xl font-extrabold text-[#137333]">
                     <span className="w-3 h-3 rounded-full bg-[#34A853] animate-ping" />
-                    4:30 PM &ndash; 6:30 PM LIVE NOW
+                    4:45 PM &ndash; 6:30 PM LIVE NOW
                   </span>
                   <p className="text-sm text-[#5F6368]">On-Campus Finale in Progress at KCE</p>
                 </div>
@@ -311,7 +317,7 @@ export function Round2FullscreenModal({
                 onClick={onTogglePreviewLive}
                 className="px-5 py-2.5 rounded-xl bg-[#F8F9FA] hover:bg-slate-100 border border-[#DADCE0] text-xs sm:text-sm font-semibold text-[#1A73E8] cursor-pointer"
               >
-                {previewLive ? 'Show Countdown Timer' : 'Preview "4:30 PM – 6:30 PM LIVE NOW"'}
+                {previewLive ? 'Show Countdown Timer' : 'Preview "4:45 PM – 6:30 PM LIVE NOW"'}
               </button>
             </div>
           </div>

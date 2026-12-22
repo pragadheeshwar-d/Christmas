@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, Clock, Info, Mail } from 'lucide-react';
 import { GoogleColorBar } from './FestiveDecorations';
 
 const LEADERBOARD_URL = 'https://gdg-christmas.vercel.app/leaderboard';
-const ROUND2_START_MS = new Date('2026-12-23T16:30:00+05:30').getTime();
+const ROUND2_START_MS = new Date('2026-12-23T16:45:00+05:30').getTime();
 const ROUND2_END_MS = new Date('2026-12-23T18:30:00+05:30').getTime();
 
 function getRound2State() {
@@ -38,12 +38,12 @@ export function Round1StandingsCard() {
               <span className="w-2 h-2 rounded-full bg-[#EA4335] animate-pulse shrink-0" />
               <span>ROUND 2 STARTS IN</span>
             </span>
-            <span className="text-[#5F6368] font-semibold">WED, 23 DEC &bull; 4:30 PM</span>
+            <span className="text-[#5F6368] font-semibold">WED, 23 DEC &bull; 4:45 PM</span>
           </div>
 
           {r2.isLive ? (
             <div className="py-2.5 px-3 rounded-xl bg-[#E6F4EA] border border-emerald-200 text-center text-xs sm:text-sm font-extrabold text-[#137333]">
-              ROUND 2 LIVE NOW &bull; 4:30 PM &ndash; 6:30 PM
+              ROUND 2 LIVE NOW &bull; 4:45 PM &ndash; 6:30 PM
             </div>
           ) : (
             <div className="grid grid-cols-4 gap-2 text-center">
@@ -117,7 +117,7 @@ export function Round1StandingsCard() {
                 TIME WINDOW
               </div>
               <div className="text-xs sm:text-sm font-extrabold text-[#202124] mt-1">
-                4:30 &ndash; 6:30 PM
+                4:45 &ndash; 6:30 PM
               </div>
             </div>
           </div>
@@ -148,7 +148,7 @@ export function Round1StandingsCard() {
               className="w-full h-11 px-4 rounded-xl bg-white hover:bg-[#F8F9FA] border border-[#DADCE0] text-[#202124] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <Clock className="w-4 h-4 text-[#EA4335] shrink-0" />
-              <span>Track Round 2 Countdown (23 Dec, 4:30 PM)</span>
+              <span>Track Round 2 Countdown (23 Dec, 4:45 PM)</span>
             </button>
           </div>
 

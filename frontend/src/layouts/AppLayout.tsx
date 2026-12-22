@@ -15,7 +15,7 @@ const ANCHOR_LINKS = [
   { label: 'Highlights', href: '#features' },
 ];
 
-const ROUND2_START_MS = new Date('2026-12-23T16:30:00+05:30').getTime();
+const ROUND2_START_MS = new Date('2026-12-23T16:45:00+05:30').getTime();
 
 function computeRound2Remaining() {
   const diff = Math.max(0, ROUND2_START_MS - Date.now());
