@@ -6,6 +6,7 @@ import {
   Gift,
   Globe,
   MapPin,
+  MessageCircle,
   Sparkles,
   Star,
   Trees,
@@ -23,6 +24,7 @@ import {
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 import { Round1StandingsCard } from '../components/Round1StandingsCard';
 import { Round2PortalSection } from '../components/Round2PortalSection';
+import { WHATSAPP_GROUP_URL, useRound2PortalEnabled } from '../utils/round2PortalState';
 
 const FEATURES = [
   {
@@ -81,13 +83,13 @@ const TIMELINE_MILESTONES = [
 ];
 
 export function LandingPage() {
-
+  const [portalEnabled] = useRound2PortalEnabled();
   return (
     <div id="top" className="relative overflow-hidden">
       {/* ============================================================
           ABOVE-THE-FOLD: FESTIVE RED HERO + GDG FRAMED REGISTRATION CARD
          ============================================================ */}
-      <section className="relative bg-gradient-to-br from-[#C81E1E] via-[#DC2626] to-[#991B1B] text-white pb-16 sm:pb-20 overflow-hidden">
+      <section className="relative bg-[#FFFFFF] text-[#202124] pb-16 sm:pb-20 overflow-hidden border-b border-[#E8EAED]">
         <FairyLightGarland />
 
         {/* Subtle Warm Gold Glow */}
@@ -109,51 +111,63 @@ export function LandingPage() {
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6 text-center lg:text-left space-y-5"
             >
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] text-xs sm:text-sm font-semibold max-w-full">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F8F9FA] border border-[#DADCE0] text-xs sm:text-sm font-semibold max-w-full">
                 <GdgBracketMark className="w-6 h-3" outlined />
-                <span className="text-[#1E1E1E] truncate">
-                  Google Developer Group <span className="text-[#4285F4]">on Campus · KCE</span>
+                <span className="text-[#202124] truncate">
+                  Google Developer Group <span className="text-[#1A73E8]">on Campus &bull; KCE</span>
                 </span>
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.05]">
-                <span className="block text-white">
-                  TechXmas <span className="text-[#FFE7A5]">2026</span>
+                <span className="block text-[#202124]">
+                  TechXmas <span className="text-[#1A73E8]">2026</span>
                 </span>
               </h1>
 
-              <p className="text-2xl sm:text-3xl font-script text-[#FFE7A5] tracking-wide">
+              <p className="text-2xl sm:text-3xl font-script text-[#5F6368] tracking-wide">
                 Help Santa and Save Christmas
               </p>
 
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8F0FE] text-[#1967D2] border border-[#4285F4]/30 text-xs font-extrabold uppercase tracking-wider">
-                ROUND 2 MOVED ONLINE &bull; FRI, DEC 25 (12:00 AM &ndash; 11:59 PM IST)
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F4EA] text-[#137333] text-xs font-extrabold uppercase tracking-wider">
+                ROUND 2 ONLINE FINALE &bull; FRI, DEC 25 (12:00 AM &ndash; 11:59 PM IST)
               </div>
 
-              <p className="text-sm sm:text-base text-rose-50 font-medium max-w-lg mx-auto lg:mx-0 leading-relaxed">
-                Top 20 shortlisted squads advance to the 24-hour online finale: AI Image Generation using Nano Banana. Collaborate with your squad and submit your best creation on the portal.
+              <p className="text-sm sm:text-base text-[#5F6368] font-medium max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                Top 20 shortlisted squads advance to the 24-hour 100% Online Finale: AI Image Generation using Nano Banana. Collaborate with your squad and stay tuned in the official WhatsApp Group for submission portal activation.
               </p>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
                 <a
-                  href="#round2-portal"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById('round2-portal')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-sm shadow-sm transition-colors"
-                >
-                  <span>Submit Round 2 Entry &darr;</span>
-                </a>
-                <a
-                  href="https://gdg-christmas.vercel.app/leaderboard"
+                  href={WHATSAPP_GROUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#202124] border border-[#DADCE0] font-bold text-sm hover:bg-[#F8F9FA] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#34A853] hover:bg-[#2B8E44] text-white font-bold text-sm shadow-xs transition-colors"
                 >
-                  <span>View Leaderboard</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>Join Official WhatsApp Group</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-round2-countdown'))}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] text-[#202124] border border-[#DADCE0] font-bold text-sm hover:bg-[#F8F9FA] transition-colors cursor-pointer"
+                >
+                  <span>Open Fullscreen Countdown</span>
+                </button>
+                {portalEnabled && (
+                  <a
+                    href="#round2-submission"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document
+                        .getElementById('round2-submission')
+                        ?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-sm shadow-xs transition-colors"
+                  >
+                    <span>Submit Round 2 Entry &darr;</span>
+                  </a>
+                )}
               </div>
 
               {/* Clean Festive Tree */}
@@ -226,7 +240,7 @@ export function LandingPage() {
                     3-Member Squads
                   </div>
                   <p className="text-xs sm:text-sm text-[#1E1E1E]/85 font-medium">
-                    100% Free Campus Pass &bull; Round 1 Online Qualifier &amp; Dec 23 Campus Finale.
+                    100% Free Campus Pass &bull; Round 2 Online Finale &bull; Friday, December 25, 2026 (12:00 AM &ndash; 11:59 PM IST).
                   </p>
                   <div className="pt-2 flex justify-center">
                     <GdgBracketMark className="w-10 h-5" outlined />

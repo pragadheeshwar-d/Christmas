@@ -10,40 +10,42 @@ import {
   X,
 } from 'lucide-react';
 import { GoogleColorBar } from './FestiveDecorations';
-import { WHATSAPP_CHANNEL_URL } from './Round1StandingsCard';
-
-const ROUND2_START_MS = new Date('2026-12-25T00:00:00+05:30').getTime();
-const ROUND2_END_MS = new Date('2026-12-25T23:59:59+05:30').getTime();
+import {
+  ROUND2_END_MS,
+  ROUND2_START_MS,
+  WHATSAPP_GROUP_URL,
+  useRound2PortalEnabled,
+} from '../utils/round2PortalState';
 
 const STEPS = [
   {
-    num: 1,
+    num: '01',
     badgeBg: 'bg-[#4285F4] text-white',
-    title: 'Create with Nano Banana',
-    desc: 'Collaborate with your squad to generate your best festive TechXmas visual using Nano Banana.',
+    title: '01 • Create with Nano Banana',
+    desc: 'Collaborate online with your squad to craft your best festive TechXmas entry using Nano Banana.',
     icon: Sparkles,
   },
   {
-    num: 2,
+    num: '02',
     badgeBg: 'bg-[#EA4335] text-white',
-    title: 'Mandatory All-Member Upload',
-    desc: 'Once your team finalizes its best image, ALL members of the squad must individually upload that exact entry on this portal before 11:59 PM IST on Dec 25.',
+    title: '02 • Mandatory All-Member Upload',
+    desc: 'Once the submission portal is enabled on Dec 25 (12:00 AM – 11:59 PM IST), every member of your squad must upload the team’s finalized image.',
     icon: Users,
   },
   {
-    num: 3,
+    num: '03',
     badgeBg: 'bg-[#34A853] text-white',
-    title: 'Stay Connected on WhatsApp',
-    desc: 'Join the official WhatsApp Channel for live prompt drops, verification status, and final winner announcements.',
+    title: '03 • Live Updates on WhatsApp',
+    desc: 'All prompt guidelines and portal opening alerts are shared directly in the official WhatsApp Group.',
     icon: MessageCircle,
   },
 ];
 
 export function Round2PortalSection() {
+  const [portalEnabled] = useRound2PortalEnabled();
   const now = Date.now();
   const isActuallyLive = now >= ROUND2_START_MS && now <= ROUND2_END_MS;
-  const [previewLiveForm, setPreviewLiveForm] = useState(false);
-  const formOpen = isActuallyLive || previewLiveForm;
+  const formOpen = portalEnabled || isActuallyLive;
 
   const [teamQuery, setTeamQuery] = useState('');
   const [fullName, setFullName] = useState('');
@@ -146,24 +148,27 @@ export function Round2PortalSection() {
             </div>
           </div>
           <a
-            href={WHATSAPP_CHANNEL_URL}
+            href={WHATSAPP_GROUP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="h-11 px-5 rounded-xl bg-[#34A853] hover:bg-[#2B8E44] text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 shrink-0"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Join Channel</span>
+            <span>Join WhatsApp Group</span>
           </a>
         </div>
 
-        {/* Interactive Round 2 Best Image Submission Form Card */}
-        <div
-          id="round2-upload"
-          className="max-w-3xl mx-auto bg-white border border-[#DADCE0] rounded-2xl shadow-lg overflow-hidden scroll-mt-24"
-        >
-          <GoogleColorBar />
-          <div className="p-6 sm:p-8 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+        {!portalEnabled ? (
+          <div className="max-w-3xl mx-auto p-5 rounded-2xl bg-white border border-[#DADCE0] text-center text-xs sm:text-sm font-semibold text-[#5F6368] shadow-2xs">
+            🔒 Round 2 Submission Portal is currently locked and will be enabled by organizers for the Dec 25 (12:00 AM &ndash; 11:59 PM IST) window.
+          </div>
+        ) : (
+          <div
+            id="round2-submission"
+            className="max-w-3xl mx-auto bg-white border border-[#DADCE0] rounded-2xl shadow-lg overflow-hidden scroll-mt-24"
+          >
+            <GoogleColorBar />
+            <div className="p-6 sm:p-8 space-y-5">
               <div>
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-[#202124]">
                   Round 2 Best Image Submission
@@ -172,14 +177,6 @@ export function Round2PortalSection() {
                   All squad members must upload their team&rsquo;s finalized Nano Banana image.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setPreviewLiveForm((v) => !v)}
-                className="px-3.5 py-1.5 rounded-full bg-[#F8F9FA] hover:bg-slate-100 border border-[#DADCE0] text-xs font-semibold text-[#1A73E8] cursor-pointer"
-              >
-                {previewLiveForm ? 'Exit Preview' : 'Preview Live Submission Form'}
-              </button>
-            </div>
 
             <div
               className={`px-4 py-2.5 rounded-xl border text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 ${
@@ -343,8 +340,9 @@ export function Round2PortalSection() {
                 </button>
               </form>
             )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

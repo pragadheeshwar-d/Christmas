@@ -1,23 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Clock, Mail, Menu, Trophy, X } from 'lucide-react';
+import { Clock, Mail, Menu, MessageCircle, Shield, X } from 'lucide-react';
 import {
   GdgocLogo,
   GoogleColorBar,
-  SnowWaveDivider,
 } from '../components/FestiveDecorations';
 import { SnowfallCanvas } from '../components/SnowfallCanvas';
-import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 import { Round2FullscreenModal } from '../components/Round2FullscreenModal';
+import { OrganizerAdminModal } from '../components/OrganizerAdminModal';
+import {
+  ROUND2_START_MS,
+  WHATSAPP_GROUP_URL,
+  useRound2PortalEnabled,
+} from '../utils/round2PortalState';
 
-const ANCHOR_LINKS = [
+const BASE_ANCHOR_LINKS = [
   { label: 'About', href: '#about' },
-  { label: 'Round 2 Challenge', href: '#round2-portal' },
-  { label: 'Submit Entry', href: '#round2-upload' },
+  { label: 'Round 2 Finale', href: '#round2-portal' },
   { label: 'Highlights', href: '#features' },
 ];
-
-const ROUND2_START_MS = new Date('2026-12-25T00:00:00+05:30').getTime();
 
 function computeRound2Remaining() {
   const diff = Math.max(0, ROUND2_START_MS - Date.now());
@@ -34,9 +35,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const [round2Active, setRound2Active] = useState(false);
   const [round2Open, setRound2Open] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(false);
   const [previewLive, setPreviewLive] = useState(false);
+  const [portalEnabled] = useRound2PortalEnabled();
   const [r2, setR2] = useState(() => computeRound2Remaining());
   const mobileDialogRef = useRef<HTMLDialogElement | null>(null);
+
+  const anchorLinks = portalEnabled
+    ? [...BASE_ANCHOR_LINKS, { label: 'Submit Entry', href: '#round2-submission' }]
+    : BASE_ANCHOR_LINKS;
 
   useEffect(() => {
     const onOpenRound2 = () => {
@@ -92,8 +99,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
       {/* Official GDG On Campus Light Header */}
       <header
-        className={`no-print sticky top-0 z-40 transition-shadow duration-200 bg-white border-b-[1.5px] border-[#1E1E1E] ${
-          scrolled ? 'shadow-[0_4px_0_rgba(30,30,30,0.08)]' : ''
+        className={`no-print sticky top-0 z-40 transition-shadow duration-200 bg-[#FFFFFF] border-b border-[#E8EAED] ${
+          scrolled ? 'shadow-sm' : ''
         }`}
       >
         <GoogleColorBar />
@@ -110,9 +117,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <GdgocLogo variant="light" />
           </a>
 
-          {/* Navigation Links + Highlighted Quiz Button + Primary CTA */}
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-6 text-sm">
-            {ANCHOR_LINKS.map((item) => (
+            {anchorLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -120,13 +126,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   e.preventDefault();
                   scrollToSection(item.href);
                 }}
-                className="font-semibold text-[#434343] hover:text-[#4285F4] transition-colors"
+                className="font-semibold text-[#5F6368] hover:text-[#1A73E8] transition-colors"
               >
                 {item.label}
               </a>
             ))}
 
-            {/* Interactive Round 2 Countdown Pill + Executive Dropdown */}
+            {/* Interactive Round 2 Countdown Pill */}
             <div className="relative">
               <button
                 type="button"
@@ -134,10 +140,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   setRound2Active(true);
                   setRound2Open((o) => !o);
                 }}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border-[1.5px] border-[#EA4335] bg-amber-50 hover:bg-amber-100 text-[#202124] font-bold text-xs sm:text-sm transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#DADCE0] bg-[#E8F0FE] hover:bg-blue-100 text-[#1967D2] font-bold text-xs sm:text-sm transition-all cursor-pointer"
               >
-                <span className="w-2 h-2 rounded-full bg-[#EA4335] animate-pulse shrink-0" />
-                <Clock className="w-3.5 h-3.5 text-[#EA4335] shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#1A73E8] animate-pulse shrink-0" />
+                <Clock className="w-3.5 h-3.5 shrink-0" />
                 <span className="tabular-nums">
                   {previewLive
                     ? 'Round 2 • LIVE NOW'
@@ -159,29 +165,46 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
 
             <a
-              href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
+              href={WHATSAPP_GROUP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#34A853] hover:bg-[#2B8E44] text-white font-bold text-sm transition-colors cursor-pointer"
             >
-              <Trophy className="w-4 h-4 text-[#FBBC05]" />
-              <span>Leaderboard</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span>Join WhatsApp Group</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => setAdminOpen(true)}
+              aria-label="Organizer Admin Panel"
+              title="Organizer Admin Panel"
+              className="w-9 h-9 rounded-full border border-[#DADCE0] bg-[#F8F9FA] hover:bg-slate-200 flex items-center justify-center text-[#5F6368] hover:text-[#202124] cursor-pointer"
+            >
+              <Shield className="w-4 h-4" />
+            </button>
           </nav>
 
-          {/* Mobile Leaderboard + Menu */}
+          {/* Mobile WhatsApp + Menu */}
           <div className="flex md:hidden items-center gap-1.5 shrink-0">
             <a
-              href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
+              href={WHATSAPP_GROUP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-full bg-[#1A73E8] text-white font-bold text-xs"
+              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-full bg-[#34A853] text-white font-bold text-xs"
             >
-              <Trophy className="w-3.5 h-3.5 text-[#FBBC05] shrink-0" />
-              <span>Leaderboard</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>WhatsApp</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => setAdminOpen(true)}
+              aria-label="Organizer Admin Panel"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[#DADCE0] bg-[#F8F9FA] text-[#5F6368] cursor-pointer shrink-0"
+            >
+              <Shield className="w-4 h-4 shrink-0" />
+            </button>
 
             <button
               type="button"
@@ -221,20 +244,19 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
         <nav className="p-4 space-y-2">
           <a
-            href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
+            href={WHATSAPP_GROUP_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMobileMenu}
-            className="flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#E8F0FE] border-[1.5px] border-[#1E1E1E] text-[#1E1E1E]"
+            className="flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#E6F4EA] border border-emerald-200 text-[#137333]"
           >
             <span className="inline-flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-[#FBBC05]" />
-              <span>Leaderboard</span>
+              <MessageCircle className="w-4 h-4" />
+              <span>Join WhatsApp Group</span>
             </span>
-            <ArrowRight className="w-4 h-4" />
           </a>
 
-          {ANCHOR_LINKS.map((item) => (
+          {anchorLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -253,57 +275,42 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1 relative z-10 overflow-x-hidden">{children}</main>
 
-      {/* Festive Red Christmas Footer with Official GDG On Campus Lockup */}
-      <footer className="no-print relative z-10 bg-gradient-to-b from-[#B91C1C] to-[#991B1B] text-white">
-        <SnowWaveDivider fill="#F0F0F0" flip />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
-          <div className="flex flex-col sm:flex-row items-center gap-5">
-            <AnimatedChristmasTree size="compact" />
-            <div className="space-y-2.5">
-              <div className="inline-block rounded-2xl bg-white border-[1.5px] border-[#1E1E1E] px-3.5 py-2 shadow-[0_3px_0_rgba(30,30,30,0.2)]">
-                <GdgocLogo variant="light" />
-              </div>
-              <div className="text-xs sm:text-sm text-rose-50">
-                <strong className="text-[#FFE7A5]">TechXmas 2026</strong> &bull; Help Santa and Save
-                Christmas &bull;{' '}
-                <span className="font-mono-code text-[#C3ECF6] font-bold">#GDGOnCampus</span>
-              </div>
-              <p className="text-xs text-rose-100/95">
-                Round 1: Dec 20 (Online) &bull; Round 2: Dec 23 (Campus Finale)
-              </p>
-            </div>
+      {/* Clean White GDGoC KCE Footer */}
+      <footer className="no-print relative z-10 bg-[#FFFFFF] border-t border-[#E8EAED] text-[#5F6368]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <div className="space-y-2">
+            <GdgocLogo variant="light" />
+            <p className="text-xs sm:text-sm font-medium text-[#202124]">
+              Google Developer Groups on Campus &bull; Karpagam College of Engineering
+            </p>
+            <p className="text-xs text-[#5F6368]">
+              Round 2 Online Finale &bull; Friday, December 25, 2026 (12:00 AM &ndash; 11:59 PM IST)
+            </p>
           </div>
 
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-3 text-xs sm:text-sm font-semibold text-rose-100"
-          >
-            {ANCHOR_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.href);
-                }}
-                className="hover:text-white transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 text-xs sm:text-sm font-semibold">
+            <a
+              href={WHATSAPP_GROUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E6F4EA] hover:bg-emerald-100 text-[#137333] font-bold transition-colors"
+            >
+              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>WhatsApp Group</span>
+            </a>
             <a
               href="mailto:gdgoc@kce.ac.in"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C3ECF6] hover:bg-[#57CAFF] text-[#1E1E1E] font-bold border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F8F9FA] hover:bg-slate-200 text-[#202124] border border-[#DADCE0] font-bold transition-colors"
             >
               <Mail className="w-3.5 h-3.5 shrink-0" />
               <span>gdgoc@kce.ac.in</span>
             </a>
-          </nav>
+          </div>
         </div>
-
         <GoogleColorBar />
       </footer>
+
+      <OrganizerAdminModal open={adminOpen} onClose={() => setAdminOpen(false)} />
     </div>
   );
 }
