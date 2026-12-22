@@ -136,7 +136,7 @@ export function LandingPage() {
                   ROUND 1 COMPLETED &bull; TOP 20 QUALIFIED
                 </span>
                 <a
-                  href="https://gdg-christmas.vercel.app/leaderboard"
+                  href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#1E1E1E] border-[1.5px] border-[#1E1E1E] shadow-[0_3px_0_#1E1E1E] font-bold text-sm hover:-translate-y-0.5 transition-all"

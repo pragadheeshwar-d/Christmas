@@ -1,7 +1,7 @@
 import { ArrowRight, CheckCircle2, Clock, Info, Mail } from 'lucide-react';
 import { GoogleColorBar } from './FestiveDecorations';
 
-const LEADERBOARD_URL = 'https://gdg-christmas.vercel.app/leaderboard';
+const LEADERBOARD_URL = 'https://gdg-christmas-quiz-gold.vercel.app/leaderboard';
 
 export function Round1StandingsCard() {
   return (

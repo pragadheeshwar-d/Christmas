@@ -157,7 +157,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
 
             <a
-              href="https://gdg-christmas.vercel.app/leaderboard"
+              href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-sm transition-colors cursor-pointer"
@@ -171,7 +171,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           {/* Mobile Leaderboard + Menu */}
           <div className="flex md:hidden items-center gap-1.5 shrink-0">
             <a
-              href="https://gdg-christmas.vercel.app/leaderboard"
+              href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-full bg-[#1A73E8] text-white font-bold text-xs"
