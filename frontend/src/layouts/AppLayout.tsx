@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Code2, Mail, Menu, MessageCircle, X } from 'lucide-react';
+import { ArrowRight, Code2, Home, Info, Mail, Menu, MessageCircle, Star, X } from 'lucide-react';
 import {
   GdgocLogo,
   GoogleColorBar,
@@ -9,9 +9,9 @@ import { SnowfallCanvas } from '../components/SnowfallCanvas';
 import { WHATSAPP_GROUP_URL } from '../utils/round2PortalState';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#top' },
-  { label: 'About', href: '#about' },
-  { label: 'Highlights', href: '#features' },
+  { label: 'Home', href: '#top', icon: Home },
+  { label: 'About', href: '#about', icon: Info },
+  { label: 'Highlights', href: '#features', icon: Star },
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -75,25 +75,29 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <GdgocLogo variant="light" />
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (item.href === '#top') {
-                    if (location.pathname !== '/') navigate('/');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else {
-                    scrollToSection(item.href);
-                  }
-                }}
-                className="font-semibold text-[#5F6368] hover:text-[#1A73E8] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-2 lg:gap-3 text-sm">
+            {NAV_LINKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (item.href === '#top') {
+                      if (location.pathname !== '/') navigate('/');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                      scrollToSection(item.href);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold text-[#5F6368] hover:text-[#1A73E8] hover:bg-[#F8F9FA] transition-colors"
+                >
+                  <Icon className="w-4 h-4 shrink-0" strokeWidth={1.85} />
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
 
             <button
               type="button"
@@ -101,7 +105,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 navigate('/round2');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-sm transition-colors cursor-pointer"
+              className="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm shadow-xs transition-colors cursor-pointer"
             >
               <Code2 className="w-4 h-4 text-white shrink-0" />
               <span>Round 2</span>
@@ -177,20 +181,29 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <ArrowRight className="w-4 h-4" />
           </button>
 
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => {
-                e.preventDefault();
-                closeMobileMenu();
-                scrollToSection(item.href);
-              }}
-              className="block px-4 py-3 rounded-xl font-semibold text-sm text-[#1E1E1E] hover:bg-[#C3ECF6]/50 transition"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  closeMobileMenu();
+                  if (item.href === '#top') {
+                    if (location.pathname !== '/') navigate('/');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else {
+                    scrollToSection(item.href);
+                  }
+                }}
+                className="flex items-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm text-[#202124] hover:bg-[#F8F9FA] transition"
+              >
+                <Icon className="w-4 h-4 text-[#5F6368] shrink-0" strokeWidth={1.85} />
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
         </nav>
       </dialog>
 
