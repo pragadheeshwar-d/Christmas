@@ -8,6 +8,7 @@ import {
 } from '../components/FestiveDecorations';
 import { SnowfallCanvas } from '../components/SnowfallCanvas';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
+import { Round2FullscreenModal } from '../components/Round2FullscreenModal';
 
 const ANCHOR_LINKS = [
   { label: 'About', href: '#about' },
@@ -145,62 +146,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </button>
 
               {round2Open && (
-                <div className="absolute right-0 mt-2 w-80 bg-white border border-[#DADCE0] rounded-2xl shadow-xl p-4 z-50 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#202124]">
-                      Round 2 Finale Countdown
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setRound2Open(false)}
-                      aria-label="Close Round 2 countdown"
-                      className="p-1 rounded-lg hover:bg-slate-100 text-[#5F6368] cursor-pointer"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  <p className="text-xs text-[#5F6368]">
-                    Wed, Dec 23, 2026 &bull; <strong className="text-[#202124]">4:30 PM – 6:30 PM IST</strong>
-                  </p>
-
-                  {previewLive ? (
-                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-1">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#137333]">
-                        <span className="w-2 h-2 rounded-full bg-[#34A853] animate-ping" />
-                        4:30 PM – 6:30 PM LIVE NOW
-                      </span>
-                      <p className="text-[11px] text-[#5F6368]">On-Campus Finale in Progress</p>
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-4 gap-2 text-center">
-                      {[
-                        { label: 'DAYS', val: r2.days },
-                        { label: 'HRS', val: r2.hrs },
-                        { label: 'MIN', val: r2.mins },
-                        { label: 'SEC', val: r2.secs },
-                      ].map((u) => (
-                        <div
-                          key={u.label}
-                          className="p-2 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]"
-                        >
-                          <div className="text-lg font-extrabold font-mono text-[#202124] tabular-nums">
-                            {String(u.val).padStart(2, '0')}
-                          </div>
-                          <div className="text-[10px] font-bold text-[#5F6368]">{u.label}</div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => setPreviewLive((v) => !v)}
-                    className="w-full py-1.5 px-3 rounded-xl bg-[#F8F9FA] hover:bg-slate-100 border border-[#DADCE0] text-[11px] font-semibold text-[#1A73E8] cursor-pointer"
-                  >
-                    {previewLive ? 'Show Countdown Timer' : 'Preview "4:30 PM – 6:30 PM LIVE NOW"'}
-                  </button>
-                </div>
+                <Round2FullscreenModal
+                  open={round2Open}
+                  onClose={() => setRound2Open(false)}
+                  r2={r2}
+                  previewLive={previewLive}
+                  onTogglePreviewLive={() => setPreviewLive((v) => !v)}
+                />
               )}
             </div>
 
