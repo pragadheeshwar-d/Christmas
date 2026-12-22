@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Info, MessageCircle, Sparkles } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Info, Sparkles } from 'lucide-react';
 import { GoogleColorBar } from './FestiveDecorations';
-import {
-  ROUND2_END_MS,
-  ROUND2_START_MS,
-  WHATSAPP_GROUP_URL,
-} from '../utils/round2PortalState';
+import { ROUND2_END_MS, ROUND2_START_MS } from '../utils/round2PortalState';
 
 function getRound2State() {
   const now = Date.now();
@@ -22,6 +19,7 @@ function getRound2State() {
 }
 
 export function Round1StandingsCard() {
+  const navigate = useNavigate();
   const [r2, setR2] = useState(getRound2State);
 
   useEffect(() => {
@@ -30,7 +28,7 @@ export function Round1StandingsCard() {
   }, []);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* Card 1: Standalone Live Round 2 Countdown Card */}
       <div className="bg-[#FFFFFF] border border-[#DADCE0] rounded-2xl shadow-lg overflow-hidden">
         <GoogleColorBar />
@@ -38,7 +36,7 @@ export function Round1StandingsCard() {
           <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider">
             <span className="inline-flex items-center gap-1.5 text-[#EA4335]">
               <span className="w-2 h-2 rounded-full bg-[#EA4335] animate-pulse shrink-0" />
-              <span>{r2.isLive ? 'ROUND 2 LIVE NOW • ENDS 11:59 PM IST' : 'ROUND 2 STARTS IN'}</span>
+              <span>{r2.isLive ? 'ROUND 2 LIVE NOW • ENDS 11:59 PM IST' : 'ROUND 2 FINALE STARTS IN'}</span>
             </span>
             <span className="text-[#5F6368] font-semibold">FRI, 25 DEC &bull; 12:00 AM IST</span>
           </div>
@@ -116,21 +114,22 @@ export function Round1StandingsCard() {
           <div className="rounded-xl bg-[#E8F0FE] border border-[#4285F4]/25 p-3.5 flex items-start gap-2.5 text-xs text-[#1967D2] leading-relaxed">
             <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#1A73E8]" />
             <span>
-              Round 2 submission portal will open on Dec 25. Join the official WhatsApp Group now for live prompt drops and portal activation alerts.
+              Round 2 winners will be officially published on this TechXmas 2026 portal.
             </span>
           </div>
 
-          {/* Primary Full-Width WhatsApp CTA */}
-          <a
-            href={WHATSAPP_GROUP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full h-11 px-5 rounded-xl bg-[#34A853] hover:bg-[#2B8E44] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+          {/* Primary Button to Separate Round 2 View */}
+          <button
+            type="button"
+            onClick={() => {
+              navigate('/round2');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="w-full h-11 px-5 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 shrink-0" />
-            <span>Join Official WhatsApp Group</span>
+            <span>Open Round 2 Rules &amp; Details</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
-          </a>
+          </button>
         </div>
       </div>
     </div>

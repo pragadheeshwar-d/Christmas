@@ -21,7 +21,7 @@ const SPARKLES = [
   { x: '42%', y: '86%', color: '#34A853', delay: 0.9 },
 ];
 
-function LushGreenTree({ compact = false }: { compact?: boolean }) {
+export function LushGreenTree({ compact = false }: { compact?: boolean }) {
   return (
     <motion.div
       animate={{ rotate: [-1.2, 1.2, -1.2] }}
@@ -109,7 +109,7 @@ function LushGreenTree({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function RealisticWavingSanta({ compact = false }: { compact?: boolean }) {
+export function RealisticWavingSanta({ compact = false }: { compact?: boolean }) {
   return (
     <motion.div
       animate={{ y: [0, -6, 0] }}

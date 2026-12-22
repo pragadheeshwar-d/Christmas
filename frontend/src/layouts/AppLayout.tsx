@@ -1,66 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Clock, Mail, Menu, MessageCircle, Shield, X } from 'lucide-react';
+import { ArrowRight, Code2, Mail, Menu, MessageCircle, X } from 'lucide-react';
 import {
   GdgocLogo,
   GoogleColorBar,
 } from '../components/FestiveDecorations';
 import { SnowfallCanvas } from '../components/SnowfallCanvas';
-import { Round2FullscreenModal } from '../components/Round2FullscreenModal';
-import { OrganizerAdminModal } from '../components/OrganizerAdminModal';
-import {
-  ROUND2_START_MS,
-  WHATSAPP_GROUP_URL,
-  useRound2PortalEnabled,
-} from '../utils/round2PortalState';
+import { WHATSAPP_GROUP_URL } from '../utils/round2PortalState';
 
-const BASE_ANCHOR_LINKS = [
+const NAV_LINKS = [
+  { label: 'Home', href: '#top' },
   { label: 'About', href: '#about' },
-  { label: 'Round 2 Finale', href: '#round2-portal' },
   { label: 'Highlights', href: '#features' },
 ];
-
-function computeRound2Remaining() {
-  const diff = Math.max(0, ROUND2_START_MS - Date.now());
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const mins = Math.floor((diff / (1000 * 60)) % 60);
-  const secs = Math.floor((diff / 1000) % 60);
-  return { diff, days, hrs, mins, secs };
-}
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
-  const [round2Active, setRound2Active] = useState(false);
-  const [round2Open, setRound2Open] = useState(false);
-  const [adminOpen, setAdminOpen] = useState(false);
-  const [previewLive, setPreviewLive] = useState(false);
-  const [portalEnabled] = useRound2PortalEnabled();
-  const [r2, setR2] = useState(() => computeRound2Remaining());
   const mobileDialogRef = useRef<HTMLDialogElement | null>(null);
-
-  const anchorLinks = portalEnabled
-    ? [...BASE_ANCHOR_LINKS, { label: 'Submit Entry', href: '#round2-submission' }]
-    : BASE_ANCHOR_LINKS;
-
-  useEffect(() => {
-    const onOpenRound2 = () => {
-      setRound2Active(true);
-      setRound2Open(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-    window.addEventListener('open-round2-countdown', onOpenRound2);
-    return () => window.removeEventListener('open-round2-countdown', onOpenRound2);
-  }, []);
-
-  useEffect(() => {
-    if (!round2Active && !round2Open) return;
-    setR2(computeRound2Remaining());
-    const id = window.setInterval(() => setR2(computeRound2Remaining()), 1000);
-    return () => window.clearInterval(id);
-  }, [round2Active, round2Open]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -117,14 +75,19 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <GdgocLogo variant="light" />
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-6 text-sm">
-            {anchorLinks.map((item) => (
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm">
+            {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection(item.href);
+                  if (item.href === '#top') {
+                    if (location.pathname !== '/') navigate('/');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else {
+                    scrollToSection(item.href);
+                  }
                 }}
                 className="font-semibold text-[#5F6368] hover:text-[#1A73E8] transition-colors"
               >
@@ -132,78 +95,33 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </a>
             ))}
 
-            {/* Interactive Round 2 Countdown Pill */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setRound2Active(true);
-                  setRound2Open((o) => !o);
-                }}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#DADCE0] bg-[#E8F0FE] hover:bg-blue-100 text-[#1967D2] font-bold text-xs sm:text-sm transition-all cursor-pointer"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#1A73E8] animate-pulse shrink-0" />
-                <Clock className="w-3.5 h-3.5 shrink-0" />
-                <span className="tabular-nums">
-                  {previewLive
-                    ? 'Round 2 • LIVE NOW'
-                    : round2Active
-                      ? `Round 2 • ${r2.days}d ${String(r2.hrs).padStart(2, '0')}h ${String(r2.mins).padStart(2, '0')}m`
-                      : 'Round 2'}
-                </span>
-              </button>
-
-              {round2Open && (
-                <Round2FullscreenModal
-                  open={round2Open}
-                  onClose={() => setRound2Open(false)}
-                  r2={r2}
-                  previewLive={previewLive}
-                  onTogglePreviewLive={() => setPreviewLive((v) => !v)}
-                />
-              )}
-            </div>
-
-            <a
-              href={WHATSAPP_GROUP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#34A853] hover:bg-[#2B8E44] text-white font-bold text-sm transition-colors cursor-pointer"
-            >
-              <MessageCircle className="w-4 h-4 shrink-0" />
-              <span>Join WhatsApp Group</span>
-            </a>
-
             <button
               type="button"
-              onClick={() => setAdminOpen(true)}
-              aria-label="Organizer Admin Panel"
-              title="Organizer Admin Panel"
-              className="w-9 h-9 rounded-full border border-[#DADCE0] bg-[#F8F9FA] hover:bg-slate-200 flex items-center justify-center text-[#5F6368] hover:text-[#202124] cursor-pointer"
+              onClick={() => {
+                navigate('/round2');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-sm transition-colors cursor-pointer"
             >
-              <Shield className="w-4 h-4" />
+              <Code2 className="w-4 h-4 text-white shrink-0" />
+              <span>Round 2</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </button>
           </nav>
 
-          {/* Mobile WhatsApp + Menu */}
+          {/* Mobile Round 2 + Menu */}
           <div className="flex md:hidden items-center gap-1.5 shrink-0">
-            <a
-              href={WHATSAPP_GROUP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-full bg-[#34A853] text-white font-bold text-xs"
-            >
-              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>WhatsApp</span>
-            </a>
-
             <button
               type="button"
-              onClick={() => setAdminOpen(true)}
-              aria-label="Organizer Admin Panel"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[#DADCE0] bg-[#F8F9FA] text-[#5F6368] cursor-pointer shrink-0"
+              onClick={() => {
+                navigate('/round2');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-full bg-[#1A73E8] text-white font-bold text-xs cursor-pointer"
             >
-              <Shield className="w-4 h-4 shrink-0" />
+              <Code2 className="w-3.5 h-3.5 text-white shrink-0" />
+              <span>Round 2</span>
+              <ArrowRight className="w-3 h-3 shrink-0" />
             </button>
 
             <button
@@ -243,20 +161,23 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav className="p-4 space-y-2">
-          <a
-            href={WHATSAPP_GROUP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={closeMobileMenu}
-            className="flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#E6F4EA] border border-emerald-200 text-[#137333]"
+          <button
+            type="button"
+            onClick={() => {
+              closeMobileMenu();
+              navigate('/round2');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#1A73E8] text-white cursor-pointer"
           >
             <span className="inline-flex items-center gap-2">
-              <MessageCircle className="w-4 h-4" />
-              <span>Join WhatsApp Group</span>
+              <Code2 className="w-4 h-4" />
+              <span>Round 2</span>
             </span>
-          </a>
+            <ArrowRight className="w-4 h-4" />
+          </button>
 
-          {anchorLinks.map((item) => (
+          {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -309,8 +230,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
         <GoogleColorBar />
       </footer>
-
-      <OrganizerAdminModal open={adminOpen} onClose={() => setAdminOpen(false)} />
     </div>
   );
 }

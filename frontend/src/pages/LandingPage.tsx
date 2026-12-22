@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -23,8 +24,7 @@ import {
 } from '../components/FestiveDecorations';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 import { Round1StandingsCard } from '../components/Round1StandingsCard';
-import { Round2PortalSection } from '../components/Round2PortalSection';
-import { WHATSAPP_GROUP_URL, useRound2PortalEnabled } from '../utils/round2PortalState';
+import { WHATSAPP_GROUP_URL } from '../utils/round2PortalState';
 
 const FEATURES = [
   {
@@ -83,7 +83,7 @@ const TIMELINE_MILESTONES = [
 ];
 
 export function LandingPage() {
-  const [portalEnabled] = useRound2PortalEnabled();
+  const navigate = useNavigate();
   return (
     <div id="top" className="relative overflow-hidden">
       {/* ============================================================
@@ -118,11 +118,16 @@ export function LandingPage() {
                 </span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.05]">
-                <span className="block text-[#202124]">
-                  TechXmas <span className="text-[#1A73E8]">2026</span>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.05]">
+                  <span className="text-[#202124]">
+                    TechXmas <span className="text-[#1A73E8]">2026</span>
+                  </span>
+                </h1>
+                <span className="px-3 py-1 rounded-full bg-[#E8F0FE] text-[#1A73E8] text-xs font-extrabold uppercase tracking-wider">
+                  Grand Finale
                 </span>
-              </h1>
+              </div>
 
               <p className="text-2xl sm:text-3xl font-script text-[#5F6368] tracking-wide">
                 Help Santa and Save Christmas
@@ -137,6 +142,17 @@ export function LandingPage() {
               </p>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate('/round2');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-sm shadow-xs transition-colors cursor-pointer"
+                >
+                  <span>Explore Round 2 Finale</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
                 <a
                   href={WHATSAPP_GROUP_URL}
                   target="_blank"
@@ -145,29 +161,7 @@ export function LandingPage() {
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>Join Official WhatsApp Group</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => window.dispatchEvent(new CustomEvent('open-round2-countdown'))}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] text-[#202124] border border-[#DADCE0] font-bold text-sm hover:bg-[#F8F9FA] transition-colors cursor-pointer"
-                >
-                  <span>Open Fullscreen Countdown</span>
-                </button>
-                {portalEnabled && (
-                  <a
-                    href="#round2-submission"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document
-                        .getElementById('round2-submission')
-                        ?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-sm shadow-xs transition-colors"
-                  >
-                    <span>Submit Round 2 Entry &darr;</span>
-                  </a>
-                )}
               </div>
 
               {/* Clean Festive Tree */}
@@ -253,12 +247,7 @@ export function LandingPage() {
       </section>
 
       {/* ============================================================
-          SECTION 2: ROUND 2 ONLINE FINALE & SUBMISSION PORTAL
-         ============================================================ */}
-      <Round2PortalSection />
-
-      {/* ============================================================
-          SECTION 3: EVENT HIGHLIGHTS (#features) — Pastel Blue (#C3ECF6) Band
+          SECTION 2: EVENT HIGHLIGHTS (#features) — Pastel Blue (#C3ECF6) Band
          ============================================================ */}
       <section
         id="features"

@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'framer-motion';
 import { AppLayout } from './layouts/AppLayout';
 import { LandingPage } from './pages/LandingPage';
+import { Round2Page } from './pages/Round2Page';
 import { QuizPage } from './pages/QuizPage';
 import { InstructionsPage } from './pages/InstructionsPage';
 import { ExamPage } from './pages/ExamPage';
@@ -20,6 +21,7 @@ export function App() {
           <AppLayout>
             <Routes>
               <Route path="/" element={<LandingPage />} />
+        <Route path="/round2" element={<Round2Page />} />
               <Route path="/quiz" element={<QuizPage />} />
               <Route path="/instructions" element={<InstructionsPage />} />
               <Route path="/exam" element={<ExamPage />} />
