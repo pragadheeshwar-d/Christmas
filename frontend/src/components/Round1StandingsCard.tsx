@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { GoogleColorBar } from './FestiveDecorations';
 import { ROUND2_END_MS, ROUND2_START_MS } from '../utils/round2PortalState';
+
+const ODOMETER_EASE = [0.22, 1, 0.36, 1] as const;
 
 function getRound2State() {
   const now = Date.now();
@@ -28,9 +31,14 @@ export function Round1StandingsCard() {
   }, []);
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-6">
       {/* Card 1: Standalone Live Round 2 Countdown Card */}
-      <div className="bg-[#FFFFFF] border border-[#DADCE0] rounded-2xl shadow-lg overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: ODOMETER_EASE }}
+        className="bg-[#FFFFFF] border border-[#DADCE0] rounded-2xl shadow-lg overflow-hidden"
+      >
         <GoogleColorBar />
         <div className="p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider">
@@ -47,20 +55,45 @@ export function Round1StandingsCard() {
               { label: 'HRS', val: r2.hrs },
               { label: 'MIN', val: r2.mins },
               { label: 'SEC', val: r2.secs },
-            ].map((u) => (
-              <div
-                key={u.label}
-                className="py-2 px-2 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]"
-              >
-                <div className="text-lg sm:text-xl font-extrabold font-mono text-[#202124] tabular-nums leading-tight">
-                  {String(u.val).padStart(2, '0')}
+            ].map((u) => {
+              const formatted = String(u.val).padStart(2, '0');
+              const isSec = u.label === 'SEC';
+              return (
+                <div
+                  key={u.label}
+                  className={`relative py-2 px-2 rounded-xl bg-[#F8F9FA] border transition-colors ${
+                    isSec
+                      ? 'border-[#EA4335]/45 shadow-[0_0_0_2px_rgba(234,67,53,0.1)]'
+                      : 'border-[#DADCE0]'
+                  }`}
+                >
+                  {isSec && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-px rounded-xl border border-[#EA4335]/60 animate-pulse"
+                    />
+                  )}
+                  <div className="h-9 md:h-10 overflow-hidden relative flex items-center justify-center tabular-nums">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.span
+                        key={formatted}
+                        initial={{ y: 22, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ y: -22, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: ODOMETER_EASE }}
+                        className="absolute inset-0 flex items-center justify-center text-lg sm:text-xl font-extrabold font-mono text-[#202124] tabular-nums leading-tight"
+                      >
+                        {formatted}
+                      </motion.span>
+                    </AnimatePresence>
+                  </div>
+                  <div className="text-[10px] font-bold text-[#5F6368] mt-0.5">{u.label}</div>
                 </div>
-                <div className="text-[10px] font-bold text-[#5F6368] mt-0.5">{u.label}</div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Card 2: Round 2 Online Finale Briefing & WhatsApp Card */}
       <div className="bg-[#FFFFFF] border border-[#DADCE0] rounded-2xl shadow-xl overflow-hidden">

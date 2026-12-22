@@ -137,7 +137,7 @@ export function LandingPage() {
             </motion.div>
 
             {/* RIGHT COLUMN: Compact Top-Aligned White Cards */}
-            <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none">
+            <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none mt-6 md:mt-10">
               <Round1StandingsCard />
             </div>
           </div>
