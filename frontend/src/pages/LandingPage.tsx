@@ -21,8 +21,7 @@ import {
   SnowWaveDivider,
 } from '../components/FestiveDecorations';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
-import { QuizPortalCard } from '../components/QuizPortalCard';
-import { useRegistrationCountdown } from '../components/RegistrationCountdown';
+import { Round1StandingsCard } from '../components/Round1StandingsCard';
 
 const FEATURES = [
   {
@@ -81,7 +80,6 @@ const TIMELINE_MILESTONES = [
 ];
 
 export function LandingPage() {
-  const countdown = useRegistrationCountdown();
 
   return (
     <div id="top" className="relative overflow-hidden">
@@ -133,32 +131,30 @@ export function LandingPage() {
               </p>
 
               {/* Mono Event Date Pill (Round 1 Alone) */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C3ECF6] border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] font-mono-code text-xs font-bold text-[#1E1E1E]">
-                  <Calendar className="w-3.5 h-3.5 shrink-0" />
-                  ROUND 1: DEC 20 · ONLINE
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#137333] border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] text-xs font-extrabold uppercase tracking-wider">
+                  ROUND 1 COMPLETED &bull; TOP 20 QUALIFIED
                 </span>
-              </div>
-
-              {/* Clean Festive Tree + Leaderboard CTA */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center lg:items-start gap-4">
-                <AnimatedChristmasTree size="hero" />
                 <a
-                  href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
+                  href="https://gdg-christmas.vercel.app/leaderboard"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1E1E1E] border-[1.5px] border-[#1E1E1E] shadow-[0_3px_0_#1E1E1E] font-bold text-sm hover:-translate-y-0.5 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#1E1E1E] border-[1.5px] border-[#1E1E1E] shadow-[0_3px_0_#1E1E1E] font-bold text-sm hover:-translate-y-0.5 transition-all"
                 >
-                  <Trophy className="w-4 h-4 text-[#FBBC05]" />
                   <span>View Leaderboard</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
+
+              {/* Clean Festive Tree */}
+              <div className="pt-2 flex justify-center lg:justify-start">
+                <AnimatedChristmasTree size="hero" />
+              </div>
             </motion.div>
 
-            {/* RIGHT COLUMN: Quiz Portal Card with Prominent Quiz End Countdown */}
+            {/* RIGHT COLUMN: Executive Official Round 1 Standings Card */}
             <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none">
-              <QuizPortalCard countdown={countdown} />
+              <Round1StandingsCard />
             </div>
           </div>
         </div>
@@ -278,115 +274,6 @@ export function LandingPage() {
                 </motion.div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION 3: EVENT SCHEDULE (#schedule) — #F0F0F0 Off White Canvas
-         ============================================================ */}
-      <section id="schedule" className="py-16 sm:py-24 bg-[var(--gdg-off-white)] scroll-mt-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFE7A5] border-[1.5px] border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-xs font-bold uppercase tracking-wider">
-              <Calendar className="w-3.5 h-3.5" />
-              <span>Event Timeline</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#1E1E1E]">
-              Mark Your Holiday Calendar
-            </h2>
-            <p className="text-[#434343] text-sm sm:text-base">
-              Two exciting stages from the Online Qualifier to the On-Campus Grand Finale.
-            </p>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#CCF6C5] border-[1.5px] border-[#1E1E1E] text-[#1E1E1E] text-xs sm:text-sm font-bold">
-              <Award className="w-4 h-4 shrink-0" />
-              <span>Participation Certificates will be generated for all participating teams!</span>
-            </div>
-          </div>
-
-          {/* Alternating Timeline */}
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="absolute left-5 md:left-1/2 top-4 bottom-4 w-0.5 -translate-x-1/2 bg-[#1E1E1E]"
-            />
-
-            <div className="space-y-10 md:space-y-12">
-              {TIMELINE_MILESTONES.map((item, idx) => {
-                const Icon = item.icon;
-                const isBlue = item.theme === 'blue';
-                const isEven = idx % 2 === 0;
-
-                return (
-                  <div
-                    key={item.id}
-                    className={`relative flex flex-col md:flex-row items-start md:items-center ${
-                      isEven ? 'md:flex-row' : 'md:flex-row-reverse'
-                    }`}
-                  >
-                    {/* Node Marker */}
-                    <div className="absolute left-5 md:left-1/2 -translate-x-1/2 z-10">
-                      <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center text-white border-[1.5px] border-[#1E1E1E] ${
-                          isBlue ? 'bg-[#4285F4]' : 'bg-[#34A853]'
-                        }`}
-                      >
-                        <Icon className="w-5 h-5" />
-                      </div>
-                    </div>
-
-                    {/* Milestone Card */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 14 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.25 }}
-                      transition={{ duration: 0.3, delay: idx * 0.08 }}
-                      className={`w-full pl-14 md:pl-0 md:w-[calc(50%-2.25rem)] ${
-                        isEven ? 'md:pr-4' : 'md:pl-4'
-                      }`}
-                    >
-                      <div className="gdg-card rounded-2xl p-6 sm:p-7">
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono-code text-xs font-bold uppercase tracking-wider border border-[#1E1E1E] text-[#1E1E1E] ${
-                              isBlue ? 'bg-[#C3ECF6]' : 'bg-[#CCF6C5]'
-                            }`}
-                          >
-                            {item.stage}
-                          </span>
-                        </div>
-
-                        <div
-                          className={`inline-flex items-center gap-2 font-mono-code text-xs sm:text-sm font-bold mb-1.5 ${
-                            isBlue ? 'text-[#4285F4]' : 'text-[#34A853]'
-                          }`}
-                        >
-                          <Calendar className="w-4 h-4" />
-                          <span>{item.date}</span>
-                        </div>
-
-                        <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#1E1E1E]">
-                          {item.title}
-                        </h3>
-
-                        <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E1E1E] bg-[#F0F0F0] border border-[#1E1E1E]/30 px-3 py-1 rounded-lg">
-                          {isBlue ? (
-                            <Users className="w-3.5 h-3.5 text-[#4285F4]" />
-                          ) : (
-                            <MapPin className="w-3.5 h-3.5 text-[#34A853]" />
-                          )}
-                          <span>{item.mode}</span>
-                        </div>
-
-                        <p className="mt-3 text-sm text-[#434343] leading-relaxed">
-                          {item.details}
-                        </p>
-                      </div>
-                    </motion.div>
-                  </div>
-                );
-              })}
-            </div>
           </div>
         </div>
       </section>

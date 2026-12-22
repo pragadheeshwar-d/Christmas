@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Mail, Menu, Trophy, X } from 'lucide-react';
+import { ArrowRight, Clock, Mail, Menu, Trophy, X } from 'lucide-react';
 import {
   GdgocLogo,
   GoogleColorBar,
@@ -12,14 +12,45 @@ import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 const ANCHOR_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Highlights', href: '#features' },
-  { label: 'Schedule', href: '#schedule' },
 ];
+
+const ROUND2_START_MS = new Date('2026-12-23T16:30:00+05:30').getTime();
+
+function computeRound2Remaining() {
+  const diff = Math.max(0, ROUND2_START_MS - Date.now());
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+  return { diff, days, hrs, mins, secs };
+}
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
+  const [round2Active, setRound2Active] = useState(false);
+  const [round2Open, setRound2Open] = useState(false);
+  const [previewLive, setPreviewLive] = useState(false);
+  const [r2, setR2] = useState(() => computeRound2Remaining());
   const mobileDialogRef = useRef<HTMLDialogElement | null>(null);
+
+  useEffect(() => {
+    const onOpenRound2 = () => {
+      setRound2Active(true);
+      setRound2Open(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('open-round2-countdown', onOpenRound2);
+    return () => window.removeEventListener('open-round2-countdown', onOpenRound2);
+  }, []);
+
+  useEffect(() => {
+    if (!round2Active && !round2Open) return;
+    setR2(computeRound2Remaining());
+    const id = window.setInterval(() => setR2(computeRound2Remaining()), 1000);
+    return () => window.clearInterval(id);
+  }, [round2Active, round2Open]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -92,11 +123,92 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </a>
             ))}
 
+            {/* Interactive Round 2 Countdown Pill + Executive Dropdown */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setRound2Active(true);
+                  setRound2Open((o) => !o);
+                }}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border-[1.5px] border-[#EA4335] bg-amber-50 hover:bg-amber-100 text-[#202124] font-bold text-xs sm:text-sm transition-all cursor-pointer"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#EA4335] animate-pulse shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#EA4335] shrink-0" />
+                <span className="tabular-nums">
+                  {previewLive
+                    ? 'Round 2 • LIVE NOW'
+                    : round2Active
+                      ? `Round 2 • ${r2.days}d ${String(r2.hrs).padStart(2, '0')}h ${String(r2.mins).padStart(2, '0')}m`
+                      : 'Round 2'}
+                </span>
+              </button>
+
+              {round2Open && (
+                <div className="absolute right-0 mt-2 w-80 bg-white border border-[#DADCE0] rounded-2xl shadow-xl p-4 z-50 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#202124]">
+                      Round 2 Finale Countdown
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setRound2Open(false)}
+                      aria-label="Close Round 2 countdown"
+                      className="p-1 rounded-lg hover:bg-slate-100 text-[#5F6368] cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <p className="text-xs text-[#5F6368]">
+                    Wed, Dec 23, 2026 &bull; <strong className="text-[#202124]">4:30 PM – 6:30 PM IST</strong>
+                  </p>
+
+                  {previewLive ? (
+                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-1">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#137333]">
+                        <span className="w-2 h-2 rounded-full bg-[#34A853] animate-ping" />
+                        4:30 PM – 6:30 PM LIVE NOW
+                      </span>
+                      <p className="text-[11px] text-[#5F6368]">On-Campus Finale in Progress</p>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-4 gap-2 text-center">
+                      {[
+                        { label: 'DAYS', val: r2.days },
+                        { label: 'HRS', val: r2.hrs },
+                        { label: 'MIN', val: r2.mins },
+                        { label: 'SEC', val: r2.secs },
+                      ].map((u) => (
+                        <div
+                          key={u.label}
+                          className="p-2 rounded-xl bg-[#F8F9FA] border border-[#DADCE0]"
+                        >
+                          <div className="text-lg font-extrabold font-mono text-[#202124] tabular-nums">
+                            {String(u.val).padStart(2, '0')}
+                          </div>
+                          <div className="text-[10px] font-bold text-[#5F6368]">{u.label}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setPreviewLive((v) => !v)}
+                    className="w-full py-1.5 px-3 rounded-xl bg-[#F8F9FA] hover:bg-slate-100 border border-[#DADCE0] text-[11px] font-semibold text-[#1A73E8] cursor-pointer"
+                  >
+                    {previewLive ? 'Show Countdown Timer' : 'Preview "4:30 PM – 6:30 PM LIVE NOW"'}
+                  </button>
+                </div>
+              )}
+            </div>
+
             <a
-              href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
+              href="https://gdg-christmas.vercel.app/leaderboard"
               target="_blank"
               rel="noopener noreferrer"
-              className="gdg-btn-primary inline-flex items-center gap-1.5 px-5 py-2 rounded-full font-bold text-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-sm transition-colors cursor-pointer"
             >
               <Trophy className="w-4 h-4 text-[#FBBC05]" />
               <span>Leaderboard</span>
@@ -107,10 +219,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           {/* Mobile Leaderboard + Menu */}
           <div className="flex md:hidden items-center gap-1.5 shrink-0">
             <a
-              href="https://gdg-christmas-quiz-gold.vercel.app/leaderboard"
+              href="https://gdg-christmas.vercel.app/leaderboard"
               target="_blank"
               rel="noopener noreferrer"
-              className="gdg-btn-primary inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-full font-bold text-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-full bg-[#1A73E8] text-white font-bold text-xs"
             >
               <Trophy className="w-3.5 h-3.5 text-[#FBBC05] shrink-0" />
               <span>Leaderboard</span>
