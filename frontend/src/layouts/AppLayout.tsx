@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Code2, Home, Info, Mail, Menu, MessageCircle, Star, X } from 'lucide-react';
+import { ArrowRight, Home, ImagePlus, Info, Mail, Menu, MessageCircle, Sparkles, Star, X } from 'lucide-react';
+import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 import {
   GdgocLogo,
   GoogleColorBar,
 } from '../components/FestiveDecorations';
 import { SnowfallCanvas } from '../components/SnowfallCanvas';
-import { WHATSAPP_GROUP_URL } from '../utils/round2PortalState';
+import { ROUND2_PORTAL_URL, WHATSAPP_GROUP_URL } from '../utils/round2PortalState';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#top', icon: Home },
@@ -105,28 +106,40 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 navigate('/round2');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm shadow-xs transition-colors cursor-pointer"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold transition-colors cursor-pointer ${
+                location.pathname === '/round2'
+                  ? 'text-[#1A73E8] bg-[#E8F0FE]'
+                  : 'text-[#5F6368] hover:text-[#1A73E8] hover:bg-[#F8F9FA]'
+              }`}
             >
-              <Code2 className="w-4 h-4 text-white shrink-0" />
-              <span>Round 2</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              <Sparkles className="w-4 h-4 shrink-0" strokeWidth={1.85} />
+              <span>Round 2 Rules</span>
             </button>
+
+            <a
+              href={ROUND2_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#4285F4] hover:bg-[#1A73E8] text-white font-semibold text-sm shadow-xs transition-colors cursor-pointer"
+            >
+              <ImagePlus className="w-4 h-4 text-white shrink-0" />
+              <span>Submission Portal</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+            </a>
           </nav>
 
-          {/* Mobile Round 2 + Menu */}
+          {/* Mobile Round 2 Submission Portal + Menu */}
           <div className="flex md:hidden items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                navigate('/round2');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-full bg-[#1A73E8] text-white font-bold text-xs cursor-pointer"
+            <a
+              href={ROUND2_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-full bg-[#4285F4] hover:bg-[#1A73E8] text-white font-bold text-xs cursor-pointer"
             >
-              <Code2 className="w-3.5 h-3.5 text-white shrink-0" />
-              <span>Round 2</span>
+              <ImagePlus className="w-3.5 h-3.5 text-white shrink-0" />
+              <span>Submission Portal</span>
               <ArrowRight className="w-3 h-3 shrink-0" />
-            </button>
+            </a>
 
             <button
               type="button"
@@ -165,6 +178,20 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav className="p-4 space-y-2">
+          <a
+            href={ROUND2_PORTAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMobileMenu}
+            className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#4285F4] hover:bg-[#1A73E8] text-white cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-2">
+              <ImagePlus className="w-4 h-4" />
+              <span>Submission Portal</span>
+            </span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+
           <button
             type="button"
             onClick={() => {
@@ -172,13 +199,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               navigate('/round2');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#1A73E8] text-white cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm text-[#202124] hover:bg-[#F8F9FA] transition cursor-pointer"
           >
-            <span className="inline-flex items-center gap-2">
-              <Code2 className="w-4 h-4" />
-              <span>Round 2</span>
-            </span>
-            <ArrowRight className="w-4 h-4" />
+            <Sparkles className="w-4 h-4 text-[#4285F4] shrink-0" strokeWidth={1.85} />
+            <span>Round 2 Rules</span>
           </button>
 
           {NAV_LINKS.map((item) => {
@@ -209,38 +233,93 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1 relative z-10 overflow-x-hidden">{children}</main>
 
-      {/* Clean White GDGoC KCE Footer */}
-      <footer className="no-print relative z-10 bg-[#FFFFFF] border-t border-[#E8EAED] text-[#5F6368]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-          <div className="space-y-2">
-            <GdgocLogo variant="light" />
-            <p className="text-xs sm:text-sm font-medium text-[#202124]">
-              Google Developer Groups on Campus &bull; Karpagam College of Engineering
-            </p>
-            <p className="text-xs text-[#5F6368]">
-              Round 2 Online Finale &bull; Friday, December 25, 2026 (12:00 AM &ndash; 11:59 PM IST)
-            </p>
+      {/* Balanced Festive Red Christmas Footer with Official GDG On Campus Lockup */}
+      <footer className="no-print relative z-10 bg-[radial-gradient(ellipse_at_top,_#EA4335_0%,_#D93025_55%,_#B31412_100%)] text-white">
+        <GoogleColorBar />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            <AnimatedChristmasTree size="compact" />
+            <div className="space-y-1.5">
+              <div className="inline-flex rounded-xl bg-white border-[1.5px] border-[#1E1E1E] px-3 py-1.5 shadow-[0_2px_0_rgba(30,30,30,0.2)]">
+                <GdgocLogo variant="light" />
+              </div>
+              <div className="text-xs sm:text-sm text-rose-50">
+                <strong className="text-[#FFE7A5]">TechXmas 2026</strong> &bull; by GDGoC KCE
+                &bull; Help Santa and Save Christmas &bull;{' '}
+                <span className="font-mono-code text-[#C3ECF6] font-bold">#GDGOnCampus</span>
+              </div>
+              <p className="text-xs text-rose-100/95">
+                Round 2 Online Finale &bull; Friday, December 25, 2026 (12:00 AM &ndash; 11:59 PM IST)
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 text-xs sm:text-sm font-semibold">
-            <a
-              href={WHATSAPP_GROUP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E6F4EA] hover:bg-emerald-100 text-[#137333] font-bold transition-colors"
+          <div className="flex flex-col items-center lg:items-end gap-3">
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center justify-center lg:justify-end gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-rose-50"
             >
-              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>WhatsApp Group</span>
-            </a>
-            <a
-              href="mailto:gdgoc@kce.ac.in"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F8F9FA] hover:bg-slate-200 text-[#202124] border border-[#DADCE0] font-bold transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 shrink-0" />
-              <span>gdgoc@kce.ac.in</span>
-            </a>
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (item.href === '#top') {
+                      if (location.pathname !== '/') navigate('/');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                      scrollToSection(item.href);
+                    }
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  navigate('/round2');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Round 2 Rules
+              </button>
+            </nav>
+
+            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2.5 text-xs sm:text-sm">
+              <a
+                href={ROUND2_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#4285F4] hover:bg-[#1A73E8] text-white font-bold border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] transition-colors"
+              >
+                <span>Submission Portal</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+              <a
+                href={WHATSAPP_GROUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#CCF6C5] hover:bg-[#5CDB6D] text-[#1E1E1E] font-bold border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                <span>WhatsApp Group</span>
+              </a>
+              <a
+                href="mailto:gdgoc@kce.ac.in"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#F8F9FA] text-[#1E1E1E] font-bold border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#4285F4] shrink-0" />
+                <span>gdgoc@kce.ac.in</span>
+              </a>
+            </div>
           </div>
         </div>
+
         <GoogleColorBar />
       </footer>
     </div>

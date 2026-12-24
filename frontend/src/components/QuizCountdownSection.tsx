@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Calendar, CheckCircle2, Clock, MapPin, Snowflake } from 'lucide-react';
-import { GoogleColorBar } from './FestiveDecorations';
+import { ArrowRight, Calendar, CheckCircle2, Clock, MapPin } from 'lucide-react';
+import { FairyLightGarland, GdgBracketMark, GoogleColorBar } from './FestiveDecorations';
 import { DancingSanta } from './DancingSanta';
 import { AnimatedChristmasTree } from './AnimatedChristmasTree';
 
@@ -88,67 +88,42 @@ export function QuizCountdownSection() {
   return (
     <section
       id="quiz"
-      className="relative min-h-screen w-full flex flex-col justify-between bg-[#FFFFFF] border-t border-b border-slate-200 overflow-hidden scroll-mt-16"
+      className="relative w-full flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_#EA4335_0%,_#D93025_55%,_#B31412_100%)] overflow-hidden scroll-mt-16"
     >
-      {/* Bold Flat Google 4-Color Top Accent Bar */}
-      <GoogleColorBar className="h-2 shrink-0" />
+      <FairyLightGarland />
 
-      {/* Subtle Flat Google-Colored Geometric Snowflake / Dot Accents in Corners */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="hidden sm:flex items-center gap-2 absolute top-10 left-8 opacity-65">
-          <span className="w-3 h-3 rounded-full bg-[#4285F4]" />
-          <span className="w-2 h-2 rounded-full bg-[#EA4335]" />
-          <Snowflake className="w-5 h-5 text-[#4285F4]" />
-        </div>
-        <div className="hidden sm:flex items-center gap-2 absolute top-10 right-8 opacity-65">
-          <Snowflake className="w-5 h-5 text-[#34A853]" />
-          <span className="w-2 h-2 rounded-full bg-[#FBBC05]" />
-          <span className="w-3 h-3 rounded-full bg-[#34A853]" />
-        </div>
-        <div className="hidden sm:flex items-center gap-2 absolute bottom-10 left-8 opacity-55">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FBBC05]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#34A853]" />
-        </div>
-        <div className="hidden sm:flex items-center gap-2 absolute bottom-10 right-8 opacity-55">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#EA4335]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#4285F4]" />
-        </div>
-      </div>
-
-      {/* Main Centered Full-Screen Stage */}
-      <div className="relative z-10 flex-1 flex items-center justify-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
+      {/* Main Centered Stage */}
+      <div className="relative z-10 flex-1 flex items-center justify-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Left Desktop Flanking Character: Dancing Santa */}
           <div className="hidden lg:flex lg:col-span-2 justify-center">
             <DancingSanta />
           </div>
 
-          {/* Center Quiz Countdown Content */}
-          <div className="lg:col-span-8 flex flex-col items-center space-y-6 sm:space-y-8">
-        {/* Header Lockup */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.35 }}
-          className="text-center space-y-4 w-full"
-        >
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#F8F9FA] border border-slate-200 shadow-xs max-w-full">
-              <img
-                src="/gdg-logo.svg"
-                alt="GDGoC KCE Logo"
-                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-contain shrink-0"
-              />
-              <span className="font-display font-bold text-xs sm:text-sm text-[#202124] truncate">
-                GDGoC × Christmas &bull; TechXmas 2026
-              </span>
-            </div>
+          {/* Center White GDG Card */}
+          <div className="lg:col-span-8 bg-[#FFFFFF] border-[1.5px] border-[#1E1E1E] rounded-3xl shadow-xl overflow-hidden">
+            <GoogleColorBar />
+            <div className="p-6 sm:p-8 flex flex-col items-center space-y-6">
+              {/* Header Lockup */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.35 }}
+                className="text-center space-y-3.5 w-full"
+              >
+                <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8F9FA] border border-[#DADCE0] shadow-2xs max-w-full">
+                    <GdgBracketMark className="w-6 h-3" outlined />
+                    <span className="font-display font-bold text-xs sm:text-sm text-[#202124] truncate">
+                      TechXmas 2026 &middot; by GDGoC KCE
+                    </span>
+                  </div>
 
-            <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#4285F4] text-white font-mono-code text-[11px] sm:text-xs font-bold tracking-wider uppercase shadow-xs shrink-0">
-              ROUND 1 &bull; ONLINE QUIZ
-            </span>
-          </div>
+                  <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#4285F4] text-white font-mono-code text-[11px] sm:text-xs font-bold tracking-wider uppercase shadow-xs shrink-0">
+                    ROUND 1 &bull; ONLINE QUIZ
+                  </span>
+                </div>
 
           {/* Live Phase Heading + Status Pill */}
           {state.phase === 'upcoming' && (
@@ -300,6 +275,7 @@ export function QuizCountdownSection() {
             </div>
           </div>
           </div>
+        </div>
 
           {/* Right Desktop Flanking Character: Animated Christmas Tree */}
           <div className="hidden lg:flex lg:col-span-2 justify-center">

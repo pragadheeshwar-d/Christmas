@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Sparkles } from 'lucide-react';
-import { FairyLightGarland, GoogleColorBar } from '../components/FestiveDecorations';
+import { FairyLightGarland, GdgBracketMark, GoogleColorBar } from '../components/FestiveDecorations';
 import { LushGreenTree } from '../components/Round2FullscreenModal';
 import { Round2RulesCard } from '../components/Round2RulesCard';
 import { ROUND2_END_MS, ROUND2_START_MS } from '../utils/round2PortalState';
@@ -166,15 +166,22 @@ export function Round2Page() {
       <FairyLightGarland />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16 space-y-10">
-        {/* Top Row: Back to Home */}
-        <div>
+        {/* Top Row: Back to Home + Brand Pill */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#202124] text-xs sm:text-sm font-semibold hover:bg-[#F8F9FA] shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#202124] border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_rgba(30,30,30,0.2)] text-xs sm:text-sm font-semibold hover:bg-[#F8F9FA] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
           </Link>
+
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_rgba(30,30,30,0.2)] text-xs font-semibold">
+            <GdgBracketMark className="w-6 h-3" outlined />
+            <span className="text-[#202124]">
+              TechXmas 2026 <span className="text-[#1A73E8]">&middot; by GDGoC KCE</span>
+            </span>
+          </div>
         </div>
 
         {/* 3-Column Balanced Showcase: Tree | Compact Top Timer | Dancing Santa */}
@@ -191,7 +198,7 @@ export function Round2Page() {
 
             <div className="w-full max-w-xl bg-white border border-[#DADCE0] shadow-xl rounded-2xl overflow-hidden">
               <GoogleColorBar />
-              <div className="p-5 sm:p-6 text-center space-y-3.5">
+              <div className="p-4 sm:p-5 text-center space-y-2.5">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F0FE] text-[#1A73E8] text-[11px] font-extrabold uppercase tracking-wider">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>
@@ -214,12 +221,12 @@ export function Round2Page() {
                   ].map((u) => (
                     <div
                       key={u.label}
-                      className={`py-2.5 px-2 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] border-t-4 ${u.accent}`}
+                      className={`py-2 px-1.5 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] border-t-4 ${u.accent}`}
                     >
-                      <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[#202124] tabular-nums leading-tight">
+                      <div className="text-3xl sm:text-4xl font-black font-mono text-[#202124] tabular-nums leading-none">
                         {String(u.val).padStart(2, '0')}
                       </div>
-                      <div className="text-[10px] font-bold text-[#5F6368] mt-0.5">{u.label}</div>
+                      <div className="text-[10px] font-extrabold tracking-wider text-[#5F6368] mt-1">{u.label}</div>
                     </div>
                   ))}
                 </div>

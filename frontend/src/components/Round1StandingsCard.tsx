@@ -31,8 +31,8 @@ export function Round1StandingsCard() {
   }, []);
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* Card 1: Standalone Live Round 2 Countdown Card */}
+    <div className="flex flex-col gap-4">
+      {/* Card 1: Compact Live Round 2 Countdown Card */}
       <motion.div
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -40,8 +40,8 @@ export function Round1StandingsCard() {
         className="bg-[#FFFFFF] border border-[#DADCE0] rounded-2xl shadow-lg overflow-hidden"
       >
         <GoogleColorBar />
-        <div className="p-4 sm:p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider">
+        <div className="p-3 sm:p-3.5 space-y-2">
+          <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">
             <span className="inline-flex items-center gap-1.5 text-[#EA4335]">
               <span className="w-2 h-2 rounded-full bg-[#EA4335] animate-pulse shrink-0" />
               <span>{r2.isLive ? 'ROUND 2 LIVE NOW • ENDS 11:59 PM IST' : 'ROUND 2 FINALE STARTS IN'}</span>
@@ -51,43 +51,39 @@ export function Round1StandingsCard() {
 
           <div className="grid grid-cols-4 gap-2 text-center">
             {[
-              { label: 'DAYS', val: r2.days },
-              { label: 'HRS', val: r2.hrs },
-              { label: 'MIN', val: r2.mins },
-              { label: 'SEC', val: r2.secs },
+              { label: 'DAYS', val: r2.days, accent: 'border-t-[#4285F4]' },
+              { label: 'HRS', val: r2.hrs, accent: 'border-t-[#EA4335]' },
+              { label: 'MIN', val: r2.mins, accent: 'border-t-[#FBBC05]' },
+              { label: 'SEC', val: r2.secs, accent: 'border-t-[#34A853]' },
             ].map((u) => {
               const formatted = String(u.val).padStart(2, '0');
               const isSec = u.label === 'SEC';
               return (
                 <div
                   key={u.label}
-                  className={`relative py-2 px-2 rounded-xl bg-[#F8F9FA] border transition-colors ${
+                  className={`relative py-1.5 px-1 rounded-xl bg-[#F8F9FA] border border-t-3 ${u.accent} transition-colors ${
                     isSec
-                      ? 'border-[#EA4335]/45 shadow-[0_0_0_2px_rgba(234,67,53,0.1)]'
-                      : 'border-[#DADCE0]'
+                      ? 'border-x-[#EA4335]/40 border-b-[#EA4335]/40 shadow-[0_0_0_1px_rgba(234,67,53,0.12)]'
+                      : 'border-x-[#DADCE0] border-b-[#DADCE0]'
                   }`}
                 >
-                  {isSec && (
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -inset-px rounded-xl border border-[#EA4335]/60 animate-pulse"
-                    />
-                  )}
-                  <div className="h-9 md:h-10 overflow-hidden relative flex items-center justify-center tabular-nums">
+                  <div className="h-8 sm:h-9 overflow-hidden relative flex items-center justify-center tabular-nums">
                     <AnimatePresence mode="popLayout" initial={false}>
                       <motion.span
                         key={formatted}
-                        initial={{ y: 22, opacity: 0 }}
+                        initial={{ y: 18, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: -22, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: ODOMETER_EASE }}
-                        className="absolute inset-0 flex items-center justify-center text-lg sm:text-xl font-extrabold font-mono text-[#202124] tabular-nums leading-tight"
+                        exit={{ y: -18, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: ODOMETER_EASE }}
+                        className="absolute inset-0 flex items-center justify-center text-2xl sm:text-3xl font-black font-mono text-[#202124] tabular-nums leading-none"
                       >
                         {formatted}
                       </motion.span>
                     </AnimatePresence>
                   </div>
-                  <div className="text-[10px] font-bold text-[#5F6368] mt-0.5">{u.label}</div>
+                  <div className="text-[9px] font-extrabold tracking-wider text-[#5F6368] mt-0.5">
+                    {u.label}
+                  </div>
                 </div>
               );
             })}
@@ -95,23 +91,29 @@ export function Round1StandingsCard() {
         </div>
       </motion.div>
 
-      {/* Card 2: Round 2 Online Finale Briefing & WhatsApp Card */}
+      {/* Card 2: Round 2 Online Finale Portal & Briefing Card */}
       <div className="bg-[#FFFFFF] border border-[#DADCE0] rounded-2xl shadow-xl overflow-hidden">
-        <div className="p-6 sm:p-7 space-y-5">
+        <GoogleColorBar />
+        <div className="p-6 sm:p-7 space-y-4">
           {/* Card Header */}
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] text-[#137333] text-[11px] font-extrabold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>SHORTLISTED TOP 20 SQUADS</span>
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-[#F8F9FA] border border-[#DADCE0] text-[#5F6368] text-[11px] font-bold uppercase tracking-wider">
-              100% ONLINE
+            <span className="px-2.5 py-1 rounded-full bg-[#E8F0FE] border border-[#4285F4]/25 text-[#1967D2] text-[11px] font-extrabold uppercase tracking-wider">
+              ROUND 2 &bull; 100% ONLINE
             </span>
           </div>
 
-          <h2 className="font-display text-2xl font-bold text-[#202124] tracking-tight">
-            Round 2 Online Finale
-          </h2>
+          <div className="space-y-1">
+            <h2 className="font-display text-2xl font-bold text-[#202124] tracking-tight">
+              Round 2 Submission Portal
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5F6368] leading-snug">
+              Shortlisted squads for <strong className="text-[#202124]">TechXmas 2026 &middot; by GDGoC KCE</strong> should review the Round 2 rules first before submitting their Gemini Nano Banana image and prompt.
+            </p>
+          </div>
 
           {/* 3-Column Metrics Grid */}
           <div className="grid grid-cols-3 gap-2.5">
@@ -143,16 +145,16 @@ export function Round1StandingsCard() {
             </div>
           </div>
 
-          {/* Primary Button to Separate Round 2 View */}
+          {/* Single Primary Flow Button: Read Rules & Instructions First */}
           <button
             type="button"
             onClick={() => {
               navigate('/round2');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="w-full h-11 px-5 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full h-11 px-5 rounded-xl bg-[#4285F4] hover:bg-[#1A73E8] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer"
           >
-            <span>Open Round 2 Rules &amp; Details</span>
+            <span>Read Rules &amp; Enter Portal</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </button>
         </div>

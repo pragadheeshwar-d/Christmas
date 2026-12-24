@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { apiFetch } from '../services/api';
 import { ExamSection } from '../types';
 import { ShieldAlert, Play, Clock, FileCheck2 } from 'lucide-react';
-import { GoogleColorBar } from '../components/FestiveDecorations';
+import { GdgBracketMark, GoogleColorBar } from '../components/FestiveDecorations';
 
 export function InstructionsPage() {
   const navigate = useNavigate();
@@ -58,12 +58,21 @@ export function InstructionsPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10 space-y-6">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="gdg-card rounded-3xl overflow-hidden"
-      >
+    <div className="bg-[radial-gradient(ellipse_at_top,_#EA4335_0%,_#D93025_55%,_#B31412_100%)] min-h-[75vh] py-10 px-4">
+      <div className="max-w-3xl mx-auto space-y-5">
+        <div className="flex justify-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_rgba(30,30,30,0.2)] text-xs font-semibold">
+            <GdgBracketMark className="w-6 h-3" outlined />
+            <span className="text-[#202124]">
+              TechXmas 2026 <span className="text-[#1A73E8]">&middot; by GDGoC KCE</span>
+            </span>
+          </div>
+        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="gdg-card rounded-3xl overflow-hidden"
+        >
         <GoogleColorBar />
         <div className="p-6 sm:p-8">
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E1E1E] mb-2">
@@ -140,6 +149,7 @@ export function InstructionsPage() {
           </button>
         </div>
       </motion.div>
+      </div>
     </div>
   );
 }

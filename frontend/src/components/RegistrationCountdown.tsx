@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Lock } from 'lucide-react';
 
-// Configurable Round 1 online quiz end time (Dec 20, 2026 IST) — adjust hour/minute here as needed
-export const QUIZ_END_DEADLINE = new Date('2026-12-20T23:59:59+05:30').getTime();
+import { ROUND2_END_MS } from '../utils/round2PortalState';
+
+// Round 2 Online Finale end time (Dec 25, 2026 IST)
+export const QUIZ_END_DEADLINE = ROUND2_END_MS;
 
 export interface CountdownState {
   days: number;
@@ -71,7 +73,7 @@ export function RegistrationCountdown({ countdown }: { countdown: CountdownState
         {countdown.isClosed ? (
           <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono-code font-extrabold uppercase tracking-wider text-[#C5221F]">
             <Lock className="w-4 h-4 shrink-0" />
-            <span>QUIZ ENDED</span>
+            <span>ROUND 2 ENDED</span>
           </span>
         ) : (
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono-code font-extrabold uppercase tracking-wider text-[#1E1E1E]">
@@ -79,12 +81,12 @@ export function RegistrationCountdown({ countdown }: { countdown: CountdownState
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EA4335] opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#EA4335]" />
             </span>
-            <span>Quiz ends in</span>
+            <span>Round 2 ends in</span>
           </div>
         )}
 
         <span className="font-mono-code text-[11px] font-bold text-[#434343]">
-          Round 1 &bull; Live
+          Round 2 &bull; Online Finale
         </span>
       </div>
 

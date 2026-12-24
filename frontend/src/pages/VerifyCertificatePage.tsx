@@ -14,6 +14,7 @@ import {
   Hash,
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
+import { GdgBracketMark, GoogleColorBar } from '../components/FestiveDecorations';
 
 interface VerifiedCertificate {
   participantName: string;
@@ -155,26 +156,33 @@ export function VerifyCertificatePage() {
   };
 
   return (
-    <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      {/* Header */}
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] text-xs font-semibold tracking-wide uppercase mb-4">
-          <ShieldCheck className="w-4 h-4 text-[#34A853]" />
-          <span>GDG on Campus · KCE Certificate Verification</span>
+    <div className="relative z-10">
+      {/* Festive Red Hero Header */}
+      <div className="bg-[radial-gradient(ellipse_at_top,_#EA4335_0%,_#D93025_55%,_#B31412_100%)] text-white pt-10 pb-20 px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-3xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] text-xs font-semibold">
+            <GdgBracketMark className="w-6 h-3" outlined />
+            <span className="text-[#202124]">
+              TechXmas 2026 <span className="text-[#1A73E8]">&middot; by GDGoC KCE</span>
+            </span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            TechXmas <span className="text-[#FFE7A5]">2026</span> Credential Registry
+          </h1>
+          <p className="text-sm sm:text-base text-white/90 max-w-xl mx-auto">
+            Verify the authenticity of any TechXmas 2026 Certificate of Participation by scanning its QR code or entering the Credential ID.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1E1E]">
-          TechXmas <span className="text-[#EA4335]">2026</span> Credential Registry
-        </h1>
-        <p className="mt-2 text-sm sm:text-base text-[#5F6368] max-w-xl mx-auto">
-          Verify the authenticity of any TechXmas 2026 Certificate of Participation by scanning its QR code or entering the Credential ID.
-        </p>
       </div>
 
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 pb-14">
       {/* Search Bar */}
       <form
         onSubmit={handleSubmit}
-        className="bg-white border-[1.5px] border-[#1E1E1E] rounded-2xl p-3 sm:p-4 shadow-[0_4px_0_#1E1E1E] mb-8"
+        className="bg-white border-[1.5px] border-[#1E1E1E] rounded-2xl overflow-hidden shadow-[0_4px_0_#1E1E1E] mb-8"
       >
+        <GoogleColorBar />
+        <div className="p-3 sm:p-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-[#5F6368] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -206,6 +214,7 @@ export function VerifyCertificatePage() {
             </button>
           </div>
         )}
+        </div>
       </form>
 
       {/* Loading */}
@@ -378,6 +387,7 @@ export function VerifyCertificatePage() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

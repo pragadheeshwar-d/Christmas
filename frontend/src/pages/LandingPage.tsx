@@ -27,29 +27,29 @@ const FEATURES = [
     icon: Zap,
     iconColor: '#1A73E8',
     bg: 'bg-[#E8F0FE] border-[#1A73E8]/30',
-    title: 'Team Tech Challenge',
-    desc: 'Fast-paced coding, CS fundamentals, Google tech, and festive creativity engineered for 3-member squads.',
+    title: 'AI Image Generation Challenge',
+    desc: 'Craft creative prompts with Gemini Nano Banana to generate festive visuals and submit your final image and prompt.',
   },
   {
     icon: Trees,
     iconColor: '#137333',
     bg: 'bg-[#E6F4EA] border-[#34A853]/30',
     title: '25 Dec Online Finale',
-    desc: 'Top 20 squads advance to an electrifying 24-hour 100% Online Grand Finale on Friday, Dec 25 (12:00 AM – 11:59 PM IST) using Gemini Nano Banana.',
+    desc: 'Shortlisted Top 20 squads compete in a 24-hour 100% Online Grand Finale on Friday, Dec 25 (12:00 AM – 11:59 PM IST) using Gemini Nano Banana.',
   },
   {
     icon: Gift,
     iconColor: '#B06000',
     bg: 'bg-[#FEF7E0] border-[#FBBC05]/40',
     title: 'Exciting Goodies & Swag',
-    desc: 'Earn exclusive GDGoC KCE goodies, official winner spotlight on this portal, and holiday tech surprises for your squad.',
+    desc: 'Earn exclusive GDGoC KCE goodies, official winner spotlight on this website, and festive surprises for your squad.',
   },
   {
     icon: Award,
     iconColor: '#C5221F',
     bg: 'bg-[#FCE8E6] border-[#EA4335]/30',
     title: 'GDGoC KCE Certificates',
-    desc: 'Every participating and shortlisted team receives official TechXmas 2026 recognition by GDG on Campus KCE.',
+    desc: 'Every shortlisted Round 2 squad receives official TechXmas 2026 recognition by GDG on Campus KCE.',
   },
 ];
 
@@ -116,7 +116,7 @@ export function LandingPage() {
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border-[1.5px] border-[#1E1E1E] shadow-[0_3px_0_#1E1E1E] font-bold text-sm hover:-translate-y-0.5 transition-all cursor-pointer"
                 >
-                  <span>Explore Round 2 Finale</span>
+                  <span>Explore Round 2 Rules</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
                 <a
@@ -187,12 +187,13 @@ export function LandingPage() {
                   <strong className="text-[#1E1E1E]">TechXmas 2026</strong> by{' '}
                   <strong className="text-[#1E1E1E]">GDGoC KCE</strong> —{' '}
                   <em>Help Santa and Save Christmas</em> — is a festive, two-stage team competition
-                  crafted to bring college innovators together through problem solving, creative AI
-                  innovation, and holiday camaraderie.
+                  crafted to bring college innovators together through creative AI prompt engineering,
+                  image generation, and holiday camaraderie.
                 </p>
 
                 <p className="text-[#434343] text-sm sm:text-base leading-relaxed">
-                  Top 20 shortlisted squads—one Captain and two Teammates—compete in the{' '}
+                  Top 20 shortlisted squads—one Captain and two Teammates—submit their Gemini Nano
+                  Banana generated artwork and prompt in the{' '}
                   <strong className="text-[#1E1E1E]">Round 2 Online Grand Finale</strong> on{' '}
                   <strong className="text-[#1E1E1E]">Friday, 25 Dec 2026 (12:00 AM &ndash; 11:59 PM IST)</strong>.
                 </p>
@@ -220,27 +221,27 @@ export function LandingPage() {
       </section>
 
       {/* ============================================================
-          SECTION 3: EVENT HIGHLIGHTS (#features) — Festive Red Band
+          SECTION 3: EVENT HIGHLIGHTS (#features) — Clean White Band
          ============================================================ */}
       <section
         id="features"
-        className="py-16 sm:py-24 bg-gradient-to-b from-[#D93025] to-[#B31412] scroll-mt-20"
+        className="py-14 sm:py-18 bg-[#FFFFFF] border-t border-[#E8EAED] scroll-mt-20"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-[#D93025] font-mono-code text-xs font-extrabold uppercase tracking-wider shadow-xs">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8F0FE] text-[#1967D2] border border-[#4285F4]/25 font-mono-code text-xs font-extrabold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5 text-[#4285F4]" />
               <span>Event Highlights</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#202124]">
               Why Your Squad Should Join
             </h2>
-            <p className="text-white/90 text-sm sm:text-base font-medium">
-              Designed for high energy, fair competition, and unforgettable festive memories.
+            <p className="text-[#5F6368] text-sm sm:text-base font-medium">
+              Designed for creative Gemini Nano Banana prompt craft, fair competition, and festive memories.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {FEATURES.map((feat, idx) => {
               const Icon = feat.icon;
               return (
@@ -251,12 +252,12 @@ export function LandingPage() {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.3, delay: idx * 0.05 }}
                   whileHover={{ y: -3 }}
-                  className="bg-white border-[1.5px] border-[#1E1E1E] shadow-[0_4px_0_rgba(0,0,0,0.2)] rounded-2xl p-6 sm:p-7 flex flex-col gap-4"
+                  className="bg-[#FFFFFF] border border-[#DADCE0] shadow-xs hover:shadow-md rounded-2xl p-6 flex flex-col gap-3.5 transition-shadow"
                 >
                   <div
-                    className={`w-12 h-12 rounded-xl border flex items-center justify-center ${feat.bg}`}
+                    className={`w-11 h-11 rounded-xl border flex items-center justify-center ${feat.bg}`}
                   >
-                    <Icon className="w-6 h-6" style={{ color: feat.iconColor }} />
+                    <Icon className="w-5 h-5" style={{ color: feat.iconColor }} />
                   </div>
                   <h3 className="font-display text-lg font-extrabold text-[#202124]">
                     {feat.title}

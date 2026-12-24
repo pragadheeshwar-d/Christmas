@@ -1,6 +1,6 @@
-import { MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { GoogleColorBar } from './FestiveDecorations';
-import { WHATSAPP_GROUP_URL } from '../utils/round2PortalState';
+import { ROUND2_PORTAL_URL, WHATSAPP_GROUP_URL } from '../utils/round2PortalState';
 
 const RULES = [
   {
@@ -61,17 +61,28 @@ export function Round2RulesCard({ className = 'max-w-4xl mx-auto' }: { className
 
       <div className="px-6 py-4 bg-[#F8F9FA] border-t border-[#E8EAED] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <span className="text-xs sm:text-sm font-bold text-[#202124]">
-          Official Round 2 WhatsApp Group
+          Official Round 2 Submission Portal &amp; WhatsApp Group
         </span>
-        <a
-          href={WHATSAPP_GROUP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="h-10 px-5 rounded-xl bg-[#34A853] hover:bg-[#2B8E44] text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center justify-center gap-2 shrink-0"
-        >
-          <MessageCircle className="w-4 h-4" />
-          <span>Join WhatsApp Group</span>
-        </a>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a
+            href={ROUND2_PORTAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-10 px-5 rounded-xl bg-[#4285F4] hover:bg-[#1A73E8] text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+          >
+            <span>Submit Image &amp; Prompt</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href={WHATSAPP_GROUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-10 px-5 rounded-xl bg-[#34A853] hover:bg-[#2B8E44] text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>Join WhatsApp Group</span>
+          </a>
+        </div>
       </div>
     </div>
   );

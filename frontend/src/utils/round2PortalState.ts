@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 export const WHATSAPP_GROUP_URL =
   'https://chat.whatsapp.com/HosGkQ1dhAgFX4jfp9pbLH?s=sh&p=i&iam=2';
 
+export const ROUND2_PORTAL_URL = 'https://gdg-christmas-prompt.vercel.app/';
+
 export const ROUND2_START_MS = new Date('2026-12-25T00:00:00+05:30').getTime();
 export const ROUND2_END_MS = new Date('2026-12-25T23:59:59+05:30').getTime();
 

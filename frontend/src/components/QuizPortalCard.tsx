@@ -1,14 +1,15 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Lock, Mail } from 'lucide-react';
+import { ArrowRight, Mail, Sparkles } from 'lucide-react';
 import { GoogleColorBar, HollyCornerAccent } from './FestiveDecorations';
 import { CountdownState, RegistrationCountdown } from './RegistrationCountdown';
+import { ROUND2_PORTAL_URL } from '../utils/round2PortalState';
 
-export const QUIZ_PORTAL_URL = 'https://gdg-christmas-quiz-gold.vercel.app/';
+export const QUIZ_PORTAL_URL = ROUND2_PORTAL_URL;
 
 export function QuizPortalCard({ countdown }: { countdown: CountdownState }) {
   return (
     <motion.div
-      id="quiz-portal"
+      id="round2-portal-card"
       initial={{ opacity: 0, x: 45 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -18,35 +19,33 @@ export function QuizPortalCard({ countdown }: { countdown: CountdownState }) {
       <HollyCornerAccent className="absolute top-3 right-3 z-10" />
 
       <div className="p-5 sm:p-6 lg:p-7 space-y-4 sm:space-y-5">
-        {/* Registration Closed Status Pill & Title */}
+        {/* Round 2 Online Finale Status Pill & Title */}
         <div className="pr-10 space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8D8D8] border border-[#1E1E1E] text-[#1E1E1E] font-mono-code text-[11px] font-bold uppercase tracking-wider">
-            <Lock className="w-3.5 h-3.5 text-[#EA4335] shrink-0" />
-            <span>Registration Closed &bull; Sat, Dec 19 &bull; 11:59 PM</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F0FE] border border-[#1E1E1E] text-[#1967D2] font-mono-code text-[11px] font-bold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 text-[#4285F4] shrink-0" />
+            <span>Round 2 Online Finale &bull; Fri, Dec 25</span>
           </div>
 
           <h2 className="font-display text-2xl sm:text-[28px] font-extrabold text-[#1E1E1E] leading-tight">
-            Round 1 Quiz Portal
+            Round 2 Submission Portal
           </h2>
 
           <p className="text-sm text-[#434343] leading-snug">
-            Team registration for <strong className="text-[#1E1E1E]">TechXmas 2026</strong> has
-            closed. Registered 3-member squads can now proceed directly to the Round 1 Online
-            Qualifier portal.
+            Shortlisted Top 20 squads for <strong className="text-[#1E1E1E]">TechXmas 2026 &middot; by GDGoC KCE</strong> can submit their Gemini Nano Banana generated image and exact prompt via the Submission Portal.
           </p>
         </div>
 
-        {/* Prominent "Quiz ends in" Countdown Timer */}
+        {/* Prominent Round 2 Countdown Timer */}
         <RegistrationCountdown countdown={countdown} />
 
-        {/* Large Centered Primary CTA to Live Quiz Portal */}
+        {/* Large Centered Primary CTA to Live Round 2 Portal */}
         <a
-          href={QUIZ_PORTAL_URL}
+          href={ROUND2_PORTAL_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="gdg-btn-primary w-full py-3.5 px-6 rounded-full font-extrabold text-base sm:text-lg inline-flex items-center justify-center gap-2.5 cursor-pointer"
         >
-          <span>Enter the Quiz Portal</span>
+          <span>Submit Image &amp; Prompt</span>
           <ArrowRight className="w-5 h-5 shrink-0" />
         </a>
 
