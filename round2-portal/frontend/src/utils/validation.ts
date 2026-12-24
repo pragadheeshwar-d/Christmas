@@ -1,4 +1,5 @@
 import type { SubmissionFormData, ValidationErrors } from '../types/submission';
+import { isAllowedRollNo, normalizeRollNo } from './allowlist';
 
 export const ALLOWED_MIME_TYPES = [
   'image/jpeg',
@@ -64,6 +65,13 @@ export function validateSubmissionForm(data: SubmissionFormData): ValidationErro
     errors.participantName = 'Participant name is required.';
   } else if (name.length < 2) {
     errors.participantName = 'Participant name must be at least 2 characters.';
+  }
+
+  const rollNo = normalizeRollNo(data.rollNo);
+  if (!rollNo) {
+    errors.rollNo = 'Roll number is required.';
+  } else if (!isAllowedRollNo(rollNo)) {
+    errors.rollNo = 'Roll number is not in the Round 2 shortlisted participants list.';
   }
 
   const teamName = normalizeWhitespace(data.teamName);

@@ -8,6 +8,7 @@ import type {
   SubmissionSuccessData,
   ValidationErrors,
 } from './types/submission';
+import { normalizeRollNo } from './utils/allowlist';
 import { fileToBase64, submitToAppsScript } from './utils/api';
 import {
   generateIdempotencyKey,
@@ -19,6 +20,7 @@ import {
 
 const INITIAL_FORM: SubmissionFormData = {
   participantName: '',
+  rollNo: '',
   teamName: '',
   teamId: '',
   prompt: '',
@@ -77,6 +79,7 @@ export function App() {
       const response = await submitToAppsScript({
         idempotencyKey: idempotencyKeyRef.current,
         participantName: normalizeWhitespace(form.participantName),
+        rollNo: normalizeRollNo(form.rollNo),
         teamName: normalizeWhitespace(form.teamName),
         teamId: normalizeTeamId(form.teamId),
         prompt: form.prompt, // Preserve exact formatting, newlines, and Unicode
@@ -141,46 +144,92 @@ export function App() {
           <SuccessScreen data={successData} onSubmitAnother={handleSubmitAnother} />
         ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
-            {/* Participant Name */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-2">
-              <label
-                htmlFor="participantName"
-                className="block text-sm font-semibold text-slate-900"
-              >
-                Participant Name <span className="text-[#C62828]">*</span>
-              </label>
-              <input
-                id="participantName"
-                name="participantName"
-                type="text"
-                required
-                autoComplete="name"
-                disabled={isSubmitting}
-                value={form.participantName}
-                onChange={(e) => handleFieldChange('participantName', e.target.value)}
-                onBlur={() =>
-                  setForm((prev) => ({
-                    ...prev,
-                    participantName: normalizeWhitespace(prev.participantName),
-                  }))
-                }
-                placeholder="Enter your full name"
-                aria-invalid={Boolean(errors.participantName)}
-                aria-describedby={errors.participantName ? 'participantName-error' : undefined}
-                className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#4285F4]/30 focus:border-[#4285F4] disabled:bg-slate-50 ${
-                  errors.participantName ? 'border-[#C62828]' : 'border-slate-300'
-                }`}
-              />
-              {errors.participantName && (
-                <p
-                  id="participantName-error"
-                  role="alert"
-                  className="flex items-center gap-1.5 text-xs font-medium text-[#C62828]"
+            {/* Participant Name & Roll Number */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="space-y-2">
+                <label
+                  htmlFor="participantName"
+                  className="block text-sm font-semibold text-slate-900"
                 >
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  {errors.participantName}
-                </p>
-              )}
+                  Participant Name <span className="text-[#C62828]">*</span>
+                </label>
+                <input
+                  id="participantName"
+                  name="participantName"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  disabled={isSubmitting}
+                  value={form.participantName}
+                  onChange={(e) => handleFieldChange('participantName', e.target.value)}
+                  onBlur={() =>
+                    setForm((prev) => ({
+                      ...prev,
+                      participantName: normalizeWhitespace(prev.participantName),
+                    }))
+                  }
+                  placeholder="Enter your full name"
+                  aria-invalid={Boolean(errors.participantName)}
+                  aria-describedby={errors.participantName ? 'participantName-error' : undefined}
+                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#4285F4]/30 focus:border-[#4285F4] disabled:bg-slate-50 ${
+                    errors.participantName ? 'border-[#C62828]' : 'border-slate-300'
+                  }`}
+                />
+                {errors.participantName && (
+                  <p
+                    id="participantName-error"
+                    role="alert"
+                    className="flex items-center gap-1.5 text-xs font-medium text-[#C62828]"
+                  >
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    {errors.participantName}
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="rollNo"
+                  className="block text-sm font-semibold text-slate-900"
+                >
+                  Roll Number <span className="text-[#C62828]">*</span>
+                </label>
+                <input
+                  id="rollNo"
+                  name="rollNo"
+                  type="text"
+                  required
+                  disabled={isSubmitting}
+                  value={form.rollNo}
+                  onChange={(e) => handleFieldChange('rollNo', e.target.value)}
+                  onBlur={() =>
+                    setForm((prev) => ({
+                      ...prev,
+                      rollNo: normalizeRollNo(prev.rollNo),
+                    }))
+                  }
+                  placeholder="e.g. 717825P209"
+                  aria-invalid={Boolean(errors.rollNo)}
+                  aria-describedby={errors.rollNo ? 'rollNo-error' : 'rollNo-hint'}
+                  className={`w-full rounded-xl border px-3.5 py-2.5 text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#4285F4]/30 focus:border-[#4285F4] disabled:bg-slate-50 ${
+                    errors.rollNo ? 'border-[#C62828]' : 'border-slate-300'
+                  }`}
+                />
+                {errors.rollNo ? (
+                  <p
+                    id="rollNo-error"
+                    role="alert"
+                    className="flex items-center gap-1.5 text-xs font-medium text-[#C62828]"
+                  >
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    {errors.rollNo}
+                  </p>
+                ) : (
+                  <p id="rollNo-hint" className="text-xs text-slate-500">
+                    Verified against the Round 2 shortlisted participants list.
+                  </p>
+                )}
+              </div>
             </div>
 
             {/* Team Name & Team ID */}

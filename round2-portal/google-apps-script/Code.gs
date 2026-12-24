@@ -12,6 +12,24 @@ const ROUND_NUMBER = 2;
 const DEFAULT_MAX_FILE_SIZE_MB = 5;
 const METADATA_FILENAME = 'submissions.json';
 
+var ALLOWED_ROLL_NUMBERS = {
+  '717825P209': true, '717825P223': true, '717825P244': true, '717825F357': true,
+  '717825F143': true, '717825F150': true, '717825F148': true, '717825F159': true,
+  '717825F117': true, '717825F336': true, '717825F110': true, '717825F132': true,
+  '717825F210': true, '717825F228': true, '717825F212': true, '717825F204': true,
+  '717825I361': true, '717825L262': true, '717825I204': true, '717825I207': true,
+  '717825I238': true, '717825F157': true, '717825F135': true, '717825F130': true,
+  '717825P243': true, '717825P260': true, '717825P235': true, '717825F147': true,
+  '717825F131': true, '717825F207': true, '717825F243': true, '717825F359': true,
+  '717825I348': true, '717825P202': true, '717825P206': true, '717825P103': true,
+  '717825F349': true, '717825F225': true, '717825F253': true, '717825P162': true,
+  '717825P259': true, '717825P148': true, '717825P134': true, '717825P136': true,
+  '717825P131': true, '717825P213': true, '717825P238': true, '717825P231': true,
+  '717825F328': true, '717825F304': true, '717825F334': true, '717825Y109': true,
+  '717825Y105': true, '717825Y155': true, '717825P261': true, '717825P219': true,
+  '717825L356': true, '717825P132': true, '717825P163': true, '717825P204': true,
+};
+
 /**
  * Handles CORS-simple POST requests (Content-Type: text/plain;charset=utf-8).
  */
@@ -66,6 +84,7 @@ function doPost(e) {
 
     var teamId = normalizeTeamId_(payload.teamId);
     var participantName = normalizeWhitespace_(payload.participantName);
+    var rollNo = normalizeRollNo_(payload.rollNo);
     var teamName = normalizeWhitespace_(payload.teamName);
     var idempotencyKey = String(payload.idempotencyKey || '').trim();
 
@@ -135,6 +154,7 @@ function doPost(e) {
         submissionId: submissionId,
         idempotencyKey: idempotencyKey || null,
         participantName: participantName,
+        rollNo: rollNo,
         teamName: teamName,
         teamId: teamId,
         prompt: String(payload.prompt),
@@ -187,6 +207,10 @@ function doPost(e) {
 function validatePayload_(payload) {
   if (!payload || typeof payload !== 'object') return 'Invalid payload.';
   if (!normalizeWhitespace_(payload.participantName)) return 'Participant name is required.';
+  var rollNo = normalizeRollNo_(payload.rollNo);
+  if (!rollNo || !ALLOWED_ROLL_NUMBERS[rollNo]) {
+    return 'Roll number is not in the Round 2 shortlisted participants list.';
+  }
   if (!normalizeWhitespace_(payload.teamName)) return 'Team name is required.';
   var teamId = normalizeTeamId_(payload.teamId);
   if (!teamId || !/^[A-Z0-9_-]{3,32}$/.test(teamId)) {
@@ -207,6 +231,14 @@ function normalizeWhitespace_(val) {
 
 function normalizeTeamId_(val) {
   return String(val || '').trim().replace(/\s+/g, '').toUpperCase();
+}
+
+function normalizeRollNo_(val) {
+  return String(val || '')
+    .trim()
+    .replace(/@kce\.ac\.in$/i, '')
+    .replace(/\s+/g, '')
+    .toUpperCase();
 }
 
 function sanitizeFilenamePart_(val) {

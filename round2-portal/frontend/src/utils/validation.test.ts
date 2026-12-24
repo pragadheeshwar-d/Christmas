@@ -44,19 +44,22 @@ describe('validation utilities', () => {
   it('validates all required fields and preserves prompt formatting', () => {
     const emptyErrors = validateSubmissionForm({
       participantName: '   ',
+      rollNo: 'INVALID123',
       teamName: '',
       teamId: '!',
       prompt: '   ',
       imageFile: null,
     });
     expect(emptyErrors.participantName).toBeDefined();
+    expect(emptyErrors.rollNo).toContain('shortlisted');
     expect(emptyErrors.teamName).toBeDefined();
     expect(emptyErrors.teamId).toBeDefined();
     expect(emptyErrors.prompt).toBeDefined();
     expect(emptyErrors.imageFile).toBeDefined();
 
     const validErrors = validateSubmissionForm({
-      participantName: 'Aarav Kumar',
+      participantName: 'Deepana R',
+      rollNo: '717825p209',
       teamName: 'Snowflakes',
       teamId: 'CTQ-123456',
       prompt: 'Line 1: Cyberpunk Santa 🎄\nLine 2: 8k volumetric lighting',

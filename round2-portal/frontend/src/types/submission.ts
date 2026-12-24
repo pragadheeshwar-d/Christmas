@@ -1,5 +1,6 @@
 export interface SubmissionFormData {
   participantName: string;
+  rollNo: string;
   teamName: string;
   teamId: string;
   prompt: string;
@@ -8,6 +9,7 @@ export interface SubmissionFormData {
 
 export interface ValidationErrors {
   participantName?: string;
+  rollNo?: string;
   teamName?: string;
   teamId?: string;
   prompt?: string;
@@ -17,6 +19,7 @@ export interface ValidationErrors {
 export interface SubmissionPayload {
   idempotencyKey: string;
   participantName: string;
+  rollNo: string;
   teamName: string;
   teamId: string;
   prompt: string;
