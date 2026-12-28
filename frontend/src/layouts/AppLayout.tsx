@@ -6,15 +6,17 @@ import { FullScreenConfetti, triggerReplayConfetti } from '../components/FullScr
 import {
   GeminiSparkleIcon,
   GoogleCloseIcon,
+  GoogleHeartIcon,
   GoogleMailIcon,
+  GooglePaletteSparkleIcon,
   GoogleRankedListIcon,
-  GoogleTrophyIcon,
   GoogleVerifiedCheckIcon,
 } from '../components/GdgMaterialIcons';
 
 const NAV_LINKS = [
-  { label: 'Top 3 Champions', href: '#podium', Icon: GoogleTrophyIcon },
+  { label: 'Nano Banana Gallery', href: '#podium', Icon: GooglePaletteSparkleIcon },
   { label: 'All Teams List', href: '#teams-list', Icon: GoogleRankedListIcon },
+  { label: 'Vote of Thanks', href: '#vote-of-thanks', Icon: GoogleHeartIcon },
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {

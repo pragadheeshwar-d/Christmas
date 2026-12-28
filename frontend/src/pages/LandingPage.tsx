@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { DriveArtworkImage } from '../components/DriveArtworkImage';
 import { ArtworkLightboxModal } from '../components/ArtworkLightboxModal';
+import { VoteOfThanksSection } from '../components/VoteOfThanksSection';
 import { FINAL_RESULTS, FinalTeamResult } from '../data/finalResults';
 import {
   GdgBronzeMedalBadge,
@@ -10,9 +11,9 @@ import {
   GeminiSparkleIcon,
   GoogleCheckIcon,
   GoogleCloseIcon,
+  GooglePaletteSparkleIcon,
   GooglePersonIcon,
   GoogleSearchIcon,
-  GoogleTrophyIcon,
   GoogleVerifiedReviewIcon,
   GoogleZoomInIcon,
 } from '../components/GdgMaterialIcons';
@@ -140,18 +141,19 @@ export function LandingPage() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-center max-w-2xl mx-auto space-y-3"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF7E0] border border-[#FBBC05]/50 text-[#B06000] text-[11px] font-semibold uppercase tracking-wider">
-              <GoogleTrophyIcon className="w-3.5 h-3.5 shrink-0" />
-              <span>TechXmas 2026 &bull; Official Winners</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#DADCE0] shadow-xs text-[#202124] text-[11px] font-semibold uppercase tracking-wider">
+              <GooglePaletteSparkleIcon className="w-4 h-4 shrink-0" />
+              <span>TECHXMAS 2026 &bull; GEMINI NANO BANANA SHOWCASE</span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-[#202124]">
-              Top 3 Champions
+              <span className="text-[#1A73E8]">Nano Banana</span> Art Gallery
             </h1>
 
             <p className="text-sm sm:text-base text-[#5F6368] leading-relaxed">
-              Celebrating the highest-scoring squads in Gemini Nano Banana creativity, prompt
-              engineering, visual storytelling, and full team participation.
+              Showcasing the highest-scoring festive AI artworks crafted with Gemini Nano
+              Banana&mdash;celebrating creativity, prompt engineering, visual storytelling, and full
+              squad collaboration.
             </p>
           </motion.div>
 
@@ -530,6 +532,9 @@ export function LandingPage() {
           )}
         </div>
       </section>
+
+      {/* Animated Vote of Thanks & Future Events Section */}
+      <VoteOfThanksSection />
 
       {/* In-App Fullscreen Lightbox Modal with Prev/Next Navigation */}
       <ArtworkLightboxModal
