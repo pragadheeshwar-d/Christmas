@@ -1,8 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { DriveArtworkImage } from '../components/DriveArtworkImage';
 import { ArtworkLightboxModal } from '../components/ArtworkLightboxModal';
 import { VoteOfThanksSection } from '../components/VoteOfThanksSection';
+import {
+  RESULTS_REVEAL_AT_MS,
+  ResultsRevealCountdown,
+} from '../components/ResultsRevealCountdown';
+import { triggerReplayConfetti } from '../components/FullScreenConfetti';
 import { FINAL_RESULTS, FinalTeamResult } from '../data/finalResults';
 import {
   GdgBronzeMedalBadge,
@@ -66,9 +71,24 @@ const PODIUM_STYLE: Record<
 };
 
 export function LandingPage() {
+  const [isRevealed, setIsRevealed] = useState<boolean>(
+    () => Date.now() >= RESULTS_REVEAL_AT_MS
+  );
   const [selectedTeam, setSelectedTeam] = useState<FinalTeamResult | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [listFilter, setListFilter] = useState<ListFilter>('rest');
+
+  const handleReveal = useCallback(() => {
+    setIsRevealed((prev) => {
+      if (!prev) {
+        window.setTimeout(() => {
+          triggerReplayConfetti();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 120);
+      }
+      return true;
+    });
+  }, []);
 
   // Stepped layout order on desktop: #2 (left) | #1 (center, taller) | #3 (right)
   const podiumTeams = [FINAL_RESULTS[1], FINAL_RESULTS[0], FINAL_RESULTS[2]];
@@ -115,6 +135,10 @@ export function LandingPage() {
     if (rank === 2) return <GdgSilverMedalBadge className="w-4 h-4 shrink-0" />;
     return <GdgBronzeMedalBadge className="w-4 h-4 shrink-0" />;
   };
+
+  if (!isRevealed) {
+    return <ResultsRevealCountdown onReveal={handleReveal} />;
+  }
 
   return (
     <div className="relative bg-[#FFFFFF] overflow-x-clip">

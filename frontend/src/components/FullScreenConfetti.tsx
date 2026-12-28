@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
+import { RESULTS_REVEAL_AT_MS } from './ResultsRevealCountdown';
 
 const GOOGLE_COLORS = ['#4285F4', '#EA4335', '#FBBC05', '#34A853'];
 export const REPLAY_CONFETTI_EVENT = 'techxmas:replay-confetti';
@@ -73,6 +74,7 @@ export function FullScreenConfetti() {
 
     if (!firedOnLoadRef.current) {
       firedOnLoadRef.current = true;
+      if (Date.now() < RESULTS_REVEAL_AT_MS) return;
       const timer = window.setTimeout(fireCelebration, 150);
       return () => {
         window.clearTimeout(timer);
