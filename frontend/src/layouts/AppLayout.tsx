@@ -1,14 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowDown, Award, Home, Mail, Menu, MessageCircle, Trophy, Users, X } from 'lucide-react';
+import { Award, Clock, Home, Mail, Menu, MessageCircle, X } from 'lucide-react';
 import { GdgocLogo, GoogleColorBar } from '../components/FestiveDecorations';
 import { SnowfallCanvas } from '../components/SnowfallCanvas';
 import { WHATSAPP_GROUP_URL } from '../utils/round2PortalState';
 
 const NAV_LINKS = [
   { label: 'Overview', href: '#top', icon: Home, route: false },
-  { label: 'Top 3 Champions', href: '#podium', icon: Trophy, route: false },
-  { label: 'All 19 Teams', href: '#rankings', icon: Users, route: false },
+  { label: 'Results', href: '#results-status', icon: Clock, route: false },
   { label: 'Certificates', href: '/verify', icon: Award, route: true },
 ];
 
@@ -87,7 +86,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <GdgocLogo variant="light" />
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1.5 text-sm">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1.5 text-sm">
             {NAV_LINKS.map((item) => {
               const Icon = item.icon;
               return (
@@ -108,23 +107,23 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
             <button
               type="button"
-              onClick={() => scrollToSection('#podium')}
-              className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+              onClick={() => scrollToSection('#results-status')}
+              className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FEF7E0] hover:bg-[#FEEFC3] border border-[#FBBC05]/70 text-[#B06000] font-bold text-sm transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>View Winners</span>
-              <ArrowDown className="w-3.5 h-3.5 shrink-0" />
+              <Clock className="w-3.5 h-3.5 shrink-0" />
+              <span>Results Soon</span>
             </button>
           </nav>
 
-          {/* Mobile/Tablet View Winners + Menu */}
-          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+          {/* Mobile Status Pill + Menu */}
+          <div className="flex md:hidden items-center gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={() => scrollToSection('#podium')}
-              className="inline-flex items-center gap-1 px-3.5 min-h-[38px] rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-xs cursor-pointer whitespace-nowrap"
+              onClick={() => scrollToSection('#results-status')}
+              className="inline-flex items-center gap-1 px-3 min-h-[38px] rounded-full bg-[#FEF7E0] border border-[#FBBC05]/70 text-[#B06000] font-bold text-xs cursor-pointer whitespace-nowrap"
             >
-              <span>View Winners</span>
-              <ArrowDown className="w-3 h-3 shrink-0" />
+              <Clock className="w-3 h-3 shrink-0" />
+              <span>Results Soon</span>
             </button>
 
             <button
@@ -164,21 +163,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav className="p-4 space-y-2">
-          <button
-            type="button"
-            onClick={() => {
-              closeMobileMenu();
-              scrollToSection('#podium');
-            }}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#1A73E8] text-white cursor-pointer"
-          >
-            <span className="inline-flex items-center gap-2">
-              <Trophy className="w-4 h-4" />
-              <span>View Winners</span>
-            </span>
-            <ArrowDown className="w-4 h-4" />
-          </button>
-
           {NAV_LINKS.map((item) => {
             const Icon = item.icon;
             return (
@@ -211,7 +195,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               Google Developer Groups on Campus &bull; Karpagam College of Engineering
             </p>
             <p className="text-xs text-[#5F6368]">
-              TechXmas 2026 &bull; Event Concluded &bull; Official Results Published
+              TechXmas 2026 &bull; Event Concluded &bull; Results Will Be Available Soon
             </p>
           </div>
 
