@@ -140,11 +140,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Join Future Events Group"
-              className="inline-flex items-center gap-1.5 bg-[#34A853] hover:bg-[#2D9147] text-white font-semibold text-xs rounded-full px-3 sm:px-3.5 h-9 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34A853]"
+              className="inline-flex items-center gap-1 sm:gap-1.5 bg-[#34A853] hover:bg-[#2D9147] text-white font-semibold text-xs rounded-full px-2.5 sm:px-3.5 h-9 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34A853]"
             >
               <GoogleGroupsIcon className="w-3.5 h-3.5 shrink-0" color="#FFFFFF" />
               <span className="hidden sm:inline">Join Future Events Group</span>
-              <span className="sm:hidden">Join Group</span>
+              <span className="hidden min-[380px]:inline sm:hidden">Join Group</span>
+              <span className="min-[380px]:hidden">Join</span>
               <GoogleArrowForwardIcon className="w-3 h-3 shrink-0" />
             </a>
 

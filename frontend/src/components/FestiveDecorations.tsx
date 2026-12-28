@@ -93,14 +93,30 @@ export function GdgocLogo({
   const isDark = variant === 'dark';
 
   return (
-    <div className="inline-flex items-center gap-3 select-none">
-      <GdgBracketMark className="w-9 h-4.5 sm:w-10 sm:h-5" outlined={!isDark} />
-      <div className="leading-tight">
-        <div className={`font-display font-medium text-sm sm:text-[15px] tracking-tight ${isDark ? 'text-white' : 'text-[#1E1E1E]'}`}>
+    <div className="inline-flex items-center gap-2 sm:gap-3 select-none min-w-0">
+      <GdgBracketMark className="w-7 h-3.5 sm:w-10 sm:h-5 shrink-0" outlined={!isDark} />
+      <div className="leading-tight min-w-0">
+        <div
+          className={`hidden min-[460px]:block font-display font-medium text-sm sm:text-[15px] tracking-tight whitespace-nowrap ${
+            isDark ? 'text-white' : 'text-[#1E1E1E]'
+          }`}
+        >
           Google Developer Group
         </div>
+        <div
+          className={`min-[460px]:hidden font-display font-semibold text-sm tracking-tight whitespace-nowrap ${
+            isDark ? 'text-white' : 'text-[#1E1E1E]'
+          }`}
+        >
+          GDGoC{' '}
+          <span className={isDark ? 'text-[#57CAFF]' : 'text-[#4285F4]'}>&middot; KCE</span>
+        </div>
         {!compact && (
-          <div className={`text-[11px] font-semibold tracking-tight ${isDark ? 'text-[#57CAFF]' : 'text-[#4285F4]'}`}>
+          <div
+            className={`hidden min-[460px]:block text-[11px] font-semibold tracking-tight whitespace-nowrap ${
+              isDark ? 'text-[#57CAFF]' : 'text-[#4285F4]'
+            }`}
+          >
             on Campus &middot; KCE
           </div>
         )}

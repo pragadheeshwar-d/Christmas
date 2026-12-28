@@ -132,25 +132,25 @@ export function LandingPage() {
           SHAPE STYLE A: TOP 3 CHAMPIONS PODIUM (#podium)
           Vertical Arch / Crowned Trophy Cards (rounded-3xl)
          ============================================================ */}
-      <section id="podium" className="relative z-10 pt-10 sm:pt-14 pb-16 sm:pb-20 scroll-mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section id="podium" className="relative z-10 pt-7 sm:pt-14 pb-12 sm:pb-20 scroll-mt-16">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           {/* Compact Official Header */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="text-center max-w-2xl mx-auto space-y-3"
+            className="text-center max-w-2xl mx-auto space-y-2.5 sm:space-y-3"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#DADCE0] shadow-xs text-[#202124] text-[11px] font-semibold uppercase tracking-wider">
-              <GooglePaletteSparkleIcon className="w-4 h-4 shrink-0" />
+            <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 sm:py-1 rounded-full bg-white border border-[#DADCE0] shadow-xs text-[#202124] text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider max-w-full text-center leading-snug">
+              <GooglePaletteSparkleIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>TECHXMAS 2026 &bull; GEMINI NANO BANANA SHOWCASE</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-[#202124]">
+            <h1 className="font-display text-[28px] sm:text-5xl font-black tracking-tight text-[#202124] leading-[1.1]">
               <span className="text-[#1A73E8]">Nano Banana</span> Art Gallery
             </h1>
 
-            <p className="text-sm sm:text-base text-[#5F6368] leading-relaxed">
+            <p className="text-[13px] sm:text-base text-[#5F6368] leading-relaxed px-1 sm:px-0">
               Showcasing the highest-scoring festive AI artworks crafted with Gemini Nano
               Banana&mdash;celebrating creativity, prompt engineering, visual storytelling, and full
               squad collaboration.
@@ -158,7 +158,7 @@ export function LandingPage() {
           </motion.div>
 
           {/* 3-Column Stepped Vertical Trophy Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 lg:gap-8 items-start">
             {podiumTeams.map((team, idx) => {
               const style = PODIUM_STYLE[team.rank];
               return (
@@ -186,11 +186,11 @@ export function LandingPage() {
                   )}
 
                   <article
-                    className={`relative bg-white rounded-3xl border overflow-hidden flex flex-col transition-shadow ${style.cardBorder}`}
+                    className={`relative bg-white rounded-2xl sm:rounded-3xl border overflow-hidden flex flex-col transition-shadow ${style.cardBorder}`}
                   >
                     <div className={`h-2 w-full ${style.bar}`} />
 
-                    <div className="p-5 sm:p-6 space-y-4">
+                    <div className="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
                       {/* Rank & ID */}
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span
@@ -301,7 +301,7 @@ export function LandingPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedTeam(team)}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] hover:border-[#4285F4] shadow-xs hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                          className="w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] hover:border-[#4285F4] shadow-xs hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
                         >
                           <GoogleZoomInIcon className="w-4 h-4 text-[#1A73E8] shrink-0" />
                           <span>Preview Artwork</span>
@@ -322,14 +322,14 @@ export function LandingPage() {
          ============================================================ */}
       <section
         id="teams-list"
-        className="relative z-10 py-14 sm:py-20 bg-[#F8F9FA] border-t border-[#E8EAED] scroll-mt-16"
+        className="relative z-10 py-12 sm:py-20 bg-[#F8F9FA] border-t border-[#E8EAED] scroll-mt-16"
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+        <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-7">
           {/* Header + Search + Tabs */}
-          <div className="space-y-5">
+          <div className="space-y-4 sm:space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#E8F0FE] border border-[#4285F4]/35 text-[#1A73E8] text-[11px] font-semibold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#E8F0FE] border border-[#4285F4]/35 text-[#1A73E8] text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">
                   <GeminiSparkleIcon className="w-3.5 h-3.5 shrink-0" color="#4285F4" />
                   <span>Ranked Standings &amp; Judging Reviews</span>
                 </span>
@@ -346,7 +346,7 @@ export function LandingPage() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search team, ID, or member..."
                   aria-label="Search team, ID, or member"
-                  className="w-full h-10 pl-10 pr-9 rounded-full bg-white border border-[#DADCE0] text-sm text-[#202124] placeholder:text-[#5F6368] transition-colors focus:outline-none focus:ring-2 focus:ring-[#4285F4]/35 focus:border-[#1A73E8]"
+                  className="w-full h-11 sm:h-10 pl-10 pr-9 rounded-full bg-white border border-[#DADCE0] text-base sm:text-sm text-[#202124] placeholder:text-[#5F6368] transition-colors focus:outline-none focus:ring-2 focus:ring-[#4285F4]/35 focus:border-[#1A73E8]"
                 />
                 {searchQuery && (
                   <button
@@ -379,7 +379,7 @@ export function LandingPage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setListFilter(tab.key as ListFilter)}
-                      className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] ${
+                      className={`inline-flex items-center gap-1.5 px-4 min-h-[40px] sm:min-h-0 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] ${
                         active
                           ? 'bg-[#E8F0FE] text-[#1A73E8] border-[#1A73E8]/30'
                           : 'bg-white text-[#5F6368] hover:bg-[#F1F3F4] border-[#DADCE0]'
@@ -482,7 +482,7 @@ export function LandingPage() {
                             ) : (
                               <GooglePersonIcon className="w-3 h-3 shrink-0" />
                             )}
-                            <span className="truncate max-w-[140px]">{member.name}</span>
+                            <span className="truncate max-w-[180px] sm:max-w-[140px]">{member.name}</span>
                             <span className="text-[#5F6368]">&bull;</span>
                             <span className="font-mono font-bold tabular-nums">
                               {member.score}/100
@@ -509,7 +509,7 @@ export function LandingPage() {
                     <button
                       type="button"
                       onClick={() => setSelectedTeam(team)}
-                      className="group relative w-full sm:w-44 lg:w-36 h-24 rounded-lg overflow-hidden border border-[#DADCE0] hover:border-[#4285F4] bg-[#111315] shrink-0 cursor-pointer transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                      className="group relative w-full aspect-[16/10] sm:w-44 sm:h-24 sm:aspect-auto lg:w-36 lg:h-24 rounded-xl sm:rounded-lg overflow-hidden border border-[#DADCE0] hover:border-[#4285F4] bg-[#111315] shrink-0 cursor-pointer transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
                       aria-label={`Preview ${team.teamName} artwork by ${team.bestMember}`}
                     >
                       <DriveArtworkImage
@@ -518,10 +518,17 @@ export function LandingPage() {
                         alt={`${team.teamName} best artwork by ${team.bestMember}`}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <span className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                      <span className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors hidden lg:flex items-center justify-center">
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#202124] border border-[#DADCE0] shadow-sm text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                           <GoogleZoomInIcon className="w-3.5 h-3.5 text-[#1A73E8]" />
                           <span>Preview</span>
+                        </span>
+                      </span>
+                      <span className="lg:hidden absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-3 py-2 flex items-center justify-between gap-2 text-white text-xs font-semibold">
+                        <span className="truncate">Best: {team.bestMember} ({team.bestScore}/100)</span>
+                        <span className="inline-flex items-center gap-1 shrink-0 text-[#FFE7A5]">
+                          <GoogleZoomInIcon className="w-3.5 h-3.5" />
+                          <span>Tap</span>
                         </span>
                       </span>
                     </button>

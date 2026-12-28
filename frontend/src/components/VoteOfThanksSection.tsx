@@ -35,15 +35,15 @@ export function VoteOfThanksSection() {
   return (
     <section
       id="vote-of-thanks"
-      className="relative z-10 py-16 sm:py-20 bg-[#FFFFFF] border-t border-[#E8EAED] scroll-mt-16"
+      className="relative z-10 py-12 sm:py-20 bg-[#FFFFFF] border-t border-[#E8EAED] scroll-mt-16"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 28, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="rounded-3xl bg-white border border-[#DADCE0] shadow-lg p-7 md:p-10 relative overflow-hidden"
+          className="rounded-2xl sm:rounded-3xl bg-white border border-[#DADCE0] shadow-lg p-5 sm:p-7 md:p-10 relative overflow-hidden"
         >
           {/* Animated 4-Color Google Gradient Shimmer Bar */}
           <motion.div
@@ -58,12 +58,12 @@ export function VoteOfThanksSection() {
             }}
           />
 
-          {/* Subtle Floating 4-Color GDG Sparkles in Corners */}
+          {/* Subtle Floating 4-Color GDG Sparkles in Corners (Hidden on narrow mobile to avoid overlap) */}
           <motion.div
             aria-hidden="true"
             animate={{ y: [0, -6, 0], rotate: [0, 10, 0] }}
             transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute top-7 right-7 opacity-35"
+            className="hidden sm:block pointer-events-none absolute top-7 right-7 opacity-35"
           >
             <GeminiSparkleIcon className="w-7 h-7" color="#4285F4" />
           </motion.div>
@@ -71,7 +71,7 @@ export function VoteOfThanksSection() {
             aria-hidden="true"
             animate={{ y: [0, 5, 0], rotate: [0, -12, 0] }}
             transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute top-16 left-6 opacity-30"
+            className="hidden sm:block pointer-events-none absolute top-16 left-6 opacity-30"
           >
             <GeminiSparkleIcon className="w-5 h-5" color="#FBBC05" />
           </motion.div>
@@ -79,7 +79,7 @@ export function VoteOfThanksSection() {
             aria-hidden="true"
             animate={{ y: [0, -4, 0] }}
             transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute bottom-24 right-6 opacity-25"
+            className="hidden sm:block pointer-events-none absolute bottom-24 right-6 opacity-25"
           >
             <GeminiSparkleIcon className="w-5 h-5" color="#34A853" />
           </motion.div>
@@ -154,12 +154,12 @@ export function VoteOfThanksSection() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 w-full lg:w-auto shrink-0">
                 <a
                   href={WHATSAPP_GROUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#1A73E8] hover:bg-[#1557B0] text-white rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-sm hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center gap-2 bg-[#1A73E8] hover:bg-[#1557B0] text-white rounded-full px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold shadow-sm hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] focus-visible:ring-offset-2 text-center"
                 >
                   <GoogleGroupsIcon className="w-4 h-4 shrink-0" color="#FFFFFF" />
                   <span>Join Future Events Community</span>
@@ -169,7 +169,7 @@ export function VoteOfThanksSection() {
                 <button
                   type="button"
                   onClick={triggerReplayConfetti}
-                  className="inline-flex items-center gap-1.5 bg-white hover:bg-[#F1F3F4] text-[#202124] border border-[#DADCE0] hover:border-[#4285F4] rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                  className="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-[#F1F3F4] text-[#202124] border border-[#DADCE0] hover:border-[#4285F4] rounded-full px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
                 >
                   <GeminiSparkleIcon className="w-4 h-4 shrink-0" color="#FBBC05" />
                   <span>Celebrate Finale</span>
