@@ -1,9 +1,21 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Crown, Maximize2, Quote, Search, Sparkles, Star, Trophy, X } from 'lucide-react';
 import { DriveArtworkImage } from '../components/DriveArtworkImage';
 import { ArtworkLightboxModal } from '../components/ArtworkLightboxModal';
 import { FINAL_RESULTS, FinalTeamResult } from '../data/finalResults';
+import {
+  GdgBronzeMedalBadge,
+  GdgChampionCrownBadge,
+  GdgSilverMedalBadge,
+  GeminiSparkleIcon,
+  GoogleCheckIcon,
+  GoogleCloseIcon,
+  GooglePersonIcon,
+  GoogleSearchIcon,
+  GoogleTrophyIcon,
+  GoogleVerifiedReviewIcon,
+  GoogleZoomInIcon,
+} from '../components/GdgMaterialIcons';
 
 type ListFilter = 'rest' | 'all';
 
@@ -75,12 +87,32 @@ export function LandingPage() {
     });
   }, [searchQuery, listFilter]);
 
+  const handlePrevTeam = () => {
+    if (!selectedTeam) return;
+    const idx = FINAL_RESULTS.findIndex((t) => t.teamId === selectedTeam.teamId);
+    const prevIdx = (idx - 1 + FINAL_RESULTS.length) % FINAL_RESULTS.length;
+    setSelectedTeam(FINAL_RESULTS[prevIdx]);
+  };
+
+  const handleNextTeam = () => {
+    if (!selectedTeam) return;
+    const idx = FINAL_RESULTS.findIndex((t) => t.teamId === selectedTeam.teamId);
+    const nextIdx = (idx + 1) % FINAL_RESULTS.length;
+    setSelectedTeam(FINAL_RESULTS[nextIdx]);
+  };
+
   const getListRankStyle = (rank: number) => {
     if (rank === 1) return 'bg-[#FEF7E0] text-[#B06000] border-[#FBBC05]';
     if (rank === 2) return 'bg-[#E8F0FE] text-[#1A73E8] border-[#4285F4]/60';
     if (rank === 3) return 'bg-[#E6F4EA] text-[#137333] border-[#34A853]/60';
     if (rank <= 10) return 'bg-[#FCE8E6] text-[#C5221F] border-[#EA4335]/35';
     return 'bg-[#F8F9FA] text-[#5F6368] border-[#DADCE0]';
+  };
+
+  const renderPodiumMedal = (rank: number) => {
+    if (rank === 1) return <GdgChampionCrownBadge className="w-4 h-4 shrink-0" />;
+    if (rank === 2) return <GdgSilverMedalBadge className="w-4 h-4 shrink-0" />;
+    return <GdgBronzeMedalBadge className="w-4 h-4 shrink-0" />;
   };
 
   return (
@@ -108,8 +140,8 @@ export function LandingPage() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-center max-w-2xl mx-auto space-y-3"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E6F4EA] border border-[#34A853]/30 text-[#137333] text-[11px] font-extrabold uppercase tracking-wider">
-              <Trophy className="w-3.5 h-3.5 shrink-0" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF7E0] border border-[#FBBC05]/50 text-[#B06000] text-[11px] font-semibold uppercase tracking-wider">
+              <GoogleTrophyIcon className="w-3.5 h-3.5 shrink-0" />
               <span>TechXmas 2026 &bull; Official Winners</span>
             </div>
 
@@ -160,13 +192,9 @@ export function LandingPage() {
                       {/* Rank & ID */}
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider ${style.badge}`}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-semibold uppercase tracking-wider ${style.badge}`}
                         >
-                          {style.isChampion ? (
-                            <Crown className="w-3.5 h-3.5 shrink-0" />
-                          ) : (
-                            <Trophy className="w-3.5 h-3.5 shrink-0" />
-                          )}
+                          {renderPodiumMedal(team.rank)}
                           <span>{style.label}</span>
                         </span>
                         <span className="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F8F9FA] border border-[#DADCE0] text-[#5F6368]">
@@ -207,22 +235,25 @@ export function LandingPage() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#202124]/85 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                            <Maximize2 className="w-3.5 h-3.5" />
-                            <span>Preview</span>
+                          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] shadow-md text-xs font-semibold opacity-0 group-hover:opacity-100 transition-all duration-200">
+                            <GoogleZoomInIcon className="w-4 h-4 text-[#1A73E8]" />
+                            <span>Preview Artwork</span>
                           </span>
                         </div>
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-3 py-2 flex items-center justify-between gap-2 text-white text-xs">
-                          <span className="truncate font-semibold">
-                            Best: {team.bestMember} ({team.bestScore}/100)
+                          <span className="inline-flex items-center gap-1 truncate font-semibold">
+                            <GeminiSparkleIcon className="w-3.5 h-3.5 shrink-0" color="#FBBC05" />
+                            <span className="truncate">
+                              Best: {team.bestMember} ({team.bestScore}/100)
+                            </span>
                           </span>
-                          <Maximize2 className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                          <GoogleZoomInIcon className="w-4 h-4 shrink-0 text-white/90" />
                         </div>
                       </button>
 
                       {/* 3 Individual Member Score Pills */}
                       <div className="space-y-1.5">
-                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#5F6368]">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#5F6368]">
                           Individual Scores
                         </div>
                         <div className="flex flex-col gap-1.5">
@@ -234,13 +265,18 @@ export function LandingPage() {
                                 key={`${team.teamId}-${member.name}`}
                                 className={`px-3 py-1.5 rounded-xl border flex items-center justify-between gap-2 text-xs ${
                                   isBest
-                                    ? 'bg-[#FEF7E0]/75 border-[#FBBC05]/55 font-bold text-[#202124]'
+                                    ? 'bg-[#FEF7E0]/75 border-[#FBBC05]/55 font-semibold text-[#202124]'
                                     : 'bg-[#F8F9FA] border-[#E8EAED] text-[#3C4043]'
                                 }`}
                               >
                                 <span className="inline-flex items-center gap-1.5 truncate">
-                                  {isBest && (
-                                    <Star className="w-3 h-3 fill-[#FBBC05] text-[#B06000] shrink-0" />
+                                  {isBest ? (
+                                    <GeminiSparkleIcon
+                                      className="w-3.5 h-3.5 shrink-0"
+                                      color="#FBBC05"
+                                    />
+                                  ) : (
+                                    <GooglePersonIcon className="w-3.5 h-3.5 shrink-0" />
                                   )}
                                   <span className="truncate">{member.name}</span>
                                 </span>
@@ -253,10 +289,22 @@ export function LandingPage() {
                         </div>
                       </div>
 
-                      {/* Concise Judging Highlight */}
-                      <p className="text-xs text-[#5F6368] leading-relaxed border-t border-[#E8EAED] pt-3">
-                        {team.highlight}
-                      </p>
+                      {/* Concise Judging Highlight + Secondary GDG Action Button */}
+                      <div className="border-t border-[#E8EAED] pt-3 space-y-3">
+                        <div className="flex items-start gap-2 text-xs text-[#5F6368] leading-relaxed">
+                          <GoogleVerifiedReviewIcon className="w-4 h-4 shrink-0 mt-0.5" />
+                          <p>{team.highlight}</p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedTeam(team)}
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] hover:border-[#4285F4] shadow-xs hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                        >
+                          <GoogleZoomInIcon className="w-4 h-4 text-[#1A73E8] shrink-0" />
+                          <span>Preview Artwork</span>
+                        </button>
+                      </div>
                     </div>
                   </article>
                 </motion.div>
@@ -279,8 +327,8 @@ export function LandingPage() {
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#E8F0FE] border border-[#4285F4]/35 text-[#1A73E8] text-[11px] font-extrabold uppercase tracking-wider">
-                  <Sparkles className="w-3 h-3 shrink-0" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#E8F0FE] border border-[#4285F4]/35 text-[#1A73E8] text-[11px] font-semibold uppercase tracking-wider">
+                  <GeminiSparkleIcon className="w-3.5 h-3.5 shrink-0" color="#4285F4" />
                   <span>Ranked Standings &amp; Judging Reviews</span>
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#202124]">
@@ -289,30 +337,34 @@ export function LandingPage() {
               </div>
 
               <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 text-[#5F6368] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <GoogleSearchIcon className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search team, ID, or member..."
                   aria-label="Search team, ID, or member"
-                  className="w-full h-10 pl-10 pr-9 rounded-full bg-white border border-[#DADCE0] text-sm text-[#202124] placeholder:text-[#5F6368] focus:outline-none focus:ring-2 focus:ring-[#4285F4]/35 focus:border-[#1A73E8]"
+                  className="w-full h-10 pl-10 pr-9 rounded-full bg-white border border-[#DADCE0] text-sm text-[#202124] placeholder:text-[#5F6368] transition-colors focus:outline-none focus:ring-2 focus:ring-[#4285F4]/35 focus:border-[#1A73E8]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5F6368] hover:text-[#202124] cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full hover:bg-[#F1F3F4] text-[#5F6368] flex items-center justify-center cursor-pointer transition-colors"
                   >
-                    <X className="w-4 h-4" />
+                    <GoogleCloseIcon className="w-3.5 h-3.5" />
                   </button>
                 )}
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2" role="tablist" aria-label="Filter team ranks">
+              <div
+                className="inline-flex items-center gap-2"
+                role="tablist"
+                aria-label="Filter team ranks"
+              >
                 {[
                   { key: 'rest', label: 'Ranks 4–19' },
                   { key: 'all', label: 'All 19 Teams' },
@@ -325,13 +377,14 @@ export function LandingPage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setListFilter(tab.key as ListFilter)}
-                      className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] ${
                         active
-                          ? 'bg-[#1A73E8] border-[#1A73E8] text-white shadow-xs'
-                          : 'bg-white border-[#DADCE0] text-[#5F6368] hover:text-[#1A73E8] hover:border-[#1A73E8]/40'
+                          ? 'bg-[#E8F0FE] text-[#1A73E8] border-[#1A73E8]/30'
+                          : 'bg-white text-[#5F6368] hover:bg-[#F1F3F4] border-[#DADCE0]'
                       }`}
                     >
-                      {tab.label}
+                      {active && <GoogleCheckIcon className="w-3.5 h-3.5 shrink-0" />}
+                      <span>{tab.label}</span>
                     </button>
                   );
                 })}
@@ -356,7 +409,7 @@ export function LandingPage() {
                   setSearchQuery('');
                   setListFilter('all');
                 }}
-                className="px-4 py-2 rounded-full bg-[#1A73E8] text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold shadow-sm hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
               >
                 Show All 19 Teams
               </button>
@@ -370,16 +423,17 @@ export function LandingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.28, delay: Math.min(idx * 0.025, 0.18) }}
-                  className="rounded-xl bg-white border border-[#DADCE0] hover:border-[#1A73E8]/50 hover:shadow-md transition-all p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
+                  className="rounded-xl bg-white border border-[#DADCE0] hover:border-[#4285F4]/60 hover:shadow-md transition-all duration-200 p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
                 >
                   {/* Column 1: Left Rank & Average Pill */}
                   <div className="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between gap-2">
                     <span
-                      className={`inline-flex items-center justify-center min-w-[46px] h-9 px-2.5 rounded-xl border font-mono text-sm font-extrabold tabular-nums ${getListRankStyle(
+                      className={`inline-flex items-center justify-center gap-1 min-w-[46px] h-9 px-2.5 rounded-xl border font-mono text-sm font-extrabold tabular-nums ${getListRankStyle(
                         team.rank
                       )}`}
                     >
-                      #{team.rank}
+                      {team.rank <= 3 && renderPodiumMedal(team.rank)}
+                      <span>#{team.rank}</span>
                     </span>
                     <div className="text-right lg:text-left">
                       <div className="font-mono text-lg font-extrabold text-[#202124] tabular-nums leading-none">
@@ -418,8 +472,13 @@ export function LandingPage() {
                                 : 'bg-[#F8F9FA] border-[#E8EAED] text-[#3C4043]'
                             }`}
                           >
-                            {isBest && (
-                              <Star className="w-3 h-3 fill-[#FBBC05] text-[#B06000] shrink-0" />
+                            {isBest ? (
+                              <GeminiSparkleIcon
+                                className="w-3 h-3 shrink-0"
+                                color="#FBBC05"
+                              />
+                            ) : (
+                              <GooglePersonIcon className="w-3 h-3 shrink-0" />
                             )}
                             <span className="truncate max-w-[140px]">{member.name}</span>
                             <span className="text-[#5F6368]">&bull;</span>
@@ -435,7 +494,7 @@ export function LandingPage() {
                   {/* Column 3: Center-Right Judging Review */}
                   <div className="lg:col-span-4 lg:border-l lg:border-[#E8EAED] lg:pl-4">
                     <div className="flex items-start gap-2 text-xs sm:text-[13px] text-[#5F6368] leading-relaxed">
-                      <Quote className="w-3.5 h-3.5 text-[#4285F4]/60 shrink-0 mt-0.5" />
+                      <GoogleVerifiedReviewIcon className="w-4 h-4 shrink-0 mt-0.5" />
                       <p>
                         <strong className="text-[#202124] font-semibold">Review:</strong>{' '}
                         {team.highlight}
@@ -448,7 +507,7 @@ export function LandingPage() {
                     <button
                       type="button"
                       onClick={() => setSelectedTeam(team)}
-                      className="group relative w-full sm:w-44 lg:w-36 h-24 rounded-lg overflow-hidden border border-[#DADCE0] bg-[#111315] shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                      className="group relative w-full sm:w-44 lg:w-36 h-24 rounded-lg overflow-hidden border border-[#DADCE0] hover:border-[#4285F4] bg-[#111315] shrink-0 cursor-pointer transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
                       aria-label={`Preview ${team.teamName} artwork by ${team.bestMember}`}
                     >
                       <DriveArtworkImage
@@ -458,8 +517,8 @@ export function LandingPage() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <span className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#202124]/90 text-white text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">
-                          <Maximize2 className="w-3 h-3" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#202124] border border-[#DADCE0] shadow-sm text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                          <GoogleZoomInIcon className="w-3.5 h-3.5 text-[#1A73E8]" />
                           <span>Preview</span>
                         </span>
                       </span>
@@ -472,8 +531,13 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* In-App Fullscreen Lightbox Modal (Zero External Drive Links) */}
-      <ArtworkLightboxModal team={selectedTeam} onClose={() => setSelectedTeam(null)} />
+      {/* In-App Fullscreen Lightbox Modal with Prev/Next Navigation */}
+      <ArtworkLightboxModal
+        team={selectedTeam}
+        onClose={() => setSelectedTeam(null)}
+        onPrev={handlePrevTeam}
+        onNext={handleNextTeam}
+      />
     </div>
   );
 }

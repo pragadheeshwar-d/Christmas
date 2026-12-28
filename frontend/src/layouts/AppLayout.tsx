@@ -1,12 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ListOrdered, Mail, Menu, PartyPopper, Trophy, X } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { GdgocLogo, GoogleColorBar } from '../components/FestiveDecorations';
 import { FullScreenConfetti, triggerReplayConfetti } from '../components/FullScreenConfetti';
+import {
+  GeminiSparkleIcon,
+  GoogleCloseIcon,
+  GoogleMailIcon,
+  GoogleRankedListIcon,
+  GoogleTrophyIcon,
+  GoogleVerifiedCheckIcon,
+} from '../components/GdgMaterialIcons';
 
 const NAV_LINKS = [
-  { label: 'Top 3 Champions', href: '#podium', icon: Trophy },
-  { label: 'All Teams List', href: '#teams-list', icon: ListOrdered },
+  { label: 'Top 3 Champions', href: '#podium', Icon: GoogleTrophyIcon },
+  { label: 'All Teams List', href: '#teams-list', Icon: GoogleRankedListIcon },
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -68,15 +76,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <GdgocLogo variant="light" />
             </a>
 
-            <span className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] border border-[#34A853]/30 text-[#137333] text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#34A853] shrink-0" />
+            <span className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] border border-[#34A853]/30 text-[#137333] text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap shrink-0">
+              <GoogleVerifiedCheckIcon className="w-3.5 h-3.5 shrink-0" />
               <span>TECHXMAS 2026 &bull; OFFICIAL RESULTS</span>
             </span>
           </div>
 
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-2 text-sm">
             {NAV_LINKS.map((item) => {
-              const Icon = item.icon;
+              const Icon = item.Icon;
               return (
                 <a
                   key={item.href}
@@ -85,9 +93,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     e.preventDefault();
                     scrollToSection(item.href);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold text-[#5F6368] hover:text-[#1A73E8] hover:bg-[#F8F9FA] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold text-[#5F6368] hover:text-[#202124] hover:bg-[#F1F3F4] transition-all duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
                 >
-                  <Icon className="w-4 h-4 shrink-0" strokeWidth={1.85} />
+                  <Icon className="w-4 h-4 shrink-0" />
                   <span>{item.label}</span>
                 </a>
               );
@@ -98,10 +106,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               onClick={triggerReplayConfetti}
               title="Replay Celebration"
               aria-label="Replay Celebration"
-              className="ml-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FEF7E0] hover:bg-[#FEEFC3] border border-[#FBBC05]/50 text-[#B06000] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
+              className="group relative ml-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer whitespace-nowrap overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] focus-visible:ring-offset-2"
             >
-              <PartyPopper className="w-3.5 h-3.5 shrink-0" />
-              <span>Replay Celebration</span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+              />
+              <GeminiSparkleIcon className="w-4 h-4 shrink-0 relative z-10" color="#FFFFFF" />
+              <span className="relative z-10">Replay Celebration</span>
             </button>
           </nav>
 
@@ -112,16 +124,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               onClick={triggerReplayConfetti}
               title="Replay Celebration"
               aria-label="Replay Celebration"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#FEF7E0] border border-[#FBBC05]/50 text-[#B06000] cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white shadow-sm transition-all duration-200 cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
             >
-              <PartyPopper className="w-4 h-4 shrink-0" />
+              <GeminiSparkleIcon className="w-4 h-4 shrink-0" color="#FFFFFF" />
             </button>
 
             <button
               type="button"
               onClick={openMobileMenu}
               aria-label="Open navigation menu"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[#DADCE0] bg-white text-[#202124] hover:bg-[#F8F9FA] cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#DADCE0] bg-white text-[#202124] hover:bg-[#F1F3F4] transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
             >
               <Menu className="w-4 h-4 shrink-0" />
             </button>
@@ -147,19 +159,20 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={closeMobileMenu}
             aria-label="Close navigation menu"
-            className="w-8 h-8 rounded-lg bg-[#F8F9FA] hover:bg-[#E8EAED] border border-[#DADCE0] flex items-center justify-center text-[#202124] cursor-pointer"
+            className="w-9 h-9 rounded-full bg-white hover:bg-[#F1F3F4] border border-[#DADCE0] flex items-center justify-center text-[#202124] cursor-pointer transition-colors"
           >
-            <X className="w-4 h-4" />
+            <GoogleCloseIcon className="w-4 h-4" />
           </button>
         </div>
 
         <nav className="p-4 space-y-2">
-          <div className="px-3 py-1.5 rounded-full bg-[#E6F4EA] border border-[#34A853]/30 text-[#137333] text-[10px] font-extrabold uppercase tracking-wider text-center">
-            TECHXMAS 2026 &bull; OFFICIAL RESULTS
+          <div className="inline-flex w-full items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E6F4EA] border border-[#34A853]/30 text-[#137333] text-[10px] font-semibold uppercase tracking-wider">
+            <GoogleVerifiedCheckIcon className="w-3.5 h-3.5 shrink-0" />
+            <span>TECHXMAS 2026 &bull; OFFICIAL RESULTS</span>
           </div>
 
           {NAV_LINKS.map((item) => {
-            const Icon = item.icon;
+            const Icon = item.Icon;
             return (
               <a
                 key={item.href}
@@ -169,9 +182,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   closeMobileMenu();
                   scrollToSection(item.href);
                 }}
-                className="flex items-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm text-[#202124] hover:bg-[#F8F9FA] transition"
+                className="flex items-center gap-2.5 px-4 py-3 rounded-full font-semibold text-sm text-[#202124] hover:bg-[#F1F3F4] transition-colors"
               >
-                <Icon className="w-4 h-4 text-[#5F6368] shrink-0" strokeWidth={1.85} />
+                <Icon className="w-4 h-4 shrink-0" />
                 <span>{item.label}</span>
               </a>
             );
@@ -183,9 +196,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               closeMobileMenu();
               triggerReplayConfetti();
             }}
-            className="w-full flex items-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm bg-[#FEF7E0] border border-[#FBBC05]/50 text-[#B06000] cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-semibold text-sm bg-[#1A73E8] hover:bg-[#1557B0] text-white shadow-sm transition-all duration-200 cursor-pointer"
           >
-            <PartyPopper className="w-4 h-4 shrink-0" />
+            <GeminiSparkleIcon className="w-4 h-4 shrink-0" color="#FFFFFF" />
             <span>Replay Celebration</span>
           </button>
         </nav>
@@ -206,9 +219,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
           <a
             href="mailto:gdgoc@kce.ac.in"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F8F9FA] hover:bg-[#E8F0FE] hover:text-[#1A73E8] text-[#202124] border border-[#DADCE0] text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] hover:border-[#4285F4] shadow-xs hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
           >
-            <Mail className="w-3.5 h-3.5 shrink-0" />
+            <GoogleMailIcon className="w-4 h-4 shrink-0" />
             <span>gdgoc@kce.ac.in</span>
           </a>
         </div>

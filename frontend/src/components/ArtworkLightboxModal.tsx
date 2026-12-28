@@ -1,20 +1,39 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Sparkles, Star, Trophy, X } from 'lucide-react';
 import { FinalTeamResult } from '../data/finalResults';
 import { DriveArtworkImage } from './DriveArtworkImage';
 import { GoogleColorBar } from './FestiveDecorations';
+import {
+  GdgBronzeMedalBadge,
+  GdgChampionCrownBadge,
+  GdgSilverMedalBadge,
+  GeminiSparkleIcon,
+  GoogleChevronLeftIcon,
+  GoogleChevronRightIcon,
+  GoogleCloseIcon,
+  GooglePersonIcon,
+  GoogleVerifiedReviewIcon,
+} from './GdgMaterialIcons';
 
 interface ArtworkLightboxModalProps {
   team: FinalTeamResult | null;
   onClose: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
 }
 
-export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProps) {
+export function ArtworkLightboxModal({
+  team,
+  onClose,
+  onPrev,
+  onNext,
+}: ArtworkLightboxModalProps) {
   useEffect(() => {
     if (!team) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft' && onPrev) onPrev();
+      if (e.key === 'ArrowRight' && onNext) onNext();
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -23,13 +42,20 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [team, onClose]);
+  }, [team, onClose, onPrev, onNext]);
 
   const getRankBadgeClasses = (rank: number) => {
     if (rank === 1) return 'bg-[#FEF7E0] text-[#B06000] border-[#FBBC05]';
     if (rank === 2) return 'bg-[#E8F0FE] text-[#1A73E8] border-[#4285F4]';
     if (rank === 3) return 'bg-[#E6F4EA] text-[#137333] border-[#34A853]';
     return 'bg-[#F8F9FA] text-[#202124] border-[#DADCE0]';
+  };
+
+  const renderRankIcon = (rank: number) => {
+    if (rank === 1) return <GdgChampionCrownBadge className="w-3.5 h-3.5 shrink-0" />;
+    if (rank === 2) return <GdgSilverMedalBadge className="w-3.5 h-3.5 shrink-0" />;
+    if (rank === 3) return <GdgBronzeMedalBadge className="w-3.5 h-3.5 shrink-0" />;
+    return null;
   };
 
   return (
@@ -47,12 +73,40 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
           aria-modal="true"
           aria-labelledby="lightbox-team-title"
         >
+          {/* Floating Prev / Next Material Icon Buttons on Desktop */}
+          {onPrev && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onPrev();
+              }}
+              aria-label="Previous team artwork"
+              className="hidden md:flex fixed left-5 top-1/2 -translate-y-1/2 z-[60] w-10 h-10 rounded-full bg-white/95 hover:bg-white text-[#202124] border border-[#DADCE0] shadow-md hover:scale-105 transition-all items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+            >
+              <GoogleChevronLeftIcon className="w-5 h-5" />
+            </button>
+          )}
+          {onNext && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onNext();
+              }}
+              aria-label="Next team artwork"
+              className="hidden md:flex fixed right-5 top-1/2 -translate-y-1/2 z-[60] w-10 h-10 rounded-full bg-white/95 hover:bg-white text-[#202124] border border-[#DADCE0] shadow-md hover:scale-105 transition-all items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+            >
+              <GoogleChevronRightIcon className="w-5 h-5" />
+            </button>
+          )}
+
           <motion.div
             key={team.teamId}
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-5xl bg-white rounded-3xl border border-[#DADCE0] shadow-2xl overflow-hidden my-auto"
           >
@@ -70,7 +124,7 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
                 />
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-[#202124]/85 backdrop-blur-md text-white px-3.5 py-2 rounded-xl border border-white/15 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-semibold truncate">
-                    <Sparkles className="w-3.5 h-3.5 text-[#FBBC05] shrink-0" />
+                    <GeminiSparkleIcon className="w-3.5 h-3.5 shrink-0" color="#FBBC05" />
                     <span className="truncate">
                       Best Image: <strong>{team.bestMember}</strong>
                     </span>
@@ -88,11 +142,11 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs font-extrabold ${getRankBadgeClasses(
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-xs font-semibold ${getRankBadgeClasses(
                             team.rank
                           )}`}
                         >
-                          {team.rank <= 3 && <Trophy className="w-3 h-3 shrink-0" />}
+                          {renderRankIcon(team.rank)}
                           <span>Rank #{team.rank}</span>
                         </span>
                         <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#F8F9FA] border border-[#DADCE0] text-[#5F6368]">
@@ -112,9 +166,9 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
                       type="button"
                       onClick={onClose}
                       aria-label="Close artwork preview"
-                      className="w-9 h-9 rounded-full bg-[#F8F9FA] hover:bg-[#E8EAED] border border-[#DADCE0] flex items-center justify-center text-[#202124] shrink-0 cursor-pointer transition-colors"
+                      className="w-10 h-10 rounded-full bg-white/95 hover:bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] shadow-md hover:scale-105 transition-all flex items-center justify-center shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
                     >
-                      <X className="w-4 h-4" />
+                      <GoogleCloseIcon className="w-4 h-4" />
                     </button>
                   </div>
 
@@ -139,9 +193,9 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
                   </div>
 
                   {/* Best Image Creator */}
-                  <div className="rounded-xl bg-[#FEF7E0]/70 border border-[#FBBC05]/50 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                  <div className="rounded-xl bg-[#FEF7E0]/75 border border-[#FBBC05]/50 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
                     <span className="inline-flex items-center gap-1.5 text-[#5F6368] font-medium truncate">
-                      <Star className="w-3.5 h-3.5 fill-[#FBBC05] text-[#B06000] shrink-0" />
+                      <GeminiSparkleIcon className="w-3.5 h-3.5 shrink-0" color="#FBBC05" />
                       <span className="truncate">
                         Best Creator:{' '}
                         <strong className="text-[#202124]">{team.bestMember}</strong>
@@ -154,7 +208,7 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
 
                   {/* Squad Member Scores */}
                   <div className="space-y-2">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#5F6368]">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#5F6368]">
                       Individual Member Scores
                     </div>
                     <div className="divide-y divide-[#E8EAED] border border-[#DADCE0] rounded-xl overflow-hidden">
@@ -174,12 +228,14 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
                                 isMissing
                                   ? 'italic text-[#5F6368]'
                                   : isBest
-                                  ? 'font-bold text-[#202124]'
+                                  ? 'font-semibold text-[#202124]'
                                   : 'font-medium text-[#202124]'
                               }`}
                             >
-                              {isBest && (
-                                <Star className="w-3.5 h-3.5 fill-[#FBBC05] text-[#B06000] shrink-0" />
+                              {isBest ? (
+                                <GeminiSparkleIcon className="w-3.5 h-3.5 shrink-0" color="#FBBC05" />
+                              ) : (
+                                <GooglePersonIcon className="w-3.5 h-3.5 shrink-0" />
                               )}
                               <span className="truncate">{member.name}</span>
                             </span>
@@ -201,23 +257,44 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
                   </div>
 
                   {/* Judging Review */}
-                  <div className="space-y-1">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#5F6368]">
-                      Judging Review
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#5F6368]">
+                      <GoogleVerifiedReviewIcon className="w-3.5 h-3.5 shrink-0" />
+                      <span>Judging Review</span>
                     </div>
                     <p className="text-sm text-[#3C4043] leading-relaxed">{team.highlight}</p>
                   </div>
                 </div>
 
-                {/* In-App Close Action Only (No external Drive links) */}
-                <div className="pt-2 border-t border-[#E8EAED]">
+                {/* Controls (Prev/Next + Close, Zero External Drive Links) */}
+                <div className="flex items-center gap-2.5 pt-2 border-t border-[#E8EAED]">
+                  {onPrev && (
+                    <button
+                      type="button"
+                      onClick={onPrev}
+                      aria-label="Previous artwork"
+                      className="md:hidden w-10 h-10 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] shadow-xs flex items-center justify-center shrink-0 cursor-pointer"
+                    >
+                      <GoogleChevronLeftIcon className="w-4 h-4" />
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={onClose}
-                    className="w-full h-11 px-5 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm cursor-pointer transition-colors"
+                    className="flex-1 h-10 px-5 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
                   >
                     Close Preview
                   </button>
+                  {onNext && (
+                    <button
+                      type="button"
+                      onClick={onNext}
+                      aria-label="Next artwork"
+                      className="md:hidden w-10 h-10 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] shadow-xs flex items-center justify-center shrink-0 cursor-pointer"
+                    >
+                      <GoogleChevronRightIcon className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
