@@ -237,7 +237,7 @@ export function LeaderboardPage() {
                           <div className="text-[11px] font-mono text-slate-500">{entry.teamCode}</div>
                         </td>
                         <td className="px-4 sm:px-5 py-3.5 hidden sm:table-cell">
-                          {entry.rank <= 10 && (
+                          {entry.rank <= 20 && (
                             <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#34A853] text-[10px] font-extrabold uppercase tracking-wider">
                               QUALIFIED
                             </span>

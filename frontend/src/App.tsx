@@ -10,6 +10,7 @@ import { ExamPage } from './pages/ExamPage';
 import { SubmissionPage } from './pages/SubmissionPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { VerifyCertificatePage } from './pages/VerifyCertificatePage';
+import { LeaderboardPage } from './pages/LeaderboardPage';
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ export function App() {
               <Route path="/exam" element={<ExamPage />} />
               <Route path="/submission" element={<SubmissionPage />} />
               <Route path="/admin" element={<AdminDashboardPage />} />
+              <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/verify" element={<VerifyCertificatePage />} />
               <Route path="/verify/:code" element={<VerifyCertificatePage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

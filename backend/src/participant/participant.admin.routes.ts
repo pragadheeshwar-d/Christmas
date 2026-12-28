@@ -239,6 +239,192 @@ participantAdminRouter.get('/:examId/results/teams', async (req, res, next) => {
   }
 });
 
+function parseTopTeamsLimit(raw: unknown): number {
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed < 1) return 20;
+  return Math.min(100, Math.floor(parsed));
+}
+
+function escapeCsvCell(value: unknown): string {
+  const str = String(value ?? '');
+  return `"${str.replace(/"/g, '""')}"`;
+}
+
+async function getTopTeamsWithParticipants(examId: string, limit: number) {
+  const exam = await prisma.exam.findUnique({
+    where: { id: examId },
+    select: { id: true, title: true },
+  });
+  if (!exam) {
+    throw new AppError(404, 'Examination not found');
+  }
+
+  const topResults = await prisma.teamQuizResult.findMany({
+    where: { examId, status: 'COMPLETED' },
+    include: {
+      team: {
+        select: {
+          id: true,
+          name: true,
+          teamCode: true,
+          institution: true,
+          status: true,
+          isShortlisted: true,
+          members: {
+            select: {
+              id: true,
+              fullName: true,
+              email: true,
+              phone: true,
+              isCaptain: true,
+            },
+            orderBy: [{ isCaptain: 'desc' }, { createdAt: 'asc' }, { id: 'asc' }],
+          },
+        },
+      },
+    },
+    orderBy: [{ rank: 'asc' }, { averageScore: 'desc' }, { completedAt: 'asc' }, { teamId: 'asc' }],
+    take: limit,
+  });
+
+  const teamIds = topResults.map((r) => r.teamId);
+  const participantResults =
+    teamIds.length > 0
+      ? await prisma.participantResult.findMany({
+          where: { examId, teamId: { in: teamIds } },
+          select: {
+            memberId: true,
+            totalScore: true,
+            maxMarks: true,
+            accuracy: true,
+            correctCount: true,
+            incorrectCount: true,
+            unansweredCount: true,
+            evaluatedAt: true,
+          },
+        })
+      : [];
+
+  const resultByMemberId = new Map(participantResults.map((r) => [r.memberId, r]));
+
+  const teams = topResults.map((tr, index) => ({
+    id: tr.id,
+    examId: tr.examId,
+    teamId: tr.teamId,
+    rank: tr.rank ?? index + 1,
+    teamCode: tr.team?.teamCode ?? '',
+    teamName: tr.team?.name ?? '',
+    institution: tr.team?.institution ?? '',
+    isShortlisted: tr.team?.isShortlisted ?? false,
+    submittedMembersCount: tr.submittedMembersCount,
+    member1Score: tr.member1Score,
+    member2Score: tr.member2Score,
+    member3Score: tr.member3Score,
+    teamScore: tr.averageScore,
+    completedAt: tr.completedAt ? tr.completedAt.toISOString() : null,
+    participants: (tr.team?.members ?? []).map((member) => {
+      const pr = resultByMemberId.get(member.id);
+      return {
+        memberId: member.id,
+        fullName: member.fullName,
+        email: member.email,
+        phone: member.phone ?? '',
+        isCaptain: member.isCaptain,
+        totalScore: pr?.totalScore ?? null,
+        maxMarks: pr?.maxMarks ?? null,
+        accuracy: pr?.accuracy ?? null,
+        correctCount: pr?.correctCount ?? null,
+        incorrectCount: pr?.incorrectCount ?? null,
+        unansweredCount: pr?.unansweredCount ?? null,
+        evaluatedAt: pr?.evaluatedAt ? pr.evaluatedAt.toISOString() : null,
+      };
+    }),
+  }));
+
+  return { exam, teams };
+}
+
+participantAdminRouter.get('/:examId/results/top-teams', async (req, res, next) => {
+  try {
+    const examId = String(req.params.examId);
+    const limit = parseTopTeamsLimit(req.query.limit);
+    const { teams } = await getTopTeamsWithParticipants(examId, limit);
+    res.json({ limit, teams });
+  } catch (err) {
+    next(err);
+  }
+});
+
+participantAdminRouter.get('/:examId/results/top-teams/export', async (req, res, next) => {
+  try {
+    const examId = String(req.params.examId);
+    const limit = parseTopTeamsLimit(req.query.limit);
+    const { teams } = await getTopTeamsWithParticipants(examId, limit);
+
+    const headers = [
+      'TeamRank',
+      'TeamCode',
+      'TeamName',
+      'Institution',
+      'TeamScore',
+      'MemberRole',
+      'ParticipantName',
+      'Email',
+      'Phone',
+      'IndividualScore',
+      'MaxMarks',
+      'AccuracyPercent',
+      'CorrectCount',
+      'IncorrectCount',
+      'UnansweredCount',
+      'EvaluatedAt',
+    ];
+
+    const rows: string[] = [];
+    for (const team of teams) {
+      for (const p of team.participants) {
+        rows.push(
+          [
+            team.rank,
+            team.teamCode,
+            team.teamName,
+            team.institution,
+            team.teamScore ?? '',
+            p.isCaptain ? 'Captain' : 'Member',
+            p.fullName,
+            p.email,
+            p.phone,
+            p.totalScore ?? '',
+            p.maxMarks ?? '',
+            p.accuracy ?? '',
+            p.correctCount ?? '',
+            p.incorrectCount ?? '',
+            p.unansweredCount ?? '',
+            p.evaluatedAt ?? '',
+          ]
+            .map(escapeCsvCell)
+            .join(',')
+        );
+      }
+    }
+
+    await auditAdminAction(req.user!.userId, 'EXPORT_TOP_TEAMS_PARTICIPANTS_CSV', examId, {
+      limit,
+      teamsExported: teams.length,
+      participantsExported: rows.length,
+    });
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename="top-${limit}-teams-participants.csv"`
+    );
+    res.send([headers.map(escapeCsvCell).join(','), ...rows].join('\n'));
+  } catch (err) {
+    next(err);
+  }
+});
+
 participantAdminRouter.post('/:examId/evaluate', async (req, res, next) => {
   try {
     const examId = String(req.params.examId);

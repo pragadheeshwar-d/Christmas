@@ -1,0 +1,566 @@
+﻿{
+    "examTitle":  "TechXmas 2026 - Round 1 Qualifying Quiz",
+    "totalQualified":  20,
+    "leaderboard":  [
+                        {
+                            "rank":  1,
+                            "teamCode":  "CTQ-3E80D8",
+                            "teamName":  "Alpha Minds",
+                            "averageScore":  30,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Deepana R",
+                                                "role":  "Captain",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Keerthana S",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Saidharshini V",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  2,
+                            "teamCode":  "CTQ-499BD4",
+                            "teamName":  "Team Nexus",
+                            "averageScore":  30,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Veeravizhal s",
+                                                "role":  "Captain",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Puviyarasu r",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "SIVARATHISH D",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  3,
+                            "teamCode":  "CTQ-B814CC",
+                            "teamName":  "Quantum Minds",
+                            "averageScore":  30,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Selvakumar S",
+                                                "role":  "Captain",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Vignesh L",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Gowtham RG",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  4,
+                            "teamCode":  "CTQ-F9FE79",
+                            "teamName":  "ROCKET",
+                            "averageScore":  29.67,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "PRADEEP KUMAR",
+                                                "role":  "Captain",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            },
+                                            {
+                                                "name":  "BALA V",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Mohanapriyan B",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  5,
+                            "teamCode":  "CTQ-AF1956",
+                            "teamName":  "Tricode",
+                            "averageScore":  29.67,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Charubala",
+                                                "role":  "Captain",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Legha p",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "DEVADHARSHINI s",
+                                                "role":  "Member",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  6,
+                            "teamCode":  "CTQ-E2B612",
+                            "teamName":  "Winter hacks",
+                            "averageScore":  29.33,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "AMALA DINUSHA M",
+                                                "role":  "Captain",
+                                                "score":  28,
+                                                "accuracyPercent":  93.33
+                                            },
+                                            {
+                                                "name":  "Vishali D",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Vishnupriya G",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  7,
+                            "teamCode":  "CTQ-170F3E",
+                            "teamName":  "SheNex",
+                            "averageScore":  29.33,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Archana R",
+                                                "role":  "Captain",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Atchaya B",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Nisha C",
+                                                "role":  "Member",
+                                                "score":  28,
+                                                "accuracyPercent":  93.33
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  8,
+                            "teamCode":  "CTQ-191FD9",
+                            "teamName":  "Master",
+                            "averageScore":  29,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Thirumalai vasan",
+                                                "role":  "Captain",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Mukesh Kumar M",
+                                                "role":  "Member",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            },
+                                            {
+                                                "name":  "Maha Devan S",
+                                                "role":  "Member",
+                                                "score":  28,
+                                                "accuracyPercent":  93.33
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  9,
+                            "teamCode":  "CTQ-8AB63C",
+                            "teamName":  "teamDooms",
+                            "averageScore":  29,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Sabarish",
+                                                "role":  "Captain",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            },
+                                            {
+                                                "name":  "Varun G",
+                                                "role":  "Member",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            },
+                                            {
+                                                "name":  "Nitheesh boopathi renuka",
+                                                "role":  "Member",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  10,
+                            "teamCode":  "CTQ-8B441A",
+                            "teamName":  "Intellix",
+                            "averageScore":  28.67,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Sathiyarajan K",
+                                                "role":  "Captain",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Mahathi J",
+                                                "role":  "Member",
+                                                "score":  27,
+                                                "accuracyPercent":  90
+                                            },
+                                            {
+                                                "name":  "Ayisha Ashbin M",
+                                                "role":  "Member",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  11,
+                            "teamCode":  "CTQ-F9F3E8",
+                            "teamName":  "CyberCore",
+                            "averageScore":  28.67,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Sai Saran R",
+                                                "role":  "Captain",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            },
+                                            {
+                                                "name":  "R Vikash",
+                                                "role":  "Member",
+                                                "score":  28,
+                                                "accuracyPercent":  93.33
+                                            },
+                                            {
+                                                "name":  "Sabaribalaji R",
+                                                "role":  "Member",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  12,
+                            "teamCode":  "CTQ-058910",
+                            "teamName":  "ASPIRE CREW",
+                            "averageScore":  28.33,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "ADHITHIYA R",
+                                                "role":  "Captain",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "BAVYASRI K",
+                                                "role":  "Member",
+                                                "score":  26,
+                                                "accuracyPercent":  86.67
+                                            },
+                                            {
+                                                "name":  "ABIVARSHINI L",
+                                                "role":  "Member",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  13,
+                            "teamCode":  "CTQ-AD59BF",
+                            "teamName":  "The Intellects",
+                            "averageScore":  27.67,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Srisudhsn S",
+                                                "role":  "Captain",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            },
+                                            {
+                                                "name":  "Kesavan D",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Sundar R",
+                                                "role":  "Member",
+                                                "score":  24,
+                                                "accuracyPercent":  80
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  14,
+                            "teamCode":  "CTQ-A5C089",
+                            "teamName":  "COOKIES \u0026 CRUMBS",
+                            "averageScore":  27.33,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "S.VIDHYA SRI",
+                                                "role":  "Captain",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "TAMIL SELVI S",
+                                                "role":  "Member",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            },
+                                            {
+                                                "name":  "SANKARESHWARI.M",
+                                                "role":  "Member",
+                                                "score":  23,
+                                                "accuracyPercent":  76.67
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  15,
+                            "teamCode":  "CTQ-9EFF4C",
+                            "teamName":  "OFFGRID",
+                            "averageScore":  27,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "NAVAS A",
+                                                "role":  "Captain",
+                                                "score":  24,
+                                                "accuracyPercent":  80
+                                            },
+                                            {
+                                                "name":  "Parithiram G N",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Mekha Unni",
+                                                "role":  "Member",
+                                                "score":  27,
+                                                "accuracyPercent":  90
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  16,
+                            "teamCode":  "CTQ-726212",
+                            "teamName":  "Team nexa",
+                            "averageScore":  26.67,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Durga devi",
+                                                "role":  "Captain",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Praveena",
+                                                "role":  "Member",
+                                                "score":  28,
+                                                "accuracyPercent":  93.33
+                                            },
+                                            {
+                                                "name":  "Naveena sri",
+                                                "role":  "Member",
+                                                "score":  22,
+                                                "accuracyPercent":  73.33
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  17,
+                            "teamCode":  "CTQ-1A31A2",
+                            "teamName":  "Quiz busterz",
+                            "averageScore":  25.67,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Madhumita R",
+                                                "role":  "Captain",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            },
+                                            {
+                                                "name":  "ANUSHREE P",
+                                                "role":  "Member",
+                                                "score":  18,
+                                                "accuracyPercent":  60
+                                            },
+                                            {
+                                                "name":  "Nithiyarasi G",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  18,
+                            "teamCode":  "CTQ-CA1943",
+                            "teamName":  "Sparks 313",
+                            "averageScore":  25.33,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Dharshini Venkateswaran",
+                                                "role":  "Captain",
+                                                "score":  17,
+                                                "accuracyPercent":  56.67
+                                            },
+                                            {
+                                                "name":  "Darshana KG",
+                                                "role":  "Member",
+                                                "score":  30,
+                                                "accuracyPercent":  100
+                                            },
+                                            {
+                                                "name":  "Vaishnavi S",
+                                                "role":  "Member",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  19,
+                            "teamCode":  "CTQ-4DB802",
+                            "teamName":  "NexGen Ninjas",
+                            "averageScore":  25,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "VINOTH P",
+                                                "role":  "Captain",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            },
+                                            {
+                                                "name":  "INIYAN S S",
+                                                "role":  "Member",
+                                                "score":  17,
+                                                "accuracyPercent":  56.67
+                                            },
+                                            {
+                                                "name":  "SUURIYA S",
+                                                "role":  "Member",
+                                                "score":  29,
+                                                "accuracyPercent":  96.67
+                                            }
+                                        ]
+                        },
+                        {
+                            "rank":  20,
+                            "teamCode":  "CTQ-F995AE",
+                            "teamName":  "Tech Titans",
+                            "averageScore":  24.33,
+                            "maxScore":  30,
+                            "qualified":  true,
+                            "members":  [
+                                            {
+                                                "name":  "Mohamed Binnathik M",
+                                                "role":  "Captain",
+                                                "score":  23,
+                                                "accuracyPercent":  76.67
+                                            },
+                                            {
+                                                "name":  "Vikram N",
+                                                "role":  "Member",
+                                                "score":  26,
+                                                "accuracyPercent":  86.67
+                                            },
+                                            {
+                                                "name":  "Arun Prakash K",
+                                                "role":  "Member",
+                                                "score":  24,
+                                                "accuracyPercent":  80
+                                            }
+                                        ]
+                        }
+                    ]
+}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiFetch } from '../services/api';
+import { apiFetch, apiFetchText, setAuthToken } from '../services/api';
 import {
   LayoutDashboard,
   Calendar,
@@ -327,6 +327,55 @@ export function AdminDashboardPage() {
       }>(`/api/admin/exams/${activeExamId}/results/teams`),
     enabled: active === 'quiz_results' && Boolean(activeExamId),
   });
+
+  type TopTeamRecord = {
+    id: string;
+    rank: number;
+    teamCode: string;
+    teamName: string;
+    institution: string;
+    teamScore: number | null;
+    participants: Array<{
+      memberId: string;
+      fullName: string;
+      email: string;
+      phone: string;
+      isCaptain: boolean;
+      totalScore: number | null;
+      accuracy: number | null;
+    }>;
+  };
+
+  const topTeamsQuery = useQuery({
+    queryKey: ['admin', 'exams', activeExamId, 'results', 'top-teams'],
+    queryFn: () =>
+      apiFetch<{ limit: number; teams: TopTeamRecord[] }>(
+        `/api/admin/exams/${activeExamId}/results/top-teams?limit=20`
+      ),
+    enabled: active === 'quiz_results' && Boolean(activeExamId),
+  });
+
+  const [exportingTopTeams, setExportingTopTeams] = useState(false);
+
+  const exportTop20ParticipantsCsv = async () => {
+    if (!activeExamId) return;
+    setExportingTopTeams(true);
+    try {
+      const csv = await apiFetchText(`/api/admin/exams/${activeExamId}/results/top-teams/export?limit=20`);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `top-20-teams-participants-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatusMsg('Exported Top 20 teams participants to CSV.');
+    } catch (err) {
+      setStatusMsg(`Error: ${err instanceof Error ? err.message : 'Top 20 export failed'}`);
+    } finally {
+      setExportingTopTeams(false);
+    }
+  };
 
   type AdminParticipantRecord = {
     attemptId: string;
@@ -1655,6 +1704,15 @@ export function AdminDashboardPage() {
                     ))}
                   </select>
                   <button
+                    type="button"
+                    onClick={exportTop20ParticipantsCsv}
+                    disabled={!activeExamId || exportingTopTeams}
+                    className={secondaryBtnClass}
+                  >
+                    <Download className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>{exportingTopTeams ? 'Exporting...' : 'Export Top 20 Participants CSV'}</span>
+                  </button>
+                  <button
                     onClick={() => evaluateMutation.mutate()}
                     disabled={!activeExamId || evaluateMutation.isPending}
                     className={primaryBtnClass}
@@ -1746,6 +1804,68 @@ export function AdminDashboardPage() {
                         ))}
                       </tbody>
                     </table>
+                  </div>
+
+                  <div className="pt-2 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-sm font-bold text-slate-900">
+                          Top 20 Ranked Teams &amp; Participants
+                        </h3>
+                        <p className="text-xs text-slate-500">
+                          Completed teams ranked by total team score, with their 3 participants.
+                        </p>
+                      </div>
+                      <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        {topTeamsQuery.data?.teams?.length ?? 0} / 20 Teams
+                      </span>
+                    </div>
+                    <div className="overflow-x-auto border border-slate-200/80 rounded-xl">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200/80">
+                          <tr>
+                            <th className="px-3.5 py-2.5">Rank</th>
+                            <th className="px-3.5 py-2.5">Team</th>
+                            <th className="px-3.5 py-2.5">Institution</th>
+                            <th className="px-3.5 py-2.5">Team Score</th>
+                            <th className="px-3.5 py-2.5">Participants</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {(topTeamsQuery.data?.teams ?? []).map((team) => (
+                            <tr key={team.id} className="hover:bg-slate-50/70 align-top">
+                              <td className="px-3.5 py-2.5 font-bold text-slate-900">#{team.rank}</td>
+                              <td className="px-3.5 py-2.5">
+                                <div className="font-semibold text-slate-900">{team.teamName}</div>
+                                <div className="text-[11px] text-slate-500">{team.teamCode}</div>
+                              </td>
+                              <td className="px-3.5 py-2.5 text-slate-700">{team.institution}</td>
+                              <td className="px-3.5 py-2.5 font-bold text-emerald-700">
+                                {team.teamScore ?? '—'}
+                              </td>
+                              <td className="px-3.5 py-2.5">
+                                <div className="space-y-1">
+                                  {team.participants.map((p) => (
+                                    <div key={p.memberId} className="text-[11px] text-slate-700">
+                                      <span className="font-semibold">{p.fullName}</span>
+                                      {p.isCaptain ? ' (Captain)' : ''} — {p.email}
+                                      {p.totalScore !== null ? ` (${p.totalScore} pts)` : ''}
+                                    </div>
+                                  ))}
+                                </div>
+                              </td>
+                            </tr>
+                          ))}
+                          {(topTeamsQuery.data?.teams ?? []).length === 0 && (
+                            <tr>
+                              <td colSpan={5} className="px-3.5 py-4 text-center text-slate-500">
+                                No completed ranked teams yet. Run &ldquo;Evaluate Attempts&rdquo; first.
+                              </td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
 
                   {/* Participant Completion Time & Integrity Logs */}

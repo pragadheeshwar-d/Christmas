@@ -104,19 +104,19 @@ export function LandingPage() {
               </p>
 
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#137333] border-[1.5px] border-[#1E1E1E] shadow-[0_2px_0_#1E1E1E] text-xs font-extrabold uppercase tracking-wider">
-                ROUND 2 ONLINE FINALE &bull; FRI, DEC 25 (12:00 AM &ndash; 11:59 PM IST)
+                ROUND 2 FINALE COMPLETED &bull; RESULTS PORTAL
               </div>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => {
-                    navigate('/round2');
+                    navigate('/leaderboard');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border-[1.5px] border-[#1E1E1E] shadow-[0_3px_0_#1E1E1E] font-bold text-sm hover:-translate-y-0.5 transition-all cursor-pointer"
                 >
-                  <span>Explore Round 2 Rules</span>
+                  <span>View Round 2 Results</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
                 <a

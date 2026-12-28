@@ -45,6 +45,27 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   return res.json() as Promise<T>;
 }
 
+export async function apiFetchText(path: string): Promise<string> {
+  const base = resolveApiBase();
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const token = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(TOKEN_STORAGE_KEY) : null;
+
+  const res = await fetch(`${base}${normalizedPath}`, {
+    method: 'GET',
+    credentials: 'include',
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error || `Request failed with status ${res.status}`);
+  }
+
+  return res.text();
+}
+
 const IDEMPOTENT_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 export async function apiFetchWithRetry<T>(

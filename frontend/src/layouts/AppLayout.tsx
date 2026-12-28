@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Home, ImagePlus, Info, Mail, Menu, MessageCircle, Sparkles, Star, X } from 'lucide-react';
+import { ArrowRight, Home, Info, Mail, Menu, MessageCircle, Star, Trophy, X } from 'lucide-react';
 import { AnimatedChristmasTree } from '../components/AnimatedChristmasTree';
 import {
   GdgocLogo,
@@ -103,43 +103,31 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => {
-                navigate('/round2');
+                navigate('/leaderboard');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold transition-colors cursor-pointer ${
-                location.pathname === '/round2'
-                  ? 'text-[#1A73E8] bg-[#E8F0FE]'
-                  : 'text-[#5F6368] hover:text-[#1A73E8] hover:bg-[#F8F9FA]'
-              }`}
-            >
-              <Sparkles className="w-4 h-4 shrink-0" strokeWidth={1.85} />
-              <span>Round 2 Rules</span>
-            </button>
-
-            <a
-              href={ROUND2_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#4285F4] hover:bg-[#1A73E8] text-white font-semibold text-sm shadow-xs transition-colors cursor-pointer"
             >
-              <ImagePlus className="w-4 h-4 text-white shrink-0" />
-              <span>Submission Portal</span>
+              <Trophy className="w-4 h-4 text-[#FBBC05] shrink-0" />
+              <span>Round 2 Results</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-            </a>
+            </button>
           </nav>
 
-          {/* Mobile Round 2 Submission Portal + Menu */}
+          {/* Mobile Round 2 Results + Menu */}
           <div className="flex md:hidden items-center gap-1.5 shrink-0">
-            <a
-              href={ROUND2_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => {
+                navigate('/leaderboard');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-full bg-[#4285F4] hover:bg-[#1A73E8] text-white font-bold text-xs cursor-pointer"
             >
-              <ImagePlus className="w-3.5 h-3.5 text-white shrink-0" />
-              <span>Submission Portal</span>
+              <Trophy className="w-3.5 h-3.5 text-[#FBBC05] shrink-0" />
+              <span>Results</span>
               <ArrowRight className="w-3 h-3 shrink-0" />
-            </a>
+            </button>
 
             <button
               type="button"
@@ -178,31 +166,20 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav className="p-4 space-y-2">
-          <a
-            href={ROUND2_PORTAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={closeMobileMenu}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#4285F4] hover:bg-[#1A73E8] text-white cursor-pointer"
-          >
-            <span className="inline-flex items-center gap-2">
-              <ImagePlus className="w-4 h-4" />
-              <span>Submission Portal</span>
-            </span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-
           <button
             type="button"
             onClick={() => {
               closeMobileMenu();
-              navigate('/round2');
+              navigate('/leaderboard');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="w-full flex items-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-sm text-[#202124] hover:bg-[#F8F9FA] transition cursor-pointer"
+            className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm bg-[#4285F4] hover:bg-[#1A73E8] text-white cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 text-[#4285F4] shrink-0" strokeWidth={1.85} />
-            <span>Round 2 Rules</span>
+            <span className="inline-flex items-center gap-2">
+              <Trophy className="w-4 h-4 text-[#FBBC05]" />
+              <span>Round 2 Results</span>
+            </span>
+            <ArrowRight className="w-4 h-4" />
           </button>
 
           {NAV_LINKS.map((item) => {
