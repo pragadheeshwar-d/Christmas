@@ -5,13 +5,16 @@ import { GdgocLogo, GoogleColorBar } from '../components/FestiveDecorations';
 import { FullScreenConfetti, triggerReplayConfetti } from '../components/FullScreenConfetti';
 import {
   GeminiSparkleIcon,
+  GoogleArrowForwardIcon,
   GoogleCloseIcon,
+  GoogleGroupsIcon,
   GoogleHeartIcon,
   GoogleMailIcon,
   GooglePaletteSparkleIcon,
   GoogleRankedListIcon,
   GoogleVerifiedCheckIcon,
 } from '../components/GdgMaterialIcons';
+import { WHATSAPP_GROUP_URL } from '../utils/round2PortalState';
 
 const NAV_LINKS = [
   { label: 'Nano Banana Gallery', href: '#podium', Icon: GooglePaletteSparkleIcon },
@@ -65,8 +68,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       >
         <GoogleColorBar />
 
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2.5 min-w-0 shrink-0">
             <a
               href="#podium"
               onClick={(e) => {
@@ -78,13 +81,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <GdgocLogo variant="light" />
             </a>
 
-            <span className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] border border-[#34A853]/30 text-[#137333] text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap shrink-0">
+            <span className="hidden min-[1420px]:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] border border-[#34A853]/30 text-[#137333] text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap shrink-0">
               <GoogleVerifiedCheckIcon className="w-3.5 h-3.5 shrink-0" />
               <span>TECHXMAS 2026 &bull; OFFICIAL RESULTS</span>
             </span>
           </div>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-2 text-sm">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 xl:gap-1.5 text-sm min-w-0">
             {NAV_LINKS.map((item) => {
               const Icon = item.Icon;
               return (
@@ -95,7 +98,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     e.preventDefault();
                     scrollToSection(item.href);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold text-[#5F6368] hover:text-[#202124] hover:bg-[#F1F3F4] transition-all duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                  className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full font-semibold text-[#5F6368] hover:text-[#202124] hover:bg-[#F1F3F4] transition-all duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
                 >
                   <Icon className="w-4 h-4 shrink-0" />
                   <span>{item.label}</span>
@@ -108,19 +111,43 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               onClick={triggerReplayConfetti}
               title="Replay Celebration"
               aria-label="Replay Celebration"
-              className="group relative ml-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer whitespace-nowrap overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] focus-visible:ring-offset-2"
+              className="group relative ml-1 inline-flex items-center justify-center gap-1.5 px-2.5 xl:px-4 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer whitespace-nowrap overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] focus-visible:ring-offset-2 shrink-0"
             >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent"
               />
               <GeminiSparkleIcon className="w-4 h-4 shrink-0 relative z-10" color="#FFFFFF" />
-              <span className="relative z-10">Replay Celebration</span>
+              <span className="hidden xl:inline relative z-10">Replay Celebration</span>
             </button>
+
+            <a
+              href={WHATSAPP_GROUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 bg-[#34A853] hover:bg-[#2D9147] text-white font-semibold text-xs xl:text-sm rounded-full px-3.5 xl:px-4 py-2 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34A853] focus-visible:ring-offset-2"
+            >
+              <GoogleGroupsIcon className="w-4 h-4 shrink-0" color="#FFFFFF" />
+              <span>Join Future Events Group</span>
+              <GoogleArrowForwardIcon className="w-3.5 h-3.5 shrink-0" />
+            </a>
           </nav>
 
-          {/* Mobile Replay + Menu */}
-          <div className="flex md:hidden items-center gap-1.5 shrink-0">
+          {/* Mobile / Tablet Actions */}
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+            <a
+              href={WHATSAPP_GROUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Join Future Events Group"
+              className="inline-flex items-center gap-1.5 bg-[#34A853] hover:bg-[#2D9147] text-white font-semibold text-xs rounded-full px-3 sm:px-3.5 h-9 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34A853]"
+            >
+              <GoogleGroupsIcon className="w-3.5 h-3.5 shrink-0" color="#FFFFFF" />
+              <span className="hidden sm:inline">Join Future Events Group</span>
+              <span className="sm:hidden">Join Group</span>
+              <GoogleArrowForwardIcon className="w-3 h-3 shrink-0" />
+            </a>
+
             <button
               type="button"
               onClick={triggerReplayConfetti}
@@ -192,6 +219,18 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             );
           })}
 
+          <a
+            href={WHATSAPP_GROUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMobileMenu}
+            className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#34A853] hover:bg-[#2D9147] text-white font-semibold text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+          >
+            <GoogleGroupsIcon className="w-4 h-4 shrink-0" color="#FFFFFF" />
+            <span>Join Future Events Group</span>
+            <GoogleArrowForwardIcon className="w-3.5 h-3.5 shrink-0" />
+          </a>
+
           <button
             type="button"
             onClick={() => {
@@ -219,13 +258,26 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             </p>
           </div>
 
-          <a
-            href="mailto:gdgoc@kce.ac.in"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] hover:border-[#4285F4] shadow-xs hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
-          >
-            <GoogleMailIcon className="w-4 h-4 shrink-0" />
-            <span>gdgoc@kce.ac.in</span>
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href={WHATSAPP_GROUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#34A853] hover:bg-[#2D9147] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34A853]"
+            >
+              <GoogleGroupsIcon className="w-3.5 h-3.5 shrink-0" color="#FFFFFF" />
+              <span>Future Events Group</span>
+              <GoogleArrowForwardIcon className="w-3 h-3 shrink-0" />
+            </a>
+
+            <a
+              href="mailto:gdgoc@kce.ac.in"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] border border-[#DADCE0] hover:border-[#4285F4] shadow-xs hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+            >
+              <GoogleMailIcon className="w-4 h-4 shrink-0" />
+              <span>gdgoc@kce.ac.in</span>
+            </a>
+          </div>
         </div>
         <GoogleColorBar />
       </footer>

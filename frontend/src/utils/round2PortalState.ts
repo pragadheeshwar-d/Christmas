@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 export const WHATSAPP_GROUP_URL =
-  'https://chat.whatsapp.com/HosGkQ1dhAgFX4jfp9pbLH?s=sh&p=i&iam=2';
+  'https://chat.whatsapp.com/GlFxBDMnsZkEDoOoJHudAG?s=sw&p=a&iam=2';
 
 export const ROUND2_PORTAL_URL = 'https://gdg-christmas-prompt.vercel.app/';
 
