@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Sparkles, Star, Trophy, X } from 'lucide-react';
-import { FinalTeamResult, getDriveViewUrl } from '../data/finalResults';
+import { Sparkles, Star, Trophy, X } from 'lucide-react';
+import { FinalTeamResult } from '../data/finalResults';
 import { DriveArtworkImage } from './DriveArtworkImage';
 import { GoogleColorBar } from './FestiveDecorations';
 
@@ -42,7 +42,7 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#202124]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#202124]/82 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="lightbox-team-title"
@@ -59,16 +59,16 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
             <GoogleColorBar />
 
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Full-Resolution Artwork Preview */}
+              {/* Full-Resolution In-App Artwork Preview */}
               <div className="lg:col-span-7 bg-[#111315] relative flex items-center justify-center min-h-[260px] sm:min-h-[380px] lg:min-h-[500px] overflow-hidden">
                 <DriveArtworkImage
                   fileId={team.fileId}
                   size={1600}
                   loading="eager"
                   alt={`${team.teamName} — best Gemini Nano Banana artwork by ${team.bestMember}`}
-                  className="w-full h-full max-h-[68vh] object-contain"
+                  className="w-full h-full max-h-[70vh] object-contain"
                 />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-[#202124]/80 backdrop-blur-md text-white px-3.5 py-2 rounded-xl border border-white/15 text-xs">
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-[#202124]/85 backdrop-blur-md text-white px-3.5 py-2 rounded-xl border border-white/15 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-semibold truncate">
                     <Sparkles className="w-3.5 h-3.5 text-[#FBBC05] shrink-0" />
                     <span className="truncate">
@@ -158,13 +158,13 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
                       Individual Member Scores
                     </div>
                     <div className="divide-y divide-[#E8EAED] border border-[#DADCE0] rounded-xl overflow-hidden">
-                      {team.members.map((member) => {
+                      {team.members.map((member, mIdx) => {
                         const isBest =
                           member.name === team.bestMember && member.score === team.bestScore;
                         const isMissing = member.name === 'Not Submitted';
                         return (
                           <div
-                            key={`${team.teamId}-${member.name}`}
+                            key={`${team.teamId}-${mIdx}-${member.name}`}
                             className={`px-3.5 py-2.5 flex items-center justify-between gap-2 text-sm ${
                               isBest ? 'bg-[#E8F0FE]/60' : 'bg-white'
                             }`}
@@ -200,32 +200,23 @@ export function ArtworkLightboxModal({ team, onClose }: ArtworkLightboxModalProp
                     </div>
                   </div>
 
-                  {/* Judging Highlight */}
+                  {/* Judging Review */}
                   <div className="space-y-1">
                     <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#5F6368]">
-                      Judging Highlight
+                      Judging Review
                     </div>
                     <p className="text-sm text-[#3C4043] leading-relaxed">{team.highlight}</p>
                   </div>
                 </div>
 
-                {/* Actions */}
-                <div className="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-[#E8EAED]">
-                  <a
-                    href={getDriveViewUrl(team.fileId)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 h-11 px-4 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm transition-colors"
-                  >
-                    <span>Open Original in Google Drive</span>
-                    <ExternalLink className="w-4 h-4 shrink-0" />
-                  </a>
+                {/* In-App Close Action Only (No external Drive links) */}
+                <div className="pt-2 border-t border-[#E8EAED]">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="h-11 px-5 rounded-full bg-[#F8F9FA] hover:bg-[#E8EAED] border border-[#DADCE0] text-[#202124] font-semibold text-sm cursor-pointer transition-colors"
+                    className="w-full h-11 px-5 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm cursor-pointer transition-colors"
                   >
-                    Close
+                    Close Preview
                   </button>
                 </div>
               </div>

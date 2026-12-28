@@ -1,216 +1,479 @@
-import { useNavigate } from 'react-router-dom';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, Clock, MessageCircle, Sparkles, Trophy } from 'lucide-react';
-import {
-  FairyLightGarland,
-  GdgBracketMark,
-  GoogleColorBar,
-  SnowWaveDivider,
-} from '../components/FestiveDecorations';
-import { WHATSAPP_GROUP_URL } from '../utils/round2PortalState';
+import { Crown, Maximize2, Quote, Search, Sparkles, Star, Trophy, X } from 'lucide-react';
+import { DriveArtworkImage } from '../components/DriveArtworkImage';
+import { ArtworkLightboxModal } from '../components/ArtworkLightboxModal';
+import { FINAL_RESULTS, FinalTeamResult } from '../data/finalResults';
+
+type ListFilter = 'rest' | 'all';
+
+const PODIUM_STYLE: Record<
+  number,
+  {
+    label: string;
+    bar: string;
+    cardBorder: string;
+    badge: string;
+    avgText: string;
+    orderClass: string;
+    heightClass: string;
+    isChampion: boolean;
+  }
+> = {
+  1: {
+    label: 'Champion • 1st Place',
+    bar: 'bg-gradient-to-r from-[#4285F4] via-[#FBBC05] to-[#34A853]',
+    cardBorder: 'border-[#FBBC05] shadow-[0_12px_40px_rgba(251,188,5,0.18)]',
+    badge: 'bg-[#FEF7E0] text-[#B06000] border-[#FBBC05]',
+    avgText: 'text-[#B06000]',
+    orderClass: 'order-1 md:order-2',
+    heightClass: 'md:-mt-4',
+    isChampion: true,
+  },
+  2: {
+    label: 'Runner-Up • 2nd Place',
+    bar: 'bg-[#4285F4]',
+    cardBorder: 'border-[#4285F4]/50 shadow-md',
+    badge: 'bg-[#E8F0FE] text-[#1A73E8] border-[#4285F4]/50',
+    avgText: 'text-[#1A73E8]',
+    orderClass: 'order-2 md:order-1',
+    heightClass: 'md:mt-3',
+    isChampion: false,
+  },
+  3: {
+    label: '2nd Runner-Up • 3rd Place',
+    bar: 'bg-[#34A853]',
+    cardBorder: 'border-[#34A853]/50 shadow-md',
+    badge: 'bg-[#E6F4EA] text-[#137333] border-[#34A853]/50',
+    avgText: 'text-[#137333]',
+    orderClass: 'order-3 md:order-3',
+    heightClass: 'md:mt-3',
+    isChampion: false,
+  },
+};
 
 export function LandingPage() {
-  const navigate = useNavigate();
+  const [selectedTeam, setSelectedTeam] = useState<FinalTeamResult | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [listFilter, setListFilter] = useState<ListFilter>('rest');
+
+  // Stepped layout order on desktop: #2 (left) | #1 (center, taller) | #3 (right)
+  const podiumTeams = [FINAL_RESULTS[1], FINAL_RESULTS[0], FINAL_RESULTS[2]];
+
+  const filteredListTeams = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return FINAL_RESULTS.filter((team) => {
+      if (listFilter === 'rest' && team.rank <= 3) return false;
+      if (!q) return true;
+      const memberMatch = team.members.some((m) => m.name.toLowerCase().includes(q));
+      return (
+        team.teamName.toLowerCase().includes(q) ||
+        team.teamId.toLowerCase().includes(q) ||
+        team.bestMember.toLowerCase().includes(q) ||
+        memberMatch
+      );
+    });
+  }, [searchQuery, listFilter]);
+
+  const getListRankStyle = (rank: number) => {
+    if (rank === 1) return 'bg-[#FEF7E0] text-[#B06000] border-[#FBBC05]';
+    if (rank === 2) return 'bg-[#E8F0FE] text-[#1A73E8] border-[#4285F4]/60';
+    if (rank === 3) return 'bg-[#E6F4EA] text-[#137333] border-[#34A853]/60';
+    if (rank <= 10) return 'bg-[#FCE8E6] text-[#C5221F] border-[#EA4335]/35';
+    return 'bg-[#F8F9FA] text-[#5F6368] border-[#DADCE0]';
+  };
 
   return (
-    <div id="top" className="relative overflow-x-clip">
+    <div className="relative bg-[#FFFFFF] overflow-x-clip">
+      {/* Subtle Ambient Google Radial Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[540px]"
+        style={{
+          background:
+            'radial-gradient(circle at 15% 18%, rgba(66, 133, 244, 0.08), transparent 42%), radial-gradient(circle at 50% 6%, rgba(251, 188, 5, 0.11), transparent 40%), radial-gradient(circle at 86% 20%, rgba(52, 168, 83, 0.08), transparent 42%)',
+        }}
+      />
+
       {/* ============================================================
-          EVENT CONCLUDED HERO — RESULTS WILL BE AVAILABLE SOON
+          SHAPE STYLE A: TOP 3 CHAMPIONS PODIUM (#podium)
+          Vertical Arch / Crowned Trophy Cards (rounded-3xl)
          ============================================================ */}
-      <section className="relative bg-[radial-gradient(ellipse_at_top,_#EA4335_0%,_#D93025_55%,_#B31412_100%)] text-white pb-20 sm:pb-24 overflow-visible">
-        <FairyLightGarland />
+      <section id="podium" className="relative z-10 pt-10 sm:pt-14 pb-16 sm:pb-20 scroll-mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          {/* Compact Official Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center max-w-2xl mx-auto space-y-3"
+          >
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E6F4EA] border border-[#34A853]/30 text-[#137333] text-[11px] font-extrabold uppercase tracking-wider">
+              <Trophy className="w-3.5 h-3.5 shrink-0" />
+              <span>TechXmas 2026 &bull; Official Winners</span>
+            </div>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 18% 25%, rgba(255, 212, 39, 0.16), transparent 44%), radial-gradient(circle at 80% 78%, rgba(255, 255, 255, 0.12), transparent 44%)',
-          }}
-        />
+            <h1 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-[#202124]">
+              Top 3 Champions
+            </h1>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 md:pt-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* LEFT COLUMN */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 text-center lg:text-left space-y-5"
-            >
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#DADCE0] shadow-sm text-xs sm:text-sm font-semibold max-w-full">
-                <GdgBracketMark className="w-6 h-3" outlined />
-                <span className="text-[#202124] truncate">
-                  Google Developer Group <span className="text-[#1A73E8]">on Campus &bull; KCE</span>
-                </span>
-              </div>
+            <p className="text-sm sm:text-base text-[#5F6368] leading-relaxed">
+              Celebrating the highest-scoring squads in Gemini Nano Banana creativity, prompt
+              engineering, visual storytelling, and full team participation.
+            </p>
+          </motion.div>
 
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                  <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.05] text-white">
-                    TechXmas <span className="text-[#FFE7A5]">2026</span>
-                  </h1>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE7A5] text-[#202124] text-[11px] font-extrabold uppercase tracking-wider shadow-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-[#B06000]" />
-                    <span>EVENT CONCLUDED</span>
-                  </span>
-                </div>
-
-                <p className="text-2xl sm:text-3xl font-script text-[#FFE7A5] tracking-wide">
-                  Help Santa and Save Christmas
-                </p>
-              </div>
-
-              <p className="text-white/95 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
-                Thank you to every squad that participated in TechXmas 2026! Final evaluations are
-                being finalized. <strong>Official results will be available soon.</strong>
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-                <a
-                  href={WHATSAPP_GROUP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#F8F9FA] text-[#202124] shadow-md font-bold text-sm hover:-translate-y-0.5 transition-all"
-                >
-                  <MessageCircle className="w-4 h-4 text-[#34A853] shrink-0" />
-                  <span>Join WhatsApp for Updates</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigate('/verify');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+          {/* 3-Column Stepped Vertical Trophy Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+            {podiumTeams.map((team, idx) => {
+              const style = PODIUM_STYLE[team.rank];
+              return (
+                <motion.div
+                  key={team.teamId}
+                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{
+                    type: 'spring',
+                    stiffness: 110,
+                    damping: 18,
+                    delay: style.isChampion ? 0.08 : 0.16 + idx * 0.05,
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/60 backdrop-blur-xs font-bold text-sm hover:-translate-y-0.5 transition-all cursor-pointer"
+                  whileHover={{ y: -6 }}
+                  className={`relative ${style.orderClass} ${style.heightClass}`}
                 >
-                  <Award className="w-4 h-4 shrink-0" />
-                  <span>Verify Certificates</span>
-                </button>
-              </div>
-            </motion.div>
+                  {/* Animated Google-Colored Shimmer Halo on Rank #1 */}
+                  {style.isChampion && (
+                    <motion.div
+                      aria-hidden="true"
+                      animate={{ opacity: [0.45, 0.85, 0.45] }}
+                      transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                      className="pointer-events-none absolute -inset-[3px] rounded-[27px] bg-gradient-to-r from-[#4285F4] via-[#FBBC05] to-[#34A853] blur-[6px] opacity-60"
+                    />
+                  )}
 
-            {/* RIGHT COLUMN: Results Will Be Available Soon Card */}
-            <motion.div
-              id="results-status"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none scroll-mt-24"
-            >
-              <div className="bg-white border border-[#DADCE0] rounded-2xl shadow-2xl overflow-hidden text-[#202124]">
-                <GoogleColorBar />
+                  <article
+                    className={`relative bg-white rounded-3xl border overflow-hidden flex flex-col transition-shadow ${style.cardBorder}`}
+                  >
+                    <div className={`h-2 w-full ${style.bar}`} />
 
-                <div className="p-6 sm:p-8 text-center space-y-5">
-                  <div className="w-16 h-16 rounded-2xl bg-[#FEF7E0] border border-[#FBBC05]/60 flex items-center justify-center mx-auto text-[#B06000]">
-                    <Clock className="w-8 h-8" />
-                  </div>
-
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF7E0] border border-[#FBBC05]/60 text-[#B06000] text-[11px] font-extrabold uppercase tracking-wider">
-                    <span className="w-2 h-2 rounded-full bg-[#FBBC05] animate-pulse shrink-0" />
-                    <span>ANNOUNCEMENT PENDING</span>
-                  </div>
-
-                  <div className="space-y-2">
-                    <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#202124]">
-                      Results Will Be Available Soon
-                    </h2>
-                    <p className="text-sm sm:text-base text-[#5F6368] leading-relaxed max-w-md mx-auto">
-                      The TechXmas 2026 final results, team rankings, and winning artwork gallery
-                      will be published here shortly. Please check back soon!
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2.5 pt-1">
-                    <div className="rounded-xl bg-[#F8F9FA] border border-[#DADCE0] border-t-4 border-t-[#4285F4] p-3 text-center">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#5F6368]">
-                        EVENT
+                    <div className="p-5 sm:p-6 space-y-4">
+                      {/* Rank & ID */}
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider ${style.badge}`}
+                        >
+                          {style.isChampion ? (
+                            <Crown className="w-3.5 h-3.5 shrink-0" />
+                          ) : (
+                            <Trophy className="w-3.5 h-3.5 shrink-0" />
+                          )}
+                          <span>{style.label}</span>
+                        </span>
+                        <span className="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F8F9FA] border border-[#DADCE0] text-[#5F6368]">
+                          {team.teamId}
+                        </span>
                       </div>
-                      <div className="text-xs sm:text-sm font-extrabold text-[#202124] mt-1">
-                        Concluded
+
+                      {/* Team Name & Score */}
+                      <div>
+                        <h2 className="font-display text-2xl sm:text-[26px] font-extrabold text-[#202124] leading-tight">
+                          {team.teamName}
+                        </h2>
+                        <div className="mt-1.5 flex items-baseline gap-2.5">
+                          <span
+                            className={`font-mono text-2xl sm:text-3xl font-black tabular-nums ${style.avgText}`}
+                          >
+                            {team.teamAverage.toFixed(2)}
+                          </span>
+                          <span className="text-xs font-semibold text-[#5F6368]">
+                            Team Avg &bull;{' '}
+                            <strong className="text-[#202124]">{team.totalScore}/300</strong>
+                          </span>
+                        </div>
                       </div>
+
+                      {/* Large 16:10 Clickable Artwork Frame (In-App Lightbox Only) */}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedTeam(team)}
+                        className="group relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[#DADCE0] bg-[#111315] cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                        aria-label={`Preview ${team.teamName} winning artwork by ${team.bestMember}`}
+                      >
+                        <DriveArtworkImage
+                          fileId={team.fileId}
+                          size={1000}
+                          loading="eager"
+                          alt={`${team.teamName} best artwork by ${team.bestMember}`}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#202124]/85 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Maximize2 className="w-3.5 h-3.5" />
+                            <span>Preview</span>
+                          </span>
+                        </div>
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-3 py-2 flex items-center justify-between gap-2 text-white text-xs">
+                          <span className="truncate font-semibold">
+                            Best: {team.bestMember} ({team.bestScore}/100)
+                          </span>
+                          <Maximize2 className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                        </div>
+                      </button>
+
+                      {/* 3 Individual Member Score Pills */}
+                      <div className="space-y-1.5">
+                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#5F6368]">
+                          Individual Scores
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          {team.members.map((member) => {
+                            const isBest =
+                              member.name === team.bestMember && member.score === team.bestScore;
+                            return (
+                              <div
+                                key={`${team.teamId}-${member.name}`}
+                                className={`px-3 py-1.5 rounded-xl border flex items-center justify-between gap-2 text-xs ${
+                                  isBest
+                                    ? 'bg-[#FEF7E0]/75 border-[#FBBC05]/55 font-bold text-[#202124]'
+                                    : 'bg-[#F8F9FA] border-[#E8EAED] text-[#3C4043]'
+                                }`}
+                              >
+                                <span className="inline-flex items-center gap-1.5 truncate">
+                                  {isBest && (
+                                    <Star className="w-3 h-3 fill-[#FBBC05] text-[#B06000] shrink-0" />
+                                  )}
+                                  <span className="truncate">{member.name}</span>
+                                </span>
+                                <span className="font-mono font-bold tabular-nums shrink-0">
+                                  {member.score}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Concise Judging Highlight */}
+                      <p className="text-xs text-[#5F6368] leading-relaxed border-t border-[#E8EAED] pt-3">
+                        {team.highlight}
+                      </p>
                     </div>
-                    <div className="rounded-xl bg-[#F8F9FA] border border-[#DADCE0] border-t-4 border-t-[#FBBC05] p-3 text-center">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#5F6368]">
-                        RESULTS
-                      </div>
-                      <div className="text-xs sm:text-sm font-extrabold text-[#B06000] mt-1">
-                        Coming Soon
-                      </div>
-                    </div>
-                    <div className="rounded-xl bg-[#F8F9FA] border border-[#DADCE0] border-t-4 border-t-[#34A853] p-3 text-center">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#5F6368]">
-                        SUPPORT
-                      </div>
-                      <div className="text-xs sm:text-sm font-extrabold text-[#202124] mt-1 truncate">
-                        gdgoc@kce.ac.in
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+                  </article>
+                </motion.div>
+              );
+            })}
           </div>
-        </div>
-
-        <div className="absolute bottom-0 left-0 right-0 pointer-events-none">
-          <SnowWaveDivider fill="#FFFFFF" />
         </div>
       </section>
 
       {/* ============================================================
-          RESULTS & CERTIFICATES NOTICE
+          SHAPE STYLE B: ALL TEAMS RANKED LIST (#teams-list)
+          Horizontal Wide List Rows (max-w-5xl mx-auto flex flex-col gap-3.5)
          ============================================================ */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-[#F8F9FA] border border-[#DADCE0] overflow-hidden">
-            <GoogleColorBar />
-            <div className="p-6 sm:p-10 text-center space-y-5">
-              <div className="w-12 h-12 rounded-2xl bg-[#E8F0FE] border border-[#4285F4]/30 flex items-center justify-center mx-auto text-[#1A73E8]">
-                <Trophy className="w-6 h-6" />
-              </div>
-              <div className="space-y-2 max-w-xl mx-auto">
+      <section
+        id="teams-list"
+        className="relative z-10 py-14 sm:py-20 bg-[#F8F9FA] border-t border-[#E8EAED] scroll-mt-16"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+          {/* Header + Search + Tabs */}
+          <div className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#E8F0FE] border border-[#4285F4]/35 text-[#1A73E8] text-[11px] font-extrabold uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3 shrink-0" />
+                  <span>Ranked Standings &amp; Judging Reviews</span>
+                </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#202124]">
-                  Stay Tuned for the Official Standings
+                  All Teams List
                 </h2>
-                <p className="text-sm sm:text-base text-[#5F6368] leading-relaxed">
-                  Rankings, team scores, and the full gallery of winning Gemini Nano Banana
-                  creations will be revealed here soon. For any queries, reach out to{' '}
-                  <a
-                    href="mailto:gdgoc@kce.ac.in"
-                    className="font-semibold text-[#1A73E8] hover:underline"
-                  >
-                    gdgoc@kce.ac.in
-                  </a>
-                  .
-                </p>
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                <a
-                  href={WHATSAPP_GROUP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#34A853] hover:bg-[#2B8E44] text-white font-semibold text-sm transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>Join Official WhatsApp Group</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigate('/verify');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white font-semibold text-sm transition-colors cursor-pointer"
-                >
-                  <span>Verify Certificate</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
+
+              <div className="relative w-full sm:w-72">
+                <Search className="w-4 h-4 text-[#5F6368] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search team, ID, or member..."
+                  aria-label="Search team, ID, or member"
+                  className="w-full h-10 pl-10 pr-9 rounded-full bg-white border border-[#DADCE0] text-sm text-[#202124] placeholder:text-[#5F6368] focus:outline-none focus:ring-2 focus:ring-[#4285F4]/35 focus:border-[#1A73E8]"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5F6368] hover:text-[#202124] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-2" role="tablist" aria-label="Filter team ranks">
+                {[
+                  { key: 'rest', label: 'Ranks 4–19' },
+                  { key: 'all', label: 'All 19 Teams' },
+                ].map((tab) => {
+                  const active = listFilter === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setListFilter(tab.key as ListFilter)}
+                      className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#1A73E8] border-[#1A73E8] text-white shadow-xs'
+                          : 'bg-white border-[#DADCE0] text-[#5F6368] hover:text-[#1A73E8] hover:border-[#1A73E8]/40'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="text-xs font-semibold text-[#5F6368]">
+                Showing <strong className="text-[#202124]">{filteredListTeams.length}</strong>{' '}
+                {filteredListTeams.length === 1 ? 'team' : 'teams'}
+              </span>
+            </div>
           </div>
+
+          {/* Horizontal Wide Rows */}
+          {filteredListTeams.length === 0 ? (
+            <div className="bg-white border border-[#DADCE0] rounded-xl p-10 text-center space-y-3">
+              <p className="font-display text-base font-bold text-[#202124]">
+                No teams matched "{searchQuery}"
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setListFilter('all');
+                }}
+                className="px-4 py-2 rounded-full bg-[#1A73E8] text-white text-xs font-semibold cursor-pointer"
+              >
+                Show All 19 Teams
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-3.5">
+              {filteredListTeams.map((team, idx) => (
+                <motion.article
+                  key={team.teamId}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.28, delay: Math.min(idx * 0.025, 0.18) }}
+                  className="rounded-xl bg-white border border-[#DADCE0] hover:border-[#1A73E8]/50 hover:shadow-md transition-all p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
+                >
+                  {/* Column 1: Left Rank & Average Pill */}
+                  <div className="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between gap-2">
+                    <span
+                      className={`inline-flex items-center justify-center min-w-[46px] h-9 px-2.5 rounded-xl border font-mono text-sm font-extrabold tabular-nums ${getListRankStyle(
+                        team.rank
+                      )}`}
+                    >
+                      #{team.rank}
+                    </span>
+                    <div className="text-right lg:text-left">
+                      <div className="font-mono text-lg font-extrabold text-[#202124] tabular-nums leading-none">
+                        {team.teamAverage.toFixed(2)}
+                      </div>
+                      <div className="text-[11px] font-semibold text-[#5F6368] mt-1 tabular-nums">
+                        Total: {team.totalScore}/300
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Column 2: Center-Left Team & Individual Member Scores */}
+                  <div className="lg:col-span-4 space-y-2 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-display text-base sm:text-lg font-extrabold text-[#202124] truncate">
+                        {team.teamName}
+                      </h3>
+                      <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F8F9FA] border border-[#DADCE0] text-[#5F6368]">
+                        {team.teamId}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {team.members.map((member, mIdx) => {
+                        const isBest =
+                          member.name === team.bestMember && member.score === team.bestScore;
+                        const isMissing = member.name === 'Not Submitted';
+                        return (
+                          <span
+                            key={`${team.teamId}-${mIdx}-${member.name}`}
+                            className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold ${
+                              isBest
+                                ? 'bg-[#FEF7E0]/80 border-[#FBBC05]/60 text-[#202124]'
+                                : isMissing
+                                ? 'bg-[#F8F9FA] border-dashed border-[#DADCE0] text-[#5F6368] italic'
+                                : 'bg-[#F8F9FA] border-[#E8EAED] text-[#3C4043]'
+                            }`}
+                          >
+                            {isBest && (
+                              <Star className="w-3 h-3 fill-[#FBBC05] text-[#B06000] shrink-0" />
+                            )}
+                            <span className="truncate max-w-[140px]">{member.name}</span>
+                            <span className="text-[#5F6368]">&bull;</span>
+                            <span className="font-mono font-bold tabular-nums">
+                              {member.score}/100
+                            </span>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Column 3: Center-Right Judging Review */}
+                  <div className="lg:col-span-4 lg:border-l lg:border-[#E8EAED] lg:pl-4">
+                    <div className="flex items-start gap-2 text-xs sm:text-[13px] text-[#5F6368] leading-relaxed">
+                      <Quote className="w-3.5 h-3.5 text-[#4285F4]/60 shrink-0 mt-0.5" />
+                      <p>
+                        <strong className="text-[#202124] font-semibold">Review:</strong>{' '}
+                        {team.highlight}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Column 4: Right Artwork Preview Thumbnail (In-App Lightbox Only) */}
+                  <div className="lg:col-span-2 flex justify-start lg:justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTeam(team)}
+                      className="group relative w-full sm:w-44 lg:w-36 h-24 rounded-lg overflow-hidden border border-[#DADCE0] bg-[#111315] shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                      aria-label={`Preview ${team.teamName} artwork by ${team.bestMember}`}
+                    >
+                      <DriveArtworkImage
+                        fileId={team.fileId}
+                        size={1000}
+                        alt={`${team.teamName} best artwork by ${team.bestMember}`}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#202124]/90 text-white text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                          <Maximize2 className="w-3 h-3" />
+                          <span>Preview</span>
+                        </span>
+                      </span>
+                    </button>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
+
+      {/* In-App Fullscreen Lightbox Modal (Zero External Drive Links) */}
+      <ArtworkLightboxModal team={selectedTeam} onClose={() => setSelectedTeam(null)} />
     </div>
   );
 }
